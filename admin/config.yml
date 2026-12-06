@@ -31,6 +31,15 @@ collections:
           - { name: alt, label: "Texte alternatif", widget: string, required: false }
           - { name: finition, label: "Finition représentée", widget: string, required: false }
           - { name: description_attendue, label: "Description (placeholder)", widget: string, required: false }
+          - { name: a_confirmer, label: "Finition à confirmer", widget: boolean, required: false }
+      - name: image_carte
+        label: "Image de carte (4:3, optionnelle)"
+        widget: object
+        required: false
+        fields:
+          - { name: src, label: Image, widget: image, required: false }
+          - { name: srcset, label: "Variantes (srcset)", widget: string, required: false }
+          - { name: alt, label: "Texte alternatif", widget: string, required: false }
       - { name: ordre, label: "Ordre d’affichage", widget: number }
       - { name: statut, label: "Statut de publication", widget: select, options: [{label: Publié, value: publie}, {label: Brouillon, value: brouillon}] }
       - { name: page_prete, label: "Fiche détaillée prête", widget: boolean, default: false }
@@ -74,6 +83,7 @@ collections:
           - { name: srcset, label: "Variantes (srcset)", widget: string, required: false }
           - { name: alt, label: "Texte alternatif", widget: string, required: false }
           - { name: description_attendue, label: "Description (placeholder)", widget: string, required: false }
+          - { name: a_confirmer, label: "Finition à confirmer", widget: boolean, required: false }
       - name: galerie_interieur
         label: "Galerie intérieur"
         widget: list
@@ -82,6 +92,7 @@ collections:
           - { name: srcset, label: "Variantes (srcset)", widget: string, required: false }
           - { name: alt, label: "Texte alternatif", widget: string, required: false }
           - { name: description_attendue, label: "Description (placeholder)", widget: string, required: false }
+          - { name: a_confirmer, label: "Finition à confirmer", widget: boolean, required: false }
       - { name: brochure_pdf, label: "Brochure PDF (FR)", widget: file, required: false }
       - { name: whatsapp_message, label: "Message WhatsApp pré-rempli", widget: text }
 

@@ -17,12 +17,13 @@
   "logo_jtgroup_blanc": "assets/logos/jtgroup-blanc.png",
   "logo_soueast_blanc": "assets/logos/soueast-blanc.png",
   "logo_soueast_couleur": "assets/logos/soueast-orange.png",
-  "image_partage_defaut": "",
+  "image_partage_defaut": "assets/images/t2/partage-accueil.jpg",
   "hero": {
-    "image_bureau": "",
-    "image_mobile": "",
-    "alt": "",
-    "description_attendue": "Photo officielle JETOUR plein cadre, véhicule décentré à droite, espace libre à gauche pour le texte"
+    "image_bureau": "assets/images/t2/hero-t2-exterieur-avant-1600.webp",
+    "image_mobile": "assets/images/t2/hero-t2-exterieur-avant-800.webp",
+    "alt": "JETOUR T2 gris vu de trois quarts avant dans un studio sombre",
+    "description_attendue": "Photo officielle JETOUR plein cadre, véhicule décentré à droite, espace libre à gauche pour le texte",
+    "srcset": "assets/images/t2/hero-t2-exterieur-avant-800.webp 800w, assets/images/t2/hero-t2-exterieur-avant-1200.webp 1200w, assets/images/t2/hero-t2-exterieur-avant-1600.webp 1600w"
   },
   "soueast": {
     "image": "",

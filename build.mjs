@@ -98,7 +98,7 @@ ${jsonld}
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
-${S.brouillon ? '<div class="draft" role="note"><strong>Aperçu de validation</strong> — site non publié. Les zones en pointillés attendent les photos officielles.</div>' : ''}
+${S.brouillon ? '<div class="draft" role="note"><strong>Aperçu de validation</strong> — site non publié. Les zones en pointillés attendent les photos officielles ; les mentions « finition à confirmer » doivent être validées.</div>' : ''}
 <header class="hdr">
   <div class="hdr-in">
     <a class="brand brand-l" href="index.html" aria-label="JETOUR et SOUEAST — accueil JT GROUP">${logo('jetour')}${S.logo_soueast_couleur ? `<span class="brand-div" aria-hidden="true"></span><img class="logo-img logo-img-soueast" src="${esc(S.logo_soueast_couleur)}" alt="SOUEAST" width="1083" height="72">` : ''}</a>
@@ -138,7 +138,7 @@ function carteModele(m, i) {
   const p = prixDepart(m);
   return `<li class="mcard">
     <a href="${slug(m)}" class="mcard-link" aria-label="Découvrir le ${esc(titreModele(m))}">
-      ${media(m.image_hero, { ratio: '4/3', sizes: '(min-width: 960px) 25vw, (min-width: 600px) 50vw, 100vw' })}
+      ${media(m.image_carte && m.image_carte.src ? m.image_carte : m.image_hero, { ratio: '4/3', sizes: '(min-width: 1100px) 25vw, (min-width: 600px) 50vw, 100vw' })}
       <div class="mcard-body">
         <h3 class="mcard-name"><span class="mcard-brand">${esc(m.marque)}</span> ${esc(m.nom)}</h3>
         <p class="mcard-desc">${esc(m.description_courte)}</p>
@@ -187,10 +187,10 @@ function blocShowroom() {
 function pageAccueil() {
   const jetour = modeles.filter(m => m.marque === 'JETOUR');
   const heroMedia = S.hero.image_bureau
-    ? `<picture>${S.hero.image_mobile ? `<source media="(max-width: 767px)" srcset="${esc(S.hero.image_mobile)}">` : ''}<img class="hero-img" src="${esc(S.hero.image_bureau)}" alt="${esc(S.hero.alt)}" fetchpriority="high" decoding="async"></picture>`
+    ? `<div class="hero-media"><picture>${S.hero.image_mobile ? `<source media="(max-width: 767px)" srcset="${esc(S.hero.image_mobile)}">` : ''}<img class="hero-img" src="${esc(S.hero.image_bureau)}"${S.hero.srcset ? ` srcset="${esc(S.hero.srcset)}" sizes="(min-width: 768px) 62vw, 100vw"` : ''} alt="${esc(S.hero.alt)}" width="1600" height="1200" fetchpriority="high" decoding="async"></picture></div>`
     : `<div class="hero-img ph ph-hero" role="img" aria-label="Photo officielle à fournir : ${esc(S.hero.description_attendue)}"><span class="ph-tag">Photo officielle à fournir</span><span class="ph-desc">${esc(S.hero.description_attendue)} · version mobile optimisée à fournir</span></div>`;
   const body = `
-  <section class="hero" aria-labelledby="hero-t">
+  <section class="hero${S.hero.image_bureau ? ' hero-has-img' : ''}" aria-labelledby="hero-t">
     ${heroMedia}
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="wrap hero-txt">
@@ -391,7 +391,7 @@ function pageModele(m) {
       <h3 class="gal-sub">${type}</h3>
       <ul class="gal">${imgs.filter(i => i.type === type).map(i => `<li class="gal-i" data-trim="${i.f.id}">
         <figure>${media(i, { ratio: '3/2', sizes: '(min-width: 960px) 33vw, (min-width: 600px) 50vw, 100vw' })}
-        <figcaption><span class="chip">${esc(i.f.libelle)}</span> ${type}</figcaption></figure></li>`).join('')}</ul>`).join('')}
+        <figcaption><span class="chip">${esc(i.f.libelle)}</span> ${type}${S.brouillon && i.a_confirmer ? ' <span class="chip chip-review">finition à confirmer</span>' : ''}</figcaption></figure></li>`).join('')}</ul>`).join('')}
     </div>
   </section>` : '';
 
@@ -417,7 +417,7 @@ function pageModele(m) {
       </div>
     </div>
     <div class="wrap-wide">${media(m.image_hero, { ratio: '16/9', eager: true, sizes: '(min-width: 1400px) 1400px, 100vw', cls: 'mhero-img' })}
-      ${m.image_hero.finition ? `<p class="mhero-cap">Modèle présenté : ${esc(m.image_hero.finition)}</p>` : (fins.length ? '<p class="mhero-cap">Modèle présenté : finition à préciser avec la photo officielle</p>' : '')}
+      ${m.image_hero.finition ? `<p class="mhero-cap">Modèle présenté : ${esc(m.image_hero.finition)}${S.brouillon && m.image_hero.a_confirmer ? ' <span class="chip chip-review">finition à confirmer</span>' : ''}</p>` : (fins.length ? '<p class="mhero-cap">Modèle présenté : finition à préciser avec la photo officielle</p>' : '')}
     </div>
     <div class="wrap">${keyFacts}</div>
   </section>

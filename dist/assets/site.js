@@ -32,7 +32,7 @@
   if (lb && typeof lb.showModal === 'function') {
     const img = lb.querySelector('img');
     document.querySelectorAll('.gal img.media').forEach((el) => el.addEventListener('click', () => {
-      img.src = el.currentSrc || el.src; img.alt = el.alt; lb.showModal();
+      img.src = el.src; img.alt = el.alt; lb.showModal();
     }));
     lb.querySelector('.lb-x').addEventListener('click', () => lb.close());
     lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
