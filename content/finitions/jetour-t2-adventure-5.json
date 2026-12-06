@@ -1,0 +1,31 @@
+{
+  "id": "jetour-t2-adventure-5",
+  "modele": "jetour-t2",
+  "nom": "Adventure",
+  "places": 5,
+  "libelle": "Adventure 5 places",
+  "ordre": 1,
+  "motorisation": "Essence 2,0 L turbo, 187 kW, 390 Nm",
+  "boite": "Boîte 7DCT",
+  "transmission": "Transmission intégrale intelligente",
+  "modes_conduite": "7 modes de conduite",
+  "configuration_sieges": "",
+  "prix_ttc": 21000000,
+  "prix_approuve": true,
+  "promo_prix_ttc": null,
+  "promo_debut": "",
+  "promo_fin": "",
+  "promo_approuvee": false,
+  "disponibilite": "sur_demande",
+  "galerie_exterieur": [
+    { "src": "", "alt": "", "description_attendue": "T2 Adventure 5 places — 3/4 avant" },
+    { "src": "", "alt": "", "description_attendue": "T2 Adventure 5 places — profil" },
+    { "src": "", "alt": "", "description_attendue": "T2 Adventure 5 places — 3/4 arrière" }
+  ],
+  "galerie_interieur": [
+    { "src": "", "alt": "", "description_attendue": "T2 Adventure 5 places — poste de conduite" },
+    { "src": "", "alt": "", "description_attendue": "T2 Adventure 5 places — sièges arrière" }
+  ],
+  "brochure_pdf": "",
+  "whatsapp_message": "Bonjour JT GROUP, je souhaite connaître la disponibilité du JETOUR T2 Adventure 5 places."
+}

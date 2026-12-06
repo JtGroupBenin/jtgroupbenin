@@ -1,0 +1,452 @@
+// Générateur statique JT GROUP — lit le catalogue (content/) et produit dist/.
+// Usage : node build.mjs
+import fs from 'node:fs';
+import path from 'node:path';
+
+const ROOT = path.dirname(new URL(import.meta.url).pathname);
+const OUT = path.join(ROOT, 'dist');
+const readJSON = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
+const readDir = (d) => fs.readdirSync(path.join(ROOT, d)).filter(f => f.endsWith('.json')).map(f => readJSON(path.join(ROOT, d, f)));
+
+const S = readJSON(path.join(ROOT, 'content/reglages/site.json'));
+const modeles = readDir('content/modeles').filter(m => m.statut === 'publie').sort((a, b) => a.ordre - b.ordre);
+const finitions = readDir('content/finitions').sort((a, b) => a.ordre - b.ordre);
+const finitionsDe = (id) => finitions.filter(f => f.modele === id);
+
+// ---------- helpers ----------
+const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const NB = '\u00A0';
+const nbsp = (t = '') => String(t).replace(/(\d) (\d{3})/g, '$1\u00A0$2').replace(/(\d) (ans|km|places|L|kW|Nm)\b/g, '$1\u00A0$2');
+const prix = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, NB) + NB + 'FCFA' + NB + 'TTC';
+const wa = (msg) => `${S.whatsapp_lien}?text=${encodeURIComponent(msg)}`;
+const slug = (m) => `${m.marque.toLowerCase()}-${m.nom.toLowerCase()}.html`;
+const titreModele = (m) => `${m.marque} ${m.nom}${m.annee ? ' ' + m.annee : ''}`;
+const prixDepart = (m) => {
+  const fs_ = finitionsDe(m.id).filter(f => f.prix_ttc);
+  if (!fs_.length) return null;
+  const min = fs_.reduce((a, b) => (b.prix_ttc < a.prix_ttc ? b : a));
+  return min.prix_approuve ? min.prix_ttc : null; // « À partir de » seulement si le prix le plus bas est approuvé
+};
+
+const ICON = {
+  wa: '<svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.86 9.86 0 0 0 12.04 2Zm0 18.15h-.01a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.24 8.24 0 0 1 8.24 8.25c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29Z"/></svg>',
+  tel: '<svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 3h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 7.1 7.1l1.4-2.3L21 15.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg>',
+  map: '<svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+  arrow: '<svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M5 12h14m-6-6 6 6-6 6"/></svg>',
+  dl: '<svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>',
+  mail: '<svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+};
+
+// Image ou placeholder clairement signalé
+function media(img = {}, { ratio = '16/9', sizes = '100vw', eager = false, cls = '' } = {}) {
+  if (img.src) {
+    const srcset = img.srcset ? ` srcset="${esc(img.srcset)}" sizes="${esc(sizes)}"` : '';
+    return `<img class="media ${cls}" src="${esc(img.src)}"${srcset} alt="${esc(img.alt)}" style="aspect-ratio:${ratio}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+  }
+  const label = img.description_attendue || 'Visuel officiel';
+  return `<div class="media ph ${cls}" style="aspect-ratio:${ratio}" role="img" aria-label="Photo officielle à fournir : ${esc(label)}">
+    <svg class="ph-car" viewBox="0 0 240 90" aria-hidden="true"><path d="M14 66h10a14 14 0 0 1 28 0h120a14 14 0 0 1 28 0h26V44l-10-4-22-22H62L40 36 18 40l-4 8Z M62 18v22 M140 18v22 M196 40H40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="38" cy="66" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="186" cy="66" r="10" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    <span class="ph-tag">Photo officielle à fournir</span>
+    <span class="ph-desc">${esc(label)}</span>
+  </div>`;
+}
+
+function logo(kind) {
+  const isJ = kind === 'jetour';
+  const src = isJ ? S.logo_jetour_blanc : S.logo_jtgroup_blanc;
+  const name = isJ ? 'JETOUR' : 'JT GROUP';
+  if (src) return `<img class="logo-img" src="${esc(src)}" alt="${name}" height="28">`;
+  return `<span class="logo-ph logo-${kind}" title="Logo officiel ${name} (version blanche transparente) à fournir">${name}</span>`;
+}
+
+// ---------- layout ----------
+function layout({ file, title, description, ogImage, body, current, jsonld = '' }) {
+  const canonical = `${S.domaine}/${file === 'index.html' ? '' : file}`;
+  const nav = [
+    ['index.html', 'Accueil'], ['jetour.html', 'JETOUR'], ['soueast.html', 'SOUEAST'],
+    ['apres-vente.html', 'Après-vente'], ['showroom-contact.html', 'Showroom & Contact'],
+  ];
+  const navHTML = nav.map(([h, l]) => `<li><a href="${h}"${current === h ? ' aria-current="page"' : ''}>${l}</a></li>`).join('');
+  const og = ogImage || S.image_partage_defaut;
+  return `<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+${S.brouillon ? '<meta name="robots" content="noindex, nofollow">' : ''}
+<link rel="canonical" href="${canonical}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_BJ">
+<meta property="og:site_name" content="JT GROUP">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${canonical}">
+${og ? `<meta property="og:image" content="${esc(S.domaine + '/' + og.replace(/^\//, ''))}">` : '<!-- og:image : image de partage à fournir -->'}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#141517">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141517'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='13' fill='%23f3efe8' text-anchor='middle'%3EJT%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+${jsonld}
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+${S.brouillon ? '<div class="draft" role="note"><strong>Aperçu de validation</strong> — site non publié. Les zones en pointillés attendent les visuels et logos officiels.</div>' : ''}
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand brand-l" href="index.html" aria-label="JETOUR — accueil JT GROUP">${logo('jetour')}</a>
+    <nav class="nav" id="nav" aria-label="Navigation principale"><ul>${navHTML}</ul></nav>
+    <a class="brand brand-r" href="index.html" aria-label="JT GROUP — accueil">${logo('jtgroup')}</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu"><span></span><span></span></button>
+  </div>
+</header>
+<main id="contenu">
+${body}
+</main>
+<footer class="ftr">
+  <div class="wrap ftr-grid">
+    <div class="ftr-brands">${logo('jetour')}<span class="ftr-sep" aria-hidden="true"></span>${logo('jtgroup')}</div>
+    <p class="ftr-line">${esc(S.accroche)}</p>
+    <ul class="ftr-contact">
+      <li><a href="${S.whatsapp_lien}">WhatsApp ${S.whatsapp_affiche.replace(/ /g, NB)}</a></li>
+      <li><a href="${S.telephone_lien}">Ligne directe ${S.telephone_affiche.replace(/ /g, NB)}</a></li>
+      <li><a href="mailto:${S.email}">${S.email}</a></li>
+      <li>${esc(S.adresse)}</li>
+    </ul>
+    <nav aria-label="Pied de page"><ul class="ftr-nav">${navHTML}</ul></nav>
+    <p class="ftr-legal">© ${new Date().getFullYear()} JT GROUP. Prix catalogue indicatifs TTC, sous réserve de disponibilité.</p>
+  </div>
+</footer>
+<a class="wa-float" href="${wa('Bonjour JT GROUP, je souhaite obtenir des informations.')}" aria-label="Nous écrire sur WhatsApp" target="_blank" rel="noopener">${ICON.wa}<span>WhatsApp</span></a>
+<script src="assets/site.js" defer></script>
+</body>
+</html>`;
+}
+
+// ---------- blocs réutilisables ----------
+const btn = (href, label, kind = 'primary', icon = '', ext = false) =>
+  `<a class="btn btn-${kind}" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}>${icon}<span>${label}</span></a>`;
+
+function carteModele(m, i) {
+  const p = prixDepart(m);
+  return `<li class="mcard">
+    <a href="${slug(m)}" class="mcard-link" aria-label="Découvrir le ${esc(titreModele(m))}">
+      ${media(m.image_hero, { ratio: '4/3', sizes: '(min-width: 960px) 25vw, (min-width: 600px) 50vw, 100vw' })}
+      <div class="mcard-body">
+        <h3 class="mcard-name"><span class="mcard-brand">${esc(m.marque)}</span> ${esc(m.nom)}</h3>
+        <p class="mcard-desc">${esc(m.description_courte)}</p>
+        ${p ? `<p class="mcard-price"><span>À partir de</span> ${prix(p)}</p>` : ''}
+        <span class="mcard-cta">Découvrir ${ICON.arrow}</span>
+      </div>
+    </a>
+  </li>`;
+}
+
+function blocGarantie() {
+  return `<section class="sec warranty" aria-labelledby="garantie-t">
+    <div class="wrap warranty-in">
+      <div>
+        <p class="eyebrow">Après-vente</p>
+        <h2 id="garantie-t" class="h2">${esc(nbsp(S.garantie))}.</h2>
+        <p class="lead">Entretien, pièces de rechange et prise en charge sous garantie : l’équipe JT GROUP vous accompagne après l’achat.</p>
+      </div>
+      <div class="warranty-cta">${btn('apres-vente.html', 'Après-vente', 'ghost', '', false)}</div>
+    </div>
+  </section>`;
+}
+
+function blocShowroom() {
+  const horaires = S.horaires_approuves && S.horaires.length
+    ? `<dl class="hours">${S.horaires.map(h => `<div><dt>${esc(h.jours)}</dt><dd>${esc(h.heures)}</dd></div>`).join('')}</dl>`
+    : '';
+  return `<section class="sec showroom" aria-labelledby="showroom-t">
+    <div class="wrap showroom-in">
+      <div class="showroom-media">${media({ src: S.showroom_image, alt: 'Showroom JT GROUP, Avenue Clozel à Cotonou', description_attendue: 'Photo du showroom JT GROUP, Avenue Clozel' }, { ratio: '4/3', sizes: '(min-width: 960px) 50vw, 100vw' })}</div>
+      <div class="showroom-txt">
+        <h2 id="showroom-t" class="h2">SHOWROOM JETOUR &amp; SOUEAST</h2>
+        <address class="addr">${esc(S.adresse)}</address>
+        ${horaires}
+        <div class="btn-row">
+          ${btn(S.itineraire_lien, 'Itinéraire', 'ghost', ICON.map, true)}
+          ${btn(wa('Bonjour JT GROUP, je souhaite passer au showroom.'), 'WhatsApp', 'primary', ICON.wa, true)}
+          ${btn(S.telephone_lien, 'Appeler', 'ghost', ICON.tel)}
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+// ---------- pages ----------
+function pageAccueil() {
+  const jetour = modeles.filter(m => m.marque === 'JETOUR');
+  const heroMedia = S.hero.image_bureau
+    ? `<picture>${S.hero.image_mobile ? `<source media="(max-width: 767px)" srcset="${esc(S.hero.image_mobile)}">` : ''}<img class="hero-img" src="${esc(S.hero.image_bureau)}" alt="${esc(S.hero.alt)}" fetchpriority="high" decoding="async"></picture>`
+    : `<div class="hero-img ph ph-hero" role="img" aria-label="Photo officielle à fournir : ${esc(S.hero.description_attendue)}"><span class="ph-tag">Photo officielle à fournir</span><span class="ph-desc">${esc(S.hero.description_attendue)} · version mobile optimisée à fournir</span></div>`;
+  const body = `
+  <section class="hero" aria-labelledby="hero-t">
+    ${heroMedia}
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="wrap hero-txt">
+      <h1 id="hero-t" class="hero-h">Découvrez la gamme JETOUR au Bénin</h1>
+      <p class="hero-sub">${esc(S.accroche)}</p>
+      <div class="btn-row">
+        ${btn('#gamme-jetour', 'Découvrir les modèles', 'primary')}
+        ${btn(wa('Bonjour JT GROUP, je souhaite des informations sur la gamme JETOUR.'), 'Nous contacter sur WhatsApp', 'ghost', ICON.wa, true)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="gamme-jetour" aria-labelledby="gamme-t">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="gamme-t" class="h2">La gamme JETOUR</h2>
+        <a class="link" href="jetour.html">Tous les modèles JETOUR ${ICON.arrow}</a>
+      </div>
+      <ul class="mgrid">${jetour.map(carteModele).join('')}</ul>
+    </div>
+  </section>
+
+  <section class="soueast" aria-labelledby="soueast-t">
+    ${media({ src: S.soueast.image, alt: S.soueast.alt, description_attendue: S.soueast.description_attendue }, { ratio: '21/9', cls: 'soueast-img', sizes: '100vw' })}
+    <div class="wrap soueast-txt">
+      <p class="eyebrow">Également au showroom</p>
+      <h2 id="soueast-t" class="h2">SOUEAST</h2>
+      <p class="lead">Des SUV modernes et connectés, à découvrir chez JT GROUP à Cotonou.</p>
+      ${btn('soueast.html', 'Découvrir la gamme SOUEAST', 'ghost')}
+    </div>
+  </section>
+
+  ${blocGarantie()}
+  ${blocShowroom()}`;
+  const ld = `<script type="application/ld+json">${JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'AutoDealer', name: 'JT GROUP', url: S.domaine, email: S.email,
+    telephone: '+2290197777122', brand: [{ '@type': 'Brand', name: 'JETOUR' }, { '@type': 'Brand', name: 'SOUEAST' }],
+    address: { '@type': 'PostalAddress', streetAddress: 'Avenue Clozel, Ganhi', addressLocality: 'Cotonou', addressCountry: 'BJ' },
+  })}</script>`;
+  return layout({ file: 'index.html', current: 'index.html', title: 'JT GROUP | Concessionnaire officiel JETOUR au Bénin', description: 'JT GROUP, concessionnaire officiel JETOUR au Bénin. Découvrez les JETOUR G700, F700, X50 et T2 et la gamme SOUEAST au showroom de Ganhi, Cotonou.', body, jsonld: ld });
+}
+
+function pageGamme() {
+  const jetour = modeles.filter(m => m.marque === 'JETOUR');
+  const body = `
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Gamme</p>
+      <h1 class="h1">JETOUR au Bénin</h1>
+      <p class="lead">${esc(S.accroche)}</p>
+    </div>
+  </section>
+  <section class="sec sec-tight">
+    <div class="wrap"><h2 class="sr-only">Modèles JETOUR</h2><ul class="mgrid">${jetour.map(carteModele).join('')}</ul></div>
+  </section>
+  ${blocGarantie()}`;
+  return layout({ file: 'jetour.html', current: 'jetour.html', title: 'Gamme JETOUR au Bénin | JT GROUP', description: 'Toute la gamme JETOUR chez JT GROUP à Cotonou : G700, F700, X50 et T2. Prix catalogue TTC et disponibilité sur WhatsApp.', body });
+}
+
+function pageSoueast() {
+  const se = modeles.filter(m => m.marque === 'SOUEAST');
+  const body = `
+  <section class="soueast soueast-page" aria-labelledby="se-t">
+    ${media({ src: S.soueast.image, alt: S.soueast.alt, description_attendue: S.soueast.description_attendue }, { ratio: '21/9', cls: 'soueast-img', eager: true })}
+    <div class="wrap soueast-txt">
+      <p class="eyebrow">Gamme</p>
+      <h1 id="se-t" class="h1">SOUEAST</h1>
+      <p class="lead">Des SUV modernes et connectés, à découvrir chez JT GROUP à Cotonou.</p>
+    </div>
+  </section>
+  <section class="sec sec-tight">
+    <div class="wrap">
+      ${se.length ? `<h2 class="h2">Les modèles SOUEAST</h2><ul class="mgrid">${se.map(carteModele).join('')}</ul>` : `
+      <div class="empty">
+        <h2 class="h3">La gamme SOUEAST arrive bientôt en ligne</h2>
+        <p>Pour connaître les modèles SOUEAST disponibles au showroom, écrivez-nous sur WhatsApp.</p>
+        ${btn(wa('Bonjour JT GROUP, je souhaite connaître les modèles SOUEAST disponibles.'), 'Nous contacter sur WhatsApp', 'primary', ICON.wa, true)}
+      </div>`}
+    </div>
+  </section>
+  ${blocShowroom()}`;
+  return layout({ file: 'soueast.html', current: 'soueast.html', title: 'Gamme SOUEAST au Bénin | JT GROUP', description: 'Découvrez la gamme SOUEAST chez JT GROUP, showroom JETOUR & SOUEAST, Avenue Clozel à Ganhi, Cotonou. Informations et disponibilité sur WhatsApp.', body });
+}
+
+function pageApresVente() {
+  const services = [
+    ['Entretien', 'Révisions et entretien de votre JETOUR ou SOUEAST par notre équipe.', 'Bonjour JT GROUP, je souhaite prendre rendez-vous pour l’entretien de mon véhicule.', 'Prendre rendez-vous'],
+    ['Pièces de rechange', 'Commande et disponibilité des pièces d’origine.', 'Bonjour JT GROUP, je recherche une pièce de rechange pour mon véhicule.', 'Demander une pièce'],
+    ['Garantie', `${S.garantie}. Une question sur votre couverture ou une prise en charge ?`, 'Bonjour JT GROUP, j’ai une question concernant la garantie de mon véhicule.', 'Poser une question'],
+  ];
+  const body = `
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Après-vente</p>
+      <h1 class="h1">Service, pièces et garantie</h1>
+      <p class="lead">${esc(nbsp(S.garantie))}.</p>
+    </div>
+  </section>
+  <section class="sec sec-tight">
+    <div class="wrap">
+      <ul class="svc">${services.map(([t, d, m, c]) => `<li class="svc-card"><h2 class="h3">${t}</h2><p>${esc(d)}</p>${btn(wa(m), c, 'ghost', ICON.wa, true)}</li>`).join('')}</ul>
+      <p class="note">Vous pouvez aussi nous appeler au <a href="${S.telephone_lien}">${S.telephone_affiche.replace(/ /g, NB)}</a> ou écrire à <a href="mailto:${S.email}">${S.email}</a>.</p>
+    </div>
+  </section>
+  ${blocShowroom()}`;
+  return layout({ file: 'apres-vente.html', current: 'apres-vente.html', title: 'Après-vente JETOUR & SOUEAST | JT GROUP Cotonou', description: 'Entretien, pièces de rechange et garantie 5 ans ou 150 000 km : contactez le service après-vente JT GROUP à Cotonou sur WhatsApp ou par téléphone.', body });
+}
+
+function pageContact() {
+  const body = `
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Showroom &amp; Contact</p>
+      <h1 class="h1">Venez nous rencontrer à Ganhi</h1>
+      <p class="lead">${esc(S.accroche)}</p>
+    </div>
+  </section>
+  ${blocShowroom()}
+  <section class="sec sec-tight">
+    <div class="wrap">
+      <h2 class="h2">Nous joindre</h2>
+      <ul class="contact-list">
+        <li><span class="cl-k">WhatsApp</span><a href="${S.whatsapp_lien}" target="_blank" rel="noopener">${ICON.wa}${S.whatsapp_affiche.replace(/ /g, NB)}</a></li>
+        <li><span class="cl-k">Ligne directe</span><a href="${S.telephone_lien}">${ICON.tel}${S.telephone_affiche.replace(/ /g, NB)}</a></li>
+        <li><span class="cl-k">E-mail</span><a href="mailto:${S.email}">${ICON.mail}${S.email}</a></li>
+        <li><span class="cl-k">Adresse</span><a href="${S.itineraire_lien}" target="_blank" rel="noopener">${ICON.map}${esc(S.adresse)}</a></li>
+      </ul>
+    </div>
+  </section>`;
+  return layout({ file: 'showroom-contact.html', current: 'showroom-contact.html', title: 'Showroom & Contact | JT GROUP, Avenue Clozel, Cotonou', description: 'Showroom JETOUR & SOUEAST de JT GROUP, Avenue Clozel, Ganhi, Cotonou. WhatsApp +229 01 96 63 00 00, ligne directe +229 01 97 77 71 22.', body });
+}
+
+// Gabarit véhicule réutilisable
+function pageModele(m) {
+  const fins = finitionsDe(m.id);
+  const titre = titreModele(m);
+  const file = slug(m);
+  const infoMsg = `Bonjour JT GROUP, je souhaite des informations sur le ${m.marque} ${m.nom}.`;
+
+  const promoHTML = (f) => (f.promo_approuvee && f.promo_prix_ttc && f.promo_debut && f.promo_fin)
+    ? `<p class="promo" hidden data-start="${esc(f.promo_debut)}" data-end="${esc(f.promo_fin)}"><span class="promo-tag">Offre</span> ${prix(f.promo_prix_ttc)} <span class="promo-dates">jusqu’au ${esc(new Date(f.promo_fin).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }))}</span></p>` : '';
+
+  const rows = [
+    ['Places', f => `${f.places} places`],
+    ['Motorisation', f => f.motorisation],
+    ['Boîte de vitesses', f => f.boite],
+    ['Transmission', f => f.transmission],
+    ['Modes de conduite', f => f.modes_conduite],
+    ['Sièges', f => f.configuration_sieges ? f.configuration_sieges.replace(/^Configuration des sièges\s*/i, '') : '—'],
+  ];
+
+  const trims = fins.length ? `
+  <section class="sec" id="finitions" aria-labelledby="fin-t">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="fin-t" class="h2">Choisissez votre finition</h2></div>
+      <div class="trims" style="--n:${fins.length}">
+        ${fins.map(f => `<article class="trim" aria-labelledby="t-${f.id}">
+          <header class="trim-head">
+            <p class="trim-model">${esc(m.marque)} ${esc(m.nom)}</p>
+            <h3 id="t-${f.id}" class="trim-name">${esc(f.libelle)}</h3>
+            <p class="trim-price${f.promo_approuvee ? ' has-promo' : ''}"><span class="trim-price-k">Prix catalogue</span> ${f.prix_ttc ? prix(f.prix_ttc) : 'Prix sur demande'}</p>
+            ${promoHTML(f)}
+          </header>
+          <dl class="trim-specs">${rows.map(([k, fn]) => `<div><dt>${k}</dt><dd>${esc(nbsp(fn(f)))}</dd></div>`).join('')}</dl>
+          <div class="trim-cta">
+            ${btn(wa(f.whatsapp_message), 'Demander la disponibilité', 'primary', ICON.wa, true)}
+            ${f.brochure_pdf ? btn(f.brochure_pdf, 'Télécharger la brochure', 'ghost', ICON.dl) : ''}
+          </div>
+        </article>`).join('')}
+      </div>
+      <p class="note">Prix catalogue TTC, sous réserve de disponibilité. ${esc(nbsp(S.garantie))}.</p>
+    </div>
+  </section>` : `
+  <section class="sec" aria-labelledby="prep-t">
+    <div class="wrap empty">
+      <h2 id="prep-t" class="h3">Fiche détaillée en préparation</h2>
+      <p>Finitions, prix et caractéristiques du ${esc(titre)} : notre équipe vous répond sur WhatsApp.</p>
+      ${btn(wa(infoMsg), 'Demander la disponibilité', 'primary', ICON.wa, true)}
+    </div>
+  </section>`;
+
+  // Galerie : chaque image est rattachée à sa finition
+  const imgs = fins.flatMap(f => [
+    ...f.galerie_exterieur.map(i => ({ ...i, f, type: 'Extérieur' })),
+    ...f.galerie_interieur.map(i => ({ ...i, f, type: 'Intérieur' })),
+  ]);
+  const gallery = imgs.length ? `
+  <section class="sec sec-gallery" aria-labelledby="gal-t">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="gal-t" class="h2">Galerie</h2>
+        <div class="seg" role="group" aria-label="Filtrer la galerie par finition">
+          <button type="button" class="seg-b" aria-pressed="true" data-filter="all">Toutes</button>
+          ${fins.map(f => `<button type="button" class="seg-b" aria-pressed="false" data-filter="${f.id}">${esc(f.libelle)}</button>`).join('')}
+        </div>
+      </div>
+      ${['Extérieur', 'Intérieur'].map(type => `
+      <h3 class="gal-sub">${type}</h3>
+      <ul class="gal">${imgs.filter(i => i.type === type).map(i => `<li class="gal-i" data-trim="${i.f.id}">
+        <figure>${media(i, { ratio: '3/2', sizes: '(min-width: 960px) 33vw, (min-width: 600px) 50vw, 100vw' })}
+        <figcaption><span class="chip">${esc(i.f.libelle)}</span> ${type}</figcaption></figure></li>`).join('')}</ul>`).join('')}
+    </div>
+  </section>` : '';
+
+  const keyFacts = fins.length ? (() => {
+    const f0 = fins[0];
+    const m_ = f0.motorisation.match(/([\d,]+ L turbo).*?(\d+ kW).*?(\d+ Nm)/);
+    const facts = m_ ? [[m_[1].replace(' L turbo', ' L'), 'Turbo essence'], [m_[2], 'Puissance'], [m_[3], 'Couple'], ['5 ans', 'ou 150 000 km de garantie']] : [];
+    return facts.length ? `<ul class="facts">${facts.map(([v, k]) => `<li><span class="fact-v">${v}</span><span class="fact-k">${k}</span></li>`).join('')}</ul>` : '';
+  })() : '';
+
+  const p = prixDepart(m);
+  const brochures = fins.filter(f => f.brochure_pdf);
+  const body = `
+  <nav class="crumbs wrap" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><a href="${m.marque === 'SOUEAST' ? 'soueast.html' : 'jetour.html'}">${esc(m.marque)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(m.nom)}</span></nav>
+  <section class="mhero" aria-labelledby="m-t">
+    <div class="wrap mhero-head">
+      <h1 id="m-t" class="h1">${esc(titre)}</h1>
+      <p class="lead">${esc(m.description_courte)}</p>
+      ${p ? `<p class="mhero-price"><span>À partir de</span> ${prix(p)}</p>` : ''}
+      <div class="btn-row">
+        ${fins.length ? btn('#finitions', 'Voir les finitions', 'primary') : btn(wa(infoMsg), 'Demander la disponibilité', 'primary', ICON.wa, true)}
+        ${brochures.length === 1 ? btn(brochures[0].brochure_pdf, 'Télécharger la brochure', 'ghost', ICON.dl) : ''}
+      </div>
+    </div>
+    <div class="wrap-wide">${media(m.image_hero, { ratio: '16/9', eager: true, sizes: '(min-width: 1400px) 1400px, 100vw', cls: 'mhero-img' })}
+      ${m.image_hero.finition ? `<p class="mhero-cap">Modèle présenté : ${esc(m.image_hero.finition)}</p>` : (fins.length ? '<p class="mhero-cap">Modèle présenté : finition à préciser avec la photo officielle</p>' : '')}
+    </div>
+    <div class="wrap">${keyFacts}</div>
+  </section>
+  ${gallery}
+  ${trims}
+  ${blocGarantie()}
+  ${blocShowroom()}
+  <dialog class="lb" aria-label="Image agrandie"><button type="button" class="lb-x" aria-label="Fermer">×</button><img alt=""></dialog>`;
+
+  const ld = fins.length ? `<script type="application/ld+json">${JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'Car', name: titre, brand: { '@type': 'Brand', name: m.marque }, modelDate: String(m.annee || ''),
+    offers: fins.filter(f => f.prix_ttc && f.prix_approuve).map(f => ({ '@type': 'Offer', name: `${titre} ${f.libelle}`, price: f.prix_ttc, priceCurrency: 'XOF', seller: { '@type': 'AutoDealer', name: 'JT GROUP' } })),
+  })}</script>` : '';
+  return layout({ file, current: m.marque === 'SOUEAST' ? 'soueast.html' : 'jetour.html', title: m.seo_titre, description: m.seo_description, ogImage: m.image_partage || m.image_hero.src, body, jsonld: ld });
+}
+
+// ---------- écriture ----------
+fs.rmSync(OUT, { recursive: true, force: true });
+fs.cpSync(path.join(ROOT, 'static'), OUT, { recursive: true });
+fs.rmSync(path.join(OUT, 'admin'), { recursive: true, force: true }); // l’admin CMS n’est pas publié dans l’aperçu
+fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
+// HarmonyOS Sans : déclarée seulement si les fichiers fournis sont présents dans static/assets/fonts
+const fontDir = path.join(ROOT, 'static/assets/fonts');
+const poids = { Regular: 400, Medium: 500, Bold: 700 };
+const ff = Object.entries(poids).filter(([n]) => fs.existsSync(path.join(fontDir, `HarmonyOS_Sans_${n}.woff2`)))
+  .map(([n, w]) => `@font-face{font-family:"HarmonyOS Sans";src:url("fonts/HarmonyOS_Sans_${n}.woff2") format("woff2");font-weight:${w};font-display:swap}`).join('\n');
+fs.writeFileSync(path.join(OUT, 'assets/site.css'), fs.readFileSync(path.join(ROOT, 'src/site.css'), 'utf8').replace('/*FONTFACE*/', ff));
+fs.copyFileSync(path.join(ROOT, 'src/site.js'), path.join(OUT, 'assets/site.js'));
+const pages = { 'index.html': pageAccueil(), 'jetour.html': pageGamme(), 'soueast.html': pageSoueast(), 'apres-vente.html': pageApresVente(), 'showroom-contact.html': pageContact() };
+for (const m of modeles) pages[slug(m)] = pageModele(m);
+for (const [f, html] of Object.entries(pages)) fs.writeFileSync(path.join(OUT, f), html);
+const urls = Object.keys(pages).map(f => `<url><loc>${S.domaine}/${f === 'index.html' ? '' : f}</loc></url>`).join('');
+fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`);
+fs.writeFileSync(path.join(OUT, 'robots.txt'), S.brouillon ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${S.domaine}/sitemap.xml\n`);
+console.log('Pages générées :', Object.keys(pages).join(', '));

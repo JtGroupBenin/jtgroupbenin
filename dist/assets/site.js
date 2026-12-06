@@ -1,0 +1,40 @@
+// JT GROUP — interactions légères
+(() => {
+  const btn = document.querySelector('.menu-btn');
+  const nav = document.getElementById('nav');
+  if (btn && nav) {
+    const set = (open) => { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); btn.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu'); };
+    btn.addEventListener('click', () => set(!nav.classList.contains('open')));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+    nav.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+  }
+
+  // Filtre galerie par finition
+  const seg = document.querySelectorAll('.seg-b');
+  seg.forEach((b) => b.addEventListener('click', () => {
+    seg.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const f = b.dataset.filter;
+    document.querySelectorAll('.gal-i').forEach((i) => { i.hidden = f !== 'all' && i.dataset.trim !== f; });
+  }));
+
+  // Promotions : affichées uniquement pendant leur période de validité
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  document.querySelectorAll('.promo[data-start][data-end]').forEach((p) => {
+    const s = new Date(p.dataset.start), e = new Date(p.dataset.end);
+    if (!isNaN(s) && !isNaN(e) && today >= s && today <= e) {
+      p.hidden = false;
+      p.previousElementSibling?.classList.add('is-struck');
+    }
+  });
+
+  // Agrandissement des photos réelles
+  const lb = document.querySelector('.lb');
+  if (lb && typeof lb.showModal === 'function') {
+    const img = lb.querySelector('img');
+    document.querySelectorAll('.gal img.media').forEach((el) => el.addEventListener('click', () => {
+      img.src = el.currentSrc || el.src; img.alt = el.alt; lb.showModal();
+    }));
+    lb.querySelector('.lb-x').addEventListener('click', () => lb.close());
+    lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+  }
+})();

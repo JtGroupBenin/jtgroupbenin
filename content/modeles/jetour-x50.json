@@ -1,0 +1,14 @@
+{
+  "id": "jetour-x50",
+  "marque": "JETOUR",
+  "nom": "X50",
+  "annee": null,
+  "description_courte": "Le SUV compact et urbain de JETOUR, agile en ville et confortable au quotidien, avec moteur 1,5 L turbo.",
+  "image_hero": { "src": "", "alt": "", "finition": "", "description_attendue": "JETOUR X50, extérieur 3/4 avant, photo officielle" },
+  "ordre": 3,
+  "statut": "publie",
+  "page_prete": false,
+  "seo_titre": "JETOUR X50 au Bénin | JT GROUP",
+  "seo_description": "Découvrez le SUV compact JETOUR X50 chez JT GROUP, concessionnaire officiel JETOUR au Bénin. Demandez la disponibilité sur WhatsApp.",
+  "image_partage": ""
+}

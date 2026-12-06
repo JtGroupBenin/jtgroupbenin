@@ -1,0 +1,115 @@
+# Decap CMS — catalogue JT GROUP (à activer : dépôt Git + authentification, voir README)
+backend:
+  name: git-gateway
+  branch: main
+locale: fr
+media_folder: static/assets/images
+public_folder: assets/images
+
+collections:
+  - name: modeles
+    label: Modèles
+    label_singular: Modèle
+    folder: content/modeles
+    extension: json
+    format: json
+    create: true
+    identifier_field: id
+    slug: "{{id}}"
+    fields:
+      - { name: id, label: "Identifiant (ex. jetour-t2)", widget: string }
+      - { name: marque, label: Marque, widget: select, options: [JETOUR, SOUEAST] }
+      - { name: nom, label: "Nom du modèle", widget: string }
+      - { name: annee, label: "Année modèle", widget: number, required: false }
+      - { name: description_courte, label: "Description courte", widget: text }
+      - name: image_hero
+        label: "Image principale"
+        widget: object
+        fields:
+          - { name: src, label: Image, widget: image, required: false }
+          - { name: srcset, label: "Variantes responsive (srcset)", widget: string, required: false }
+          - { name: alt, label: "Texte alternatif", widget: string, required: false }
+          - { name: finition, label: "Finition représentée", widget: string, required: false }
+          - { name: description_attendue, label: "Description (placeholder)", widget: string, required: false }
+      - { name: ordre, label: "Ordre d’affichage", widget: number }
+      - { name: statut, label: "Statut de publication", widget: select, options: [{label: Publié, value: publie}, {label: Brouillon, value: brouillon}] }
+      - { name: page_prete, label: "Fiche détaillée prête", widget: boolean, default: false }
+      - { name: seo_titre, label: "Titre de page (SEO)", widget: string }
+      - { name: seo_description, label: "Méta-description", widget: text }
+      - { name: image_partage, label: "Image de partage (1200×630)", widget: image, required: false }
+
+  - name: finitions
+    label: Finitions
+    label_singular: Finition
+    folder: content/finitions
+    extension: json
+    format: json
+    create: true
+    identifier_field: id
+    slug: "{{id}}"
+    fields:
+      - { name: id, label: "Identifiant (ex. jetour-t2-luxury-7)", widget: string }
+      - { name: modele, label: "Modèle lié", widget: relation, collection: modeles, value_field: id, search_fields: [nom, marque], display_fields: ["{{marque}} {{nom}}"] }
+      - { name: nom, label: "Nom de la finition", widget: string }
+      - { name: places, label: Places, widget: number }
+      - { name: libelle, label: "Libellé affiché (ex. Luxury 7 places)", widget: string }
+      - { name: ordre, label: Ordre, widget: number }
+      - { name: motorisation, label: Motorisation, widget: string }
+      - { name: boite, label: "Boîte de vitesses", widget: string }
+      - { name: transmission, label: Transmission, widget: string }
+      - { name: modes_conduite, label: "Modes de conduite", widget: string }
+      - { name: configuration_sieges, label: "Configuration des sièges", widget: string, required: false }
+      - { name: prix_ttc, label: "Prix catalogue TTC (FCFA)", widget: number, value_type: int }
+      - { name: prix_approuve, label: "Prix approuvé", widget: boolean, default: false }
+      - { name: promo_prix_ttc, label: "Prix promotionnel TTC (FCFA)", widget: number, value_type: int, required: false }
+      - { name: promo_debut, label: "Début de la promotion", widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
+      - { name: promo_fin, label: "Fin de la promotion", widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }
+      - { name: promo_approuvee, label: "Promotion approuvée", widget: boolean, default: false }
+      - { name: disponibilite, label: "Disponibilité (gestion manuelle)", widget: select, default: sur_demande, options: [{label: "Sur demande", value: sur_demande}, {label: "En stock (confirmé)", value: en_stock}, {label: "Sur commande", value: sur_commande}] }
+      - name: galerie_exterieur
+        label: "Galerie extérieur"
+        widget: list
+        fields:
+          - { name: src, label: Image, widget: image, required: false }
+          - { name: srcset, label: "Variantes (srcset)", widget: string, required: false }
+          - { name: alt, label: "Texte alternatif", widget: string, required: false }
+          - { name: description_attendue, label: "Description (placeholder)", widget: string, required: false }
+      - name: galerie_interieur
+        label: "Galerie intérieur"
+        widget: list
+        fields:
+          - { name: src, label: Image, widget: image, required: false }
+          - { name: srcset, label: "Variantes (srcset)", widget: string, required: false }
+          - { name: alt, label: "Texte alternatif", widget: string, required: false }
+          - { name: description_attendue, label: "Description (placeholder)", widget: string, required: false }
+      - { name: brochure_pdf, label: "Brochure PDF (FR)", widget: file, required: false }
+      - { name: whatsapp_message, label: "Message WhatsApp pré-rempli", widget: text }
+
+  - name: reglages
+    label: Réglages du site
+    files:
+      - name: site
+        label: "Coordonnées, logos, horaires"
+        file: content/reglages/site.json
+        fields:
+          - { name: brouillon, label: "Mode aperçu (non indexé)", widget: boolean }
+          - { name: logo_jetour_blanc, label: "Logo JETOUR blanc transparent", widget: image, required: false }
+          - { name: logo_jtgroup_blanc, label: "Logo JT GROUP blanc transparent (sans « Benin »)", widget: image, required: false }
+          - { name: horaires_approuves, label: "Horaires approuvés", widget: boolean }
+          - { name: horaires, label: Horaires, widget: list, required: false, fields: [ { name: jours, label: Jours, widget: string }, { name: heures, label: Heures, widget: string } ] }
+          - { name: nom, label: Nom, widget: string }
+          - { name: accroche, label: Accroche, widget: string }
+          - { name: domaine, label: Domaine, widget: string }
+          - { name: whatsapp_affiche, label: "WhatsApp (affiché)", widget: string }
+          - { name: whatsapp_lien, label: "WhatsApp (lien)", widget: string }
+          - { name: telephone_affiche, label: "Téléphone (affiché)", widget: string }
+          - { name: telephone_lien, label: "Téléphone (lien tel:)", widget: string }
+          - { name: email, label: E-mail, widget: string }
+          - { name: adresse, label: Adresse, widget: string }
+          - { name: itineraire_lien, label: "Lien itinéraire", widget: string }
+          - { name: garantie, label: Garantie, widget: string }
+          - { name: image_partage_defaut, label: "Image de partage par défaut", widget: image, required: false }
+          - { name: hero, label: "Hero accueil", widget: object, fields: [ { name: image_bureau, label: "Image bureau", widget: image, required: false }, { name: image_mobile, label: "Image mobile optimisée", widget: image, required: false }, { name: alt, label: "Texte alternatif", widget: string, required: false }, { name: description_attendue, label: "Description (placeholder)", widget: string, required: false } ] }
+          - { name: soueast, label: "Section SOUEAST", widget: object, fields: [ { name: image, label: Image, widget: image, required: false }, { name: alt, label: "Texte alternatif", widget: string, required: false }, { name: description_attendue, label: "Description (placeholder)", widget: string, required: false } ] }
+          - { name: showroom_image, label: "Photo du showroom", widget: image, required: false }
+          - { name: apres_vente_image, label: "Photo après-vente", widget: image, required: false }

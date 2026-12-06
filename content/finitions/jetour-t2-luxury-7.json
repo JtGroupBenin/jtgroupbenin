@@ -1,0 +1,31 @@
+{
+  "id": "jetour-t2-luxury-7",
+  "modele": "jetour-t2",
+  "nom": "Luxury",
+  "places": 7,
+  "libelle": "Luxury 7 places",
+  "ordre": 2,
+  "motorisation": "Essence 2,0 L turbo, 187 kW, 390 Nm",
+  "boite": "Boîte automatique à 8 rapports",
+  "transmission": "Transmission XWD 4×4",
+  "modes_conduite": "8 modes de conduite",
+  "configuration_sieges": "Configuration des sièges 2+3+2",
+  "prix_ttc": 22000000,
+  "prix_approuve": true,
+  "promo_prix_ttc": null,
+  "promo_debut": "",
+  "promo_fin": "",
+  "promo_approuvee": false,
+  "disponibilite": "sur_demande",
+  "galerie_exterieur": [
+    { "src": "", "alt": "", "description_attendue": "T2 Luxury 7 places — 3/4 avant" },
+    { "src": "", "alt": "", "description_attendue": "T2 Luxury 7 places — profil" },
+    { "src": "", "alt": "", "description_attendue": "T2 Luxury 7 places — 3/4 arrière" }
+  ],
+  "galerie_interieur": [
+    { "src": "", "alt": "", "description_attendue": "T2 Luxury 7 places — poste de conduite" },
+    { "src": "", "alt": "", "description_attendue": "T2 Luxury 7 places — 3e rangée (2+3+2)" }
+  ],
+  "brochure_pdf": "",
+  "whatsapp_message": "Bonjour JT GROUP, je souhaite connaître la disponibilité du JETOUR T2 Luxury 7 places."
+}

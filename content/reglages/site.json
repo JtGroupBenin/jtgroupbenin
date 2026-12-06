@@ -1,0 +1,32 @@
+{
+  "brouillon": true,
+  "nom": "JT GROUP",
+  "accroche": "JT GROUP, concessionnaire officiel JETOUR au Bénin.",
+  "domaine": "https://jtgroupbenin.com",
+  "whatsapp_affiche": "+229 01 96 63 00 00",
+  "whatsapp_lien": "https://wa.me/2290196630000",
+  "telephone_affiche": "+229 01 97 77 71 22",
+  "telephone_lien": "tel:+2290197777122",
+  "email": "contact@jtgroupbenin.com",
+  "adresse": "Avenue Clozel, Ganhi, Cotonou, Bénin",
+  "itineraire_lien": "https://www.google.com/maps/search/?api=1&query=Avenue%20Clozel%2C%20Ganhi%2C%20Cotonou%2C%20B%C3%A9nin",
+  "horaires_approuves": false,
+  "horaires": [],
+  "garantie": "Garantie 5 ans ou 150 000 km",
+  "logo_jetour_blanc": "",
+  "logo_jtgroup_blanc": "",
+  "image_partage_defaut": "",
+  "hero": {
+    "image_bureau": "",
+    "image_mobile": "",
+    "alt": "",
+    "description_attendue": "Photo officielle JETOUR plein cadre, véhicule décentré à droite, espace libre à gauche pour le texte"
+  },
+  "soueast": {
+    "image": "",
+    "alt": "",
+    "description_attendue": "Photo officielle SOUEAST fournie par JT GROUP ou le constructeur"
+  },
+  "showroom_image": "",
+  "apres_vente_image": ""
+}
