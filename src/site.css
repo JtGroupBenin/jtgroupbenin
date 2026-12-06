@@ -60,6 +60,12 @@ button { font: inherit; color: inherit; }
 @media (min-width: 1024px) { .logo-img-jetour { height: 16px; } .logo-img-jtgroup { height: 36px; } }
 .ftr .logo-img-jetour { height: 15px; } .ftr .logo-img-jtgroup { height: 34px; }
 .h-logo { line-height: 1; }
+.brand-l { flex-direction: column; align-items: flex-start; justify-content: center; gap: 7px; }
+.brand-div { display: none; width: 1px; height: 18px; background: var(--line-2); }
+.hdr .logo-img-jetour { height: 12px; }
+.logo-img-soueast { height: 9px; }
+@media (min-width: 1024px) { .hdr .logo-img-jetour { height: 13px; } .logo-img-soueast { height: 10px; } }
+@media (min-width: 1280px) { .brand-l { flex-direction: row; align-items: center; gap: 14px; } .brand-div { display: block; } .hdr .logo-img-jetour { height: 15px; } .logo-img-soueast { height: 12px; } }
 .logo-soueast { height: clamp(18px, 1rem + 1vw, 26px); width: auto; }
 .logo-soueast-lg { height: clamp(24px, 1rem + 2.4vw, 44px); }
 .logo-ph { display: inline-flex; align-items: center; height: 32px; padding: 0 .625rem; border: 1px dashed var(--line-2); border-radius: 2px; font-weight: 700; font-size: .9375rem; letter-spacing: .18em; color: var(--text); white-space: nowrap; }

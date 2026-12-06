@@ -101,7 +101,7 @@ ${jsonld}
 ${S.brouillon ? '<div class="draft" role="note"><strong>Aperçu de validation</strong> — site non publié. Les zones en pointillés attendent les photos officielles.</div>' : ''}
 <header class="hdr">
   <div class="hdr-in">
-    <a class="brand brand-l" href="index.html" aria-label="JETOUR — accueil JT GROUP">${logo('jetour')}</a>
+    <a class="brand brand-l" href="index.html" aria-label="JETOUR et SOUEAST — accueil JT GROUP">${logo('jetour')}${S.logo_soueast_couleur ? `<span class="brand-div" aria-hidden="true"></span><img class="logo-img logo-img-soueast" src="${esc(S.logo_soueast_couleur)}" alt="SOUEAST" width="1083" height="72">` : ''}</a>
     <nav class="nav" id="nav" aria-label="Navigation principale"><ul>${navHTML}</ul></nav>
     <a class="brand brand-r" href="index.html" aria-label="JT GROUP — accueil">${logo('jtgroup')}</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu"><span></span><span></span></button>
