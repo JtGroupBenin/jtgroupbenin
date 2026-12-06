@@ -16,7 +16,7 @@ Site statique généré à partir du catalogue éditable. **Ne pas publier avant
 - La promo s’affiche seulement si `promo_approuvee`, prix et dates sont renseignés, et uniquement pendant la période.
 - « Télécharger la brochure » apparaît dès qu’un PDF est renseigné sur la finition.
 - Une image vide affiche un placeholder « Photo officielle à fournir ».
-- Polices : déposer `HarmonyOS_Sans_Regular/Medium/Bold.woff2` dans `static/assets/fonts/`.
+- Polices : HarmonyOS Sans (Regular, Medium, Bold) en woff2 sous-ensemble latin dans `static/assets/fonts/`.
 
 ## Activation CMS (manuel)
 1. Pousser le projet sur GitHub. 2. Héberger (Netlify ou équivalent) avec `node build.mjs`, dossier `dist`. 3. Activer Identity + Git Gateway, copier `admin/` dans le site publié avec l’index Decap. 

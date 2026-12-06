@@ -13,8 +13,10 @@
   "horaires_approuves": false,
   "horaires": [],
   "garantie": "Garantie 5 ans ou 150 000 km",
-  "logo_jetour_blanc": "",
-  "logo_jtgroup_blanc": "",
+  "logo_jetour_blanc": "assets/logos/jetour-blanc.png",
+  "logo_jtgroup_blanc": "assets/logos/jtgroup-blanc.png",
+  "logo_soueast_blanc": "assets/logos/soueast-blanc.png",
+  "logo_soueast_couleur": "assets/logos/soueast-orange.png",
   "image_partage_defaut": "",
   "hero": {
     "image_bureau": "",

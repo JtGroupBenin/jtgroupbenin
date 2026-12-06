@@ -51,11 +51,15 @@ function media(img = {}, { ratio = '16/9', sizes = '100vw', eager = false, cls =
   </div>`;
 }
 
+const logoSoueast = (cls = '') => S.logo_soueast_blanc
+  ? `<img class="logo-soueast ${cls}" src="${esc(S.logo_soueast_blanc)}" alt="SOUEAST" width="1083" height="72">` : 'SOUEAST';
+
 function logo(kind) {
   const isJ = kind === 'jetour';
   const src = isJ ? S.logo_jetour_blanc : S.logo_jtgroup_blanc;
   const name = isJ ? 'JETOUR' : 'JT GROUP';
-  if (src) return `<img class="logo-img" src="${esc(src)}" alt="${name}" height="28">`;
+  const dims = isJ ? 'width="996" height="96"' : 'width="546" height="160"';
+  if (src) return `<img class="logo-img logo-img-${kind}" src="${esc(src)}" alt="${name}" ${dims}>`;
   return `<span class="logo-ph logo-${kind}" title="Logo officiel ${name} (version blanche transparente) à fournir">${name}</span>`;
 }
 
@@ -87,15 +91,14 @@ ${og ? `<meta property="og:image" content="${esc(S.domaine + '/' + og.replace(/^
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#141517">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141517'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='13' fill='%23f3efe8' text-anchor='middle'%3EJT%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/HarmonyOS_Sans_Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/HarmonyOS_Sans_Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 ${jsonld}
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
-${S.brouillon ? '<div class="draft" role="note"><strong>Aperçu de validation</strong> — site non publié. Les zones en pointillés attendent les visuels et logos officiels.</div>' : ''}
+${S.brouillon ? '<div class="draft" role="note"><strong>Aperçu de validation</strong> — site non publié. Les zones en pointillés attendent les photos officielles.</div>' : ''}
 <header class="hdr">
   <div class="hdr-in">
     <a class="brand brand-l" href="index.html" aria-label="JETOUR — accueil JT GROUP">${logo('jetour')}</a>
@@ -214,7 +217,7 @@ function pageAccueil() {
     ${media({ src: S.soueast.image, alt: S.soueast.alt, description_attendue: S.soueast.description_attendue }, { ratio: '21/9', cls: 'soueast-img', sizes: '100vw' })}
     <div class="wrap soueast-txt">
       <p class="eyebrow">Également au showroom</p>
-      <h2 id="soueast-t" class="h2">SOUEAST</h2>
+      <h2 id="soueast-t" class="h2 h-logo">${logoSoueast()}</h2>
       <p class="lead">Des SUV modernes et connectés, à découvrir chez JT GROUP à Cotonou.</p>
       ${btn('soueast.html', 'Découvrir la gamme SOUEAST', 'ghost')}
     </div>
@@ -254,7 +257,7 @@ function pageSoueast() {
     ${media({ src: S.soueast.image, alt: S.soueast.alt, description_attendue: S.soueast.description_attendue }, { ratio: '21/9', cls: 'soueast-img', eager: true })}
     <div class="wrap soueast-txt">
       <p class="eyebrow">Gamme</p>
-      <h1 id="se-t" class="h1">SOUEAST</h1>
+      <h1 id="se-t" class="h1 h-logo">${logoSoueast('logo-soueast-lg')}</h1>
       <p class="lead">Des SUV modernes et connectés, à découvrir chez JT GROUP à Cotonou.</p>
     </div>
   </section>

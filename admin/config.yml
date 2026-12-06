@@ -95,6 +95,8 @@ collections:
           - { name: brouillon, label: "Mode aperçu (non indexé)", widget: boolean }
           - { name: logo_jetour_blanc, label: "Logo JETOUR blanc transparent", widget: image, required: false }
           - { name: logo_jtgroup_blanc, label: "Logo JT GROUP blanc transparent (sans « Benin »)", widget: image, required: false }
+          - { name: logo_soueast_blanc, label: "Logo SOUEAST blanc", widget: image, required: false }
+          - { name: logo_soueast_couleur, label: "Logo SOUEAST orange", widget: image, required: false }
           - { name: horaires_approuves, label: "Horaires approuvés", widget: boolean }
           - { name: horaires, label: Horaires, widget: list, required: false, fields: [ { name: jours, label: Jours, widget: string }, { name: heures, label: Heures, widget: string } ] }
           - { name: nom, label: Nom, widget: string }

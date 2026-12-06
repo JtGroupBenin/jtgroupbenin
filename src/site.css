@@ -12,7 +12,7 @@
   --text-3: #8f8a82;
   --red: #d3202f;
   --red-h: #e33140;
-  --font: "HarmonyOS Sans", "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font: "HarmonyOS Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --wrap: 1240px;
   --gut: clamp(1.25rem, 4vw, 2.5rem);
   --sec: clamp(4rem, 9vw, 8rem);
@@ -54,7 +54,14 @@ button { font: inherit; color: inherit; }
 .hdr-in { max-width: 1440px; margin-inline: auto; padding-inline: var(--gut); height: 64px; display: flex; align-items: center; gap: 1rem; }
 .brand { display: flex; align-items: center; min-height: 44px; text-decoration: none; }
 .brand-r { margin-left: auto; }
-.logo-img { height: 24px; width: auto; }
+.logo-img { width: auto; }
+.logo-img-jetour { height: 13px; }
+.logo-img-jtgroup { height: 30px; }
+@media (min-width: 1024px) { .logo-img-jetour { height: 16px; } .logo-img-jtgroup { height: 36px; } }
+.ftr .logo-img-jetour { height: 15px; } .ftr .logo-img-jtgroup { height: 34px; }
+.h-logo { line-height: 1; }
+.logo-soueast { height: clamp(18px, 1rem + 1vw, 26px); width: auto; }
+.logo-soueast-lg { height: clamp(24px, 1rem + 2.4vw, 44px); }
 .logo-ph { display: inline-flex; align-items: center; height: 32px; padding: 0 .625rem; border: 1px dashed var(--line-2); border-radius: 2px; font-weight: 700; font-size: .9375rem; letter-spacing: .18em; color: var(--text); white-space: nowrap; }
 .logo-jtgroup { letter-spacing: .1em; }
 .menu-btn { width: 44px; height: 44px; border: 0; background: none; display: grid; place-content: center; gap: 6px; cursor: pointer; margin-right: -10px; }
