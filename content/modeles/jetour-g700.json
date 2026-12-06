@@ -4,11 +4,60 @@
   "nom": "G700",
   "annee": null,
   "description_courte": "Le grand SUV tout-terrain hybride rechargeable de JETOUR, sur châssis séparé, pensé pour l’aventure en grand.",
-  "image_hero": { "src": "", "alt": "", "finition": "", "description_attendue": "JETOUR G700, extérieur 3/4 avant, photo officielle" },
+  "image_hero": {
+    "src": "assets/images/g700/hero-34-avant-1080.webp",
+    "srcset": "assets/images/g700/hero-34-avant-640.webp 640w, assets/images/g700/hero-34-avant-1080.webp 1080w",
+    "srcset_mobile": "assets/images/g700/hero-34-avant-mobile-480.webp 480w, assets/images/g700/hero-34-avant-mobile-800.webp 800w",
+    "alt": "JETOUR G700 orange, vue de trois quarts avant gauche sur une piste de latérite au coucher du soleil",
+    "description_attendue": "",
+    "finition": ""
+  },
   "ordre": 1,
   "statut": "publie",
   "page_prete": false,
   "seo_titre": "JETOUR G700 au Bénin | JT GROUP",
   "seo_description": "Découvrez le JETOUR G700 chez JT GROUP, concessionnaire officiel JETOUR au Bénin. Demandez la disponibilité sur WhatsApp.",
-  "image_partage": ""
+  "image_partage": "assets/images/g700/partage-g700.jpg",
+  "image_carte": {
+    "src": "assets/images/g700/card-g700-800.webp",
+    "srcset": "assets/images/g700/card-g700-480.webp 480w, assets/images/g700/card-g700-800.webp 800w",
+    "alt": "JETOUR G700 orange vu de trois quarts avant"
+  },
+  "galerie": [
+    {
+      "src": "assets/images/g700/34-avant-1080.webp",
+      "srcset": "assets/images/g700/34-avant-640.webp 640w, assets/images/g700/34-avant-1080.webp 1080w",
+      "alt": "JETOUR G700 orange, trois quarts avant gauche",
+      "type": "Extérieur",
+      "legende": "Trois quarts avant"
+    },
+    {
+      "src": "assets/images/g700/profil-1080.webp",
+      "srcset": "assets/images/g700/profil-640.webp 640w, assets/images/g700/profil-1080.webp 1080w",
+      "alt": "JETOUR G700 orange, vue de profil devant une lagune",
+      "type": "Extérieur",
+      "legende": "Profil"
+    },
+    {
+      "src": "assets/images/g700/face-avant-1080.webp",
+      "srcset": "assets/images/g700/face-avant-640.webp 640w, assets/images/g700/face-avant-1080.webp 1080w",
+      "alt": "JETOUR G700, face avant avec calandre JETOUR et plaque G700",
+      "type": "Extérieur",
+      "legende": "Face avant"
+    },
+    {
+      "src": "assets/images/g700/34-avant-droit-1080.webp",
+      "srcset": "assets/images/g700/34-avant-droit-640.webp 640w, assets/images/g700/34-avant-droit-1080.webp 1080w",
+      "alt": "JETOUR G700 orange, trois quarts avant droit",
+      "type": "Extérieur",
+      "legende": "Trois quarts avant droit"
+    },
+    {
+      "src": "assets/images/g700/34-arriere-1080.webp",
+      "srcset": "assets/images/g700/34-arriere-640.webp 640w, assets/images/g700/34-arriere-1080.webp 1080w",
+      "alt": "JETOUR G700 orange, trois quarts arrière avec roue de secours",
+      "type": "Extérieur",
+      "legende": "Trois quarts arrière"
+    }
+  ]
 }

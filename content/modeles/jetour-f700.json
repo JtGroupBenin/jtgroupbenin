@@ -4,11 +4,54 @@
   "nom": "F700",
   "annee": null,
   "description_courte": "Le pick-up hybride rechargeable de JETOUR : châssis séparé, transmission intégrale et vraie benne pour le travail comme pour les loisirs.",
-  "image_hero": { "src": "", "alt": "", "finition": "", "description_attendue": "JETOUR F700, extérieur 3/4 avant, photo officielle" },
+  "image_hero": {
+    "src": "",
+    "alt": "",
+    "finition": "",
+    "description_attendue": "JETOUR F700, extérieur 3/4 avant, photo officielle"
+  },
   "ordre": 2,
   "statut": "publie",
   "page_prete": false,
   "seo_titre": "JETOUR F700 au Bénin | JT GROUP",
   "seo_description": "Découvrez le pick-up JETOUR F700 chez JT GROUP, concessionnaire officiel JETOUR au Bénin. Demandez la disponibilité sur WhatsApp.",
-  "image_partage": ""
+  "image_partage": "",
+  "galerie": [
+    {
+      "src": "assets/images/f700/planche-bord-1600.webp",
+      "srcset": "assets/images/f700/planche-bord-640.webp 640w, assets/images/f700/planche-bord-1024.webp 1024w, assets/images/f700/planche-bord-1600.webp 1600w",
+      "alt": "Poste de conduite du JETOUR F700, cuir camel et double écran",
+      "legende": "Planche de bord",
+      "type": "Intérieur",
+      "a_confirmer": true,
+      "a_confirmer_libelle": "modèle"
+    },
+    {
+      "src": "assets/images/f700/sieges-1600.webp",
+      "srcset": "assets/images/f700/sieges-640.webp 640w, assets/images/f700/sieges-1024.webp 1024w, assets/images/f700/sieges-1600.webp 1600w",
+      "alt": "Habitacle du JETOUR F700, sièges en cuir camel à l’avant et à l’arrière",
+      "legende": "Sièges",
+      "type": "Intérieur",
+      "a_confirmer": true,
+      "a_confirmer_libelle": "modèle"
+    },
+    {
+      "src": "assets/images/f700/combine-instruments-1600.webp",
+      "srcset": "assets/images/f700/combine-instruments-640.webp 640w, assets/images/f700/combine-instruments-1024.webp 1024w, assets/images/f700/combine-instruments-1600.webp 1600w",
+      "alt": "Combiné d’instruments numérique du JETOUR F700",
+      "legende": "Combiné numérique",
+      "type": "Intérieur",
+      "a_confirmer": true,
+      "a_confirmer_libelle": "modèle"
+    },
+    {
+      "src": "assets/images/f700/refrigerateur-1600.webp",
+      "srcset": "assets/images/f700/refrigerateur-640.webp 640w, assets/images/f700/refrigerateur-1024.webp 1024w, assets/images/f700/refrigerateur-1600.webp 1600w",
+      "alt": "Console centrale du JETOUR F700 avec réfrigérateur intégré",
+      "legende": "Réfrigérateur embarqué",
+      "type": "Intérieur",
+      "a_confirmer": true,
+      "a_confirmer_libelle": "modèle"
+    }
+  ]
 }

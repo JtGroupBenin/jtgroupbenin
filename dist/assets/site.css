@@ -223,6 +223,7 @@ button { font: inherit; color: inherit; }
 .mhero-price { margin-top: 1.25rem; font-size: var(--t-lg); font-weight: 600; }
 .mhero-price span { color: var(--text-3); font-weight: 400; font-size: var(--t-sm); margin-right: .375rem; }
 .mhero-img { border-radius: 0; }
+@media (max-width: 599px) { .media.has-m { aspect-ratio: 4/5 !important; } }
 @media (min-width: 1440px) { .mhero-img { border-radius: var(--r); } }
 .mhero-cap { font-size: var(--t-xs); color: var(--text-3); padding: .75rem var(--gut) 0; }
 .facts { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--line); margin-top: 2.5rem; }

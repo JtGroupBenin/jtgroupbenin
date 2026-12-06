@@ -41,7 +41,9 @@ const ICON = {
 function media(img = {}, { ratio = '16/9', sizes = '100vw', eager = false, cls = '' } = {}) {
   if (img.src) {
     const srcset = img.srcset ? ` srcset="${esc(img.srcset)}" sizes="${esc(sizes)}"` : '';
-    return `<img class="media ${cls}" src="${esc(img.src)}"${srcset} alt="${esc(img.alt)}" style="aspect-ratio:${ratio}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+    const tag = `<img class="media ${cls}${img.srcset_mobile ? ' has-m' : ''}" src="${esc(img.src)}"${srcset} alt="${esc(img.alt)}" style="aspect-ratio:${ratio}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+    // Recadrage portrait dédié au mobile (photos verticales fournies par JT GROUP)
+    return img.srcset_mobile ? `<picture><source media="(max-width: 599px)" srcset="${esc(img.srcset_mobile)}" sizes="100vw">${tag}</picture>` : tag;
   }
   const label = img.description_attendue || 'Visuel officiel';
   return `<div class="media ph ${cls}" style="aspect-ratio:${ratio}" role="img" aria-label="Photo officielle à fournir : ${esc(label)}">
@@ -373,25 +375,30 @@ function pageModele(m) {
   </section>`;
 
   // Galerie : chaque image est rattachée à sa finition
-  const imgs = fins.flatMap(f => [
-    ...f.galerie_exterieur.map(i => ({ ...i, f, type: 'Extérieur' })),
-    ...f.galerie_interieur.map(i => ({ ...i, f, type: 'Intérieur' })),
-  ]);
+  const imgs = [
+    ...fins.flatMap(f => [
+      ...f.galerie_exterieur.map(i => ({ ...i, f, type: 'Extérieur' })),
+      ...f.galerie_interieur.map(i => ({ ...i, f, type: 'Intérieur' })),
+    ]),
+    // Galerie au niveau du modèle (quand les finitions ne sont pas encore saisies)
+    ...(m.galerie || []).filter(i => i.src).map(i => ({ ...i, f: null, type: i.type === 'Intérieur' ? 'Intérieur' : 'Extérieur' })),
+  ];
+  const filtre = fins.length > 1 && imgs.some(i => i.f);
   const gallery = imgs.length ? `
   <section class="sec sec-gallery" aria-labelledby="gal-t">
     <div class="wrap">
       <div class="sec-head">
         <h2 id="gal-t" class="h2">Galerie</h2>
-        <div class="seg" role="group" aria-label="Filtrer la galerie par finition">
+        ${filtre ? `<div class="seg" role="group" aria-label="Filtrer la galerie par finition">
           <button type="button" class="seg-b" aria-pressed="true" data-filter="all">Toutes</button>
           ${fins.map(f => `<button type="button" class="seg-b" aria-pressed="false" data-filter="${f.id}">${esc(f.libelle)}</button>`).join('')}
-        </div>
+        </div>` : ''}
       </div>
-      ${['Extérieur', 'Intérieur'].map(type => `
+      ${['Extérieur', 'Intérieur'].filter(type => imgs.some(i => i.type === type)).map(type => `
       <h3 class="gal-sub">${type}</h3>
-      <ul class="gal">${imgs.filter(i => i.type === type).map(i => `<li class="gal-i" data-trim="${i.f.id}">
+      <ul class="gal">${imgs.filter(i => i.type === type).map(i => `<li class="gal-i" data-trim="${i.f ? i.f.id : 'all'}">
         <figure>${media(i, { ratio: '3/2', sizes: '(min-width: 960px) 33vw, (min-width: 600px) 50vw, 100vw' })}
-        <figcaption><span class="chip">${esc(i.f.libelle)}</span> ${type}${S.brouillon && i.a_confirmer ? ' <span class="chip chip-review">finition à confirmer</span>' : ''}</figcaption></figure></li>`).join('')}</ul>`).join('')}
+        <figcaption>${i.f ? `<span class="chip">${esc(i.f.libelle)}</span> ` : ''}${i.legende ? esc(i.legende) : type}${S.brouillon && i.a_confirmer ? ` <span class="chip chip-review">${i.f ? 'finition' : esc(i.a_confirmer_libelle || 'modèle')} à confirmer</span>` : ''}</figcaption></figure></li>`).join('')}</ul>`).join('')}
     </div>
   </section>` : '';
 
