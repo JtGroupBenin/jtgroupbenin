@@ -17,52 +17,8 @@
   "promo_fin": "",
   "promo_approuvee": false,
   "disponibilite": "sur_demande",
-  "galerie_exterieur": [
-    {
-      "src": "assets/images/t2/adv-34-avant-1600.webp",
-      "srcset": "assets/images/t2/adv-34-avant-640.webp 640w, assets/images/t2/adv-34-avant-1024.webp 1024w, assets/images/t2/adv-34-avant-1600.webp 1600w",
-      "alt": "JETOUR T2 Adventure, trois quarts avant gauche",
-      "description_attendue": "",
-      "a_confirmer": true
-    },
-    {
-      "src": "assets/images/t2/adv-profil-1600.webp",
-      "srcset": "assets/images/t2/adv-profil-640.webp 640w, assets/images/t2/adv-profil-1024.webp 1024w, assets/images/t2/adv-profil-1600.webp 1600w",
-      "alt": "JETOUR T2 Adventure, vue de profil avec barres de toit jaunes",
-      "description_attendue": "",
-      "a_confirmer": true
-    },
-    {
-      "src": "assets/images/t2/adv-34-arriere-1600.webp",
-      "srcset": "assets/images/t2/adv-34-arriere-640.webp 640w, assets/images/t2/adv-34-arriere-1024.webp 1024w, assets/images/t2/adv-34-arriere-1600.webp 1600w",
-      "alt": "JETOUR T2 Adventure, trois quarts arrière avec roue de secours",
-      "description_attendue": "",
-      "a_confirmer": true
-    },
-    {
-      "src": "assets/images/t2/adv-34-dessus-1600.webp",
-      "srcset": "assets/images/t2/adv-34-dessus-640.webp 640w, assets/images/t2/adv-34-dessus-1024.webp 1024w, assets/images/t2/adv-34-dessus-1600.webp 1600w",
-      "alt": "JETOUR T2 Adventure, vue plongeante de trois quarts avant",
-      "description_attendue": "",
-      "a_confirmer": true
-    }
-  ],
-  "galerie_interieur": [
-    {
-      "src": "assets/images/t2/adv-planche-bord-1600.webp",
-      "srcset": "assets/images/t2/adv-planche-bord-640.webp 640w, assets/images/t2/adv-planche-bord-1024.webp 1024w, assets/images/t2/adv-planche-bord-1600.webp 1600w",
-      "alt": "Planche de bord du JETOUR T2, sièges noirs à surpiqûres rouges",
-      "description_attendue": "",
-      "a_confirmer": true
-    },
-    {
-      "src": "assets/images/t2/adv-console-xmode-1600.webp",
-      "srcset": "assets/images/t2/adv-console-xmode-640.webp 640w, assets/images/t2/adv-console-xmode-1024.webp 1024w, assets/images/t2/adv-console-xmode-1600.webp 1600w",
-      "alt": "Console centrale du JETOUR T2 avec sélecteur de modes de conduite",
-      "description_attendue": "",
-      "a_confirmer": true
-    }
-  ],
+  "galerie_exterieur": [],
+  "galerie_interieur": [],
   "brochure_pdf": "",
   "whatsapp_message": "Bonjour JT GROUP, je souhaite connaître la disponibilité du JETOUR T2 Adventure 5 places."
 }

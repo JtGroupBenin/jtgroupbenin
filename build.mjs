@@ -424,7 +424,7 @@ function pageModele(m) {
       </div>
     </div>
     <div class="wrap-wide">${media(m.image_hero, { ratio: '16/9', eager: true, sizes: '(min-width: 1400px) 1400px, 100vw', cls: 'mhero-img' })}
-      ${m.image_hero.finition ? `<p class="mhero-cap">Modèle présenté : ${esc(m.image_hero.finition)}${S.brouillon && m.image_hero.a_confirmer ? ' <span class="chip chip-review">finition à confirmer</span>' : ''}</p>` : (fins.length ? '<p class="mhero-cap">Modèle présenté : finition à préciser avec la photo officielle</p>' : '')}
+      ${m.image_hero.finition ? `<p class="mhero-cap">Modèle présenté : ${esc(m.image_hero.finition)}${S.brouillon && m.image_hero.a_confirmer ? ' <span class="chip chip-review">finition à confirmer</span>' : ''}</p>` : (fins.length && S.brouillon ? '<p class="mhero-cap">Modèle présenté : <span class="chip chip-review">finition à confirmer</span></p>' : '')}
     </div>
     <div class="wrap">${keyFacts}</div>
   </section>

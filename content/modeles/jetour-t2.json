@@ -5,11 +5,12 @@
   "annee": 2027,
   "description_courte": "Le SUV tout-terrain au style affirmé, en 5 ou 7 places, avec moteur 2,0 L turbo et quatre roues motrices.",
   "image_hero": {
-    "src": "assets/images/t2/adv-34-avant-1600.webp",
-    "srcset": "assets/images/t2/adv-34-avant-640.webp 640w, assets/images/t2/adv-34-avant-1024.webp 1024w, assets/images/t2/adv-34-avant-1600.webp 1600w, assets/images/t2/adv-34-avant-2048.webp 2048w",
-    "alt": "JETOUR T2 2027 gris, vue de trois quarts avant gauche, jantes à inserts jaunes",
+    "src": "assets/images/t2/hero-34-avant-1080.webp",
+    "srcset": "assets/images/t2/hero-34-avant-640.webp 640w, assets/images/t2/hero-34-avant-1080.webp 1080w",
+    "srcset_mobile": "assets/images/t2/hero-34-avant-mobile-480.webp 480w, assets/images/t2/hero-34-avant-mobile-800.webp 800w",
+    "alt": "JETOUR T2 2027 gris avec galerie de toit et échelle latérale, vue de trois quarts avant gauche",
     "description_attendue": "",
-    "finition": "Adventure 5 places",
+    "finition": "",
     "a_confirmer": true
   },
   "ordre": 4,
@@ -21,6 +22,71 @@
   "image_carte": {
     "src": "assets/images/t2/card-t2-800.webp",
     "srcset": "assets/images/t2/card-t2-480.webp 480w, assets/images/t2/card-t2-800.webp 800w",
-    "alt": "JETOUR T2 2027 vu de trois quarts avant"
-  }
+    "alt": "JETOUR T2 2027 gris vu de trois quarts avant"
+  },
+  "galerie": [
+    {
+      "src": "assets/images/t2/34-avant-1080.webp",
+      "srcset": "assets/images/t2/34-avant-640.webp 640w, assets/images/t2/34-avant-1080.webp 1080w",
+      "alt": "JETOUR T2 gris, trois quarts avant gauche",
+      "legende": "Trois quarts avant",
+      "type": "Extérieur",
+      "a_confirmer": true,
+      "note_apercu": "finition à confirmer"
+    },
+    {
+      "src": "assets/images/t2/profil-1080.webp",
+      "srcset": "assets/images/t2/profil-640.webp 640w, assets/images/t2/profil-1080.webp 1080w",
+      "alt": "JETOUR T2 gris, vue de profil avec galerie de toit",
+      "legende": "Profil",
+      "type": "Extérieur",
+      "a_confirmer": true,
+      "note_apercu": "finition à confirmer"
+    },
+    {
+      "src": "assets/images/t2/34-arriere-1080.webp",
+      "srcset": "assets/images/t2/34-arriere-640.webp 640w, assets/images/t2/34-arriere-1080.webp 1080w",
+      "alt": "JETOUR T2, trois quarts arrière avec roue de secours carénée et échelle",
+      "legende": "Trois quarts arrière",
+      "type": "Extérieur",
+      "a_confirmer": true,
+      "note_apercu": "finition à confirmer"
+    },
+    {
+      "src": "assets/images/t2/face-avant-1080.webp",
+      "srcset": "assets/images/t2/face-avant-640.webp 640w, assets/images/t2/face-avant-1080.webp 1080w",
+      "alt": "JETOUR T2, face avant avec calandre JETOUR et feux de toit",
+      "legende": "Face avant",
+      "type": "Extérieur",
+      "a_confirmer": true,
+      "note_apercu": "finition à confirmer"
+    },
+    {
+      "src": "assets/images/t2/porte-conducteur-1080.webp",
+      "srcset": "assets/images/t2/porte-conducteur-640.webp 640w, assets/images/t2/porte-conducteur-1080.webp 1080w",
+      "alt": "Poste de conduite du JETOUR T2 vu depuis la porte conducteur, sièges noirs à surpiqûres rouges",
+      "legende": "Accès conducteur",
+      "type": "Intérieur",
+      "a_confirmer": true,
+      "note_apercu": "finition à confirmer"
+    },
+    {
+      "src": "assets/images/t2/combine-instruments-1080.webp",
+      "srcset": "assets/images/t2/combine-instruments-640.webp 640w, assets/images/t2/combine-instruments-1080.webp 1080w",
+      "alt": "Volant et combiné d’instruments numérique du JETOUR T2",
+      "legende": "Combiné numérique",
+      "type": "Intérieur",
+      "a_confirmer": true,
+      "note_apercu": "finition à confirmer"
+    },
+    {
+      "src": "assets/images/t2/planche-bord-1080.webp",
+      "srcset": "assets/images/t2/planche-bord-640.webp 640w, assets/images/t2/planche-bord-1080.webp 1080w",
+      "alt": "Planche de bord du JETOUR T2 avec grand écran central",
+      "legende": "Planche de bord",
+      "type": "Intérieur",
+      "a_confirmer": true,
+      "note_apercu": "finition à confirmer"
+    }
+  ]
 }

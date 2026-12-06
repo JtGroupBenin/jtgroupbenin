@@ -17,52 +17,8 @@
   "promo_fin": "",
   "promo_approuvee": false,
   "disponibilite": "sur_demande",
-  "galerie_exterieur": [
-    {
-      "src": "assets/images/t2/lux-face-avant-1600.webp",
-      "srcset": "assets/images/t2/lux-face-avant-640.webp 640w, assets/images/t2/lux-face-avant-1024.webp 1024w, assets/images/t2/lux-face-avant-1600.webp 1600w",
-      "alt": "JETOUR T2 Luxury 7 places, vue de face",
-      "description_attendue": ""
-    },
-    {
-      "src": "assets/images/t2/lux-34-arriere-dessus-1600.webp",
-      "srcset": "assets/images/t2/lux-34-arriere-dessus-640.webp 640w, assets/images/t2/lux-34-arriere-dessus-1024.webp 1024w, assets/images/t2/lux-34-arriere-dessus-1600.webp 1600w",
-      "alt": "JETOUR T2 Luxury 7 places, trois quarts arrière en vue plongeante",
-      "description_attendue": ""
-    },
-    {
-      "src": "assets/images/t2/lux-face-arriere-1600.webp",
-      "srcset": "assets/images/t2/lux-face-arriere-640.webp 640w, assets/images/t2/lux-face-arriere-1024.webp 1024w, assets/images/t2/lux-face-arriere-1600.webp 1600w",
-      "alt": "JETOUR T2 Luxury 7 places, vue arrière avec roue de secours",
-      "description_attendue": ""
-    }
-  ],
-  "galerie_interieur": [
-    {
-      "src": "assets/images/t2/lux-planche-bord-1600.webp",
-      "srcset": "assets/images/t2/lux-planche-bord-640.webp 640w, assets/images/t2/lux-planche-bord-1024.webp 1024w, assets/images/t2/lux-planche-bord-1600.webp 1600w",
-      "alt": "JETOUR T2 Luxury, planche de bord et toit ouvrant",
-      "description_attendue": ""
-    },
-    {
-      "src": "assets/images/t2/lux-poste-conduite-1600.webp",
-      "srcset": "assets/images/t2/lux-poste-conduite-640.webp 640w, assets/images/t2/lux-poste-conduite-1024.webp 1024w, assets/images/t2/lux-poste-conduite-1600.webp 1600w",
-      "alt": "JETOUR T2 Luxury, poste de conduite vu côté passager",
-      "description_attendue": ""
-    },
-    {
-      "src": "assets/images/t2/lux-sieges-arriere-1600.webp",
-      "srcset": "assets/images/t2/lux-sieges-arriere-640.webp 640w, assets/images/t2/lux-sieges-arriere-1024.webp 1024w, assets/images/t2/lux-sieges-arriere-1600.webp 1600w",
-      "alt": "JETOUR T2 Luxury, deuxième et troisième rangées de sièges",
-      "description_attendue": ""
-    },
-    {
-      "src": "assets/images/t2/lux-coffre-1600.webp",
-      "srcset": "assets/images/t2/lux-coffre-640.webp 640w, assets/images/t2/lux-coffre-1024.webp 1024w, assets/images/t2/lux-coffre-1600.webp 1600w",
-      "alt": "JETOUR T2 Luxury, espace de chargement sièges rabattus",
-      "description_attendue": ""
-    }
-  ],
+  "galerie_exterieur": [],
+  "galerie_interieur": [],
   "brochure_pdf": "",
   "whatsapp_message": "Bonjour JT GROUP, je souhaite connaître la disponibilité du JETOUR T2 Luxury 7 places."
 }
