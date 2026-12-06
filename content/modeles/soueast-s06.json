@@ -1,0 +1,77 @@
+{
+  "id": "soueast-s06",
+  "marque": "SOUEAST",
+  "nom": "S06",
+  "annee": null,
+  "description_courte": "Le SUV SOUEAST S06, à la silhouette élancée de coupé, à découvrir au showroom de Cotonou.",
+  "image_hero": {
+    "src": "assets/images/s06/hero-34-avant-1080.webp",
+    "srcset": "assets/images/s06/hero-34-avant-640.webp 640w, assets/images/s06/hero-34-avant-1080.webp 1080w",
+    "srcset_mobile": "assets/images/s06/hero-34-avant-mobile-480.webp 480w, assets/images/s06/hero-34-avant-mobile-800.webp 800w",
+    "alt": "SUV SOUEAST S06 gris vu de trois quarts avant sur une avenue en bord de mer au coucher du soleil",
+    "finition": "",
+    "description_attendue": ""
+  },
+  "ordre": 11,
+  "statut": "publie",
+  "page_prete": false,
+  "seo_titre": "SOUEAST S06 au Bénin | JT GROUP",
+  "seo_description": "Découvrez le SUV SOUEAST S06 au showroom JETOUR & SOUEAST de JT GROUP, Avenue Clozel à Cotonou. Demandez la disponibilité sur WhatsApp.",
+  "image_partage": "assets/images/s06/partage-s06.jpg",
+  "image_carte": {
+    "src": "assets/images/s06/card-s06-800.webp",
+    "srcset": "assets/images/s06/card-s06-480.webp 480w, assets/images/s06/card-s06-800.webp 800w",
+    "alt": "SOUEAST S06 vu de trois quarts avant"
+  },
+  "galerie": [
+    {
+      "src": "assets/images/s06/34-avant-1080.webp",
+      "srcset": "assets/images/s06/34-avant-640.webp 640w, assets/images/s06/34-avant-1080.webp 1080w",
+      "alt": "SOUEAST S06 gris, trois quarts avant gauche",
+      "type": "Extérieur",
+      "legende": "Trois quarts avant"
+    },
+    {
+      "src": "assets/images/s06/face-avant-1080.webp",
+      "srcset": "assets/images/s06/face-avant-640.webp 640w, assets/images/s06/face-avant-1080.webp 1080w",
+      "alt": "SOUEAST S06, face avant",
+      "type": "Extérieur",
+      "legende": "Face avant"
+    },
+    {
+      "src": "assets/images/s06/profil-1080.webp",
+      "srcset": "assets/images/s06/profil-640.webp 640w, assets/images/s06/profil-1080.webp 1080w",
+      "alt": "SOUEAST S06, vue de profil",
+      "type": "Extérieur",
+      "legende": "Profil"
+    },
+    {
+      "src": "assets/images/s06/34-avant-haut-1080.webp",
+      "srcset": "assets/images/s06/34-avant-haut-640.webp 640w, assets/images/s06/34-avant-haut-1080.webp 1080w",
+      "alt": "SOUEAST S06, trois quarts avant droit vu en plongée",
+      "type": "Extérieur",
+      "legende": "Vue plongeante avant"
+    },
+    {
+      "src": "assets/images/s06/34-arriere-1080.webp",
+      "srcset": "assets/images/s06/34-arriere-640.webp 640w, assets/images/s06/34-arriere-1080.webp 1080w",
+      "alt": "SOUEAST S06, trois quarts arrière gauche",
+      "type": "Extérieur",
+      "legende": "Trois quarts arrière"
+    },
+    {
+      "src": "assets/images/s06/planche-bord-1600.webp",
+      "srcset": "assets/images/s06/planche-bord-640.webp 640w, assets/images/s06/planche-bord-1024.webp 1024w, assets/images/s06/planche-bord-1600.webp 1600w",
+      "alt": "Planche de bord du SOUEAST S06, habillage orange et écran central",
+      "type": "Intérieur",
+      "legende": "Planche de bord"
+    },
+    {
+      "src": "assets/images/s06/sieges-1600.webp",
+      "srcset": "assets/images/s06/sieges-640.webp 640w, assets/images/s06/sieges-1024.webp 1024w, assets/images/s06/sieges-1600.webp 1600w",
+      "alt": "Sièges du SOUEAST S06 en cuir orange",
+      "type": "Intérieur",
+      "legende": "Sièges"
+    }
+  ]
+}

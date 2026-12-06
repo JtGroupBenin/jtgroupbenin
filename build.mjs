@@ -216,7 +216,7 @@ function pageAccueil() {
   </section>
 
   <section class="soueast" aria-labelledby="soueast-t">
-    ${media({ src: S.soueast.image, alt: S.soueast.alt, description_attendue: S.soueast.description_attendue }, { ratio: '21/9', cls: 'soueast-img', sizes: '100vw' })}
+    ${media({ ...S.soueast, src: S.soueast.image }, { ratio: '21/9', cls: 'soueast-img', sizes: '100vw' })}
     <div class="wrap soueast-txt">
       <p class="eyebrow">Également au showroom</p>
       <h2 id="soueast-t" class="h2 h-logo">${logoSoueast()}</h2>
@@ -256,7 +256,7 @@ function pageSoueast() {
   const se = modeles.filter(m => m.marque === 'SOUEAST');
   const body = `
   <section class="soueast soueast-page" aria-labelledby="se-t">
-    ${media({ src: S.soueast.image, alt: S.soueast.alt, description_attendue: S.soueast.description_attendue }, { ratio: '21/9', cls: 'soueast-img', eager: true })}
+    ${media({ ...S.soueast, src: S.soueast.image }, { ratio: '21/9', cls: 'soueast-img', eager: true })}
     <div class="wrap soueast-txt">
       <p class="eyebrow">Gamme</p>
       <h1 id="se-t" class="h1 h-logo">${logoSoueast('logo-soueast-lg')}</h1>
@@ -265,7 +265,7 @@ function pageSoueast() {
   </section>
   <section class="sec sec-tight">
     <div class="wrap">
-      ${se.length ? `<h2 class="h2">Les modèles SOUEAST</h2><ul class="mgrid">${se.map(carteModele).join('')}</ul>` : `
+      ${se.length ? `<h2 class="h2">Les modèles SOUEAST</h2><ul class="mgrid${se.length < 4 ? ' mgrid-2' : ''}">${se.map(carteModele).join('')}</ul>` : `
       <div class="empty">
         <h2 class="h3">La gamme SOUEAST arrive bientôt en ligne</h2>
         <p>Pour connaître les modèles SOUEAST disponibles au showroom, écrivez-nous sur WhatsApp.</p>

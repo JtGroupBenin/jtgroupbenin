@@ -26,8 +26,10 @@
     "srcset": "assets/images/t2/accueil-t2-800.webp 800w, assets/images/t2/accueil-t2-1080.webp 1080w"
   },
   "soueast": {
-    "image": "",
-    "alt": "",
+    "image": "assets/images/soueast/bandeau-s07-1080.webp",
+    "srcset": "assets/images/soueast/bandeau-s07-1080.webp 1080w",
+    "srcset_mobile": "assets/images/soueast/bandeau-s07-mobile-480.webp 480w, assets/images/soueast/bandeau-s07-mobile-800.webp 800w",
+    "alt": "SUV SOUEAST S07 gris vu de profil sur une avenue en bord de mer",
     "description_attendue": "Photo officielle SOUEAST fournie par JT GROUP ou le constructeur"
   },
   "showroom_image": "",
