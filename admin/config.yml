@@ -52,6 +52,7 @@ collections:
           - { name: legende, label: "Légende", widget: string, required: false }
           - { name: type, label: Type, widget: select, options: [Extérieur, Intérieur] }
           - { name: a_confirmer, label: "À confirmer (aperçu uniquement)", widget: boolean, required: false }
+          - { name: note_apercu, label: "Mention dans l’aperçu (ex. photo provisoire)", widget: string, required: false }
       - { name: ordre, label: "Ordre d’affichage", widget: number }
       - { name: statut, label: "Statut de publication", widget: select, options: [{label: Publié, value: publie}, {label: Brouillon, value: brouillon}] }
       - { name: page_prete, label: "Fiche détaillée prête", widget: boolean, default: false }

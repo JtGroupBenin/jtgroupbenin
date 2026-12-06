@@ -58,6 +58,42 @@
       "alt": "JETOUR G700 orange, trois quarts arrière avec roue de secours",
       "type": "Extérieur",
       "legende": "Trois quarts arrière"
+    },
+    {
+      "src": "assets/images/g700-interieur/planche-bord-1600.webp",
+      "srcset": "assets/images/g700-interieur/planche-bord-640.webp 640w, assets/images/g700-interieur/planche-bord-1024.webp 1024w, assets/images/g700-interieur/planche-bord-1600.webp 1600w",
+      "alt": "Poste de conduite du JETOUR G700, cuir camel et double écran",
+      "legende": "Planche de bord",
+      "type": "Intérieur",
+      "a_confirmer": true,
+      "note_apercu": "photo provisoire"
+    },
+    {
+      "src": "assets/images/g700-interieur/sieges-1600.webp",
+      "srcset": "assets/images/g700-interieur/sieges-640.webp 640w, assets/images/g700-interieur/sieges-1024.webp 1024w, assets/images/g700-interieur/sieges-1600.webp 1600w",
+      "alt": "Habitacle du JETOUR G700, sièges en cuir camel à l’avant et à l’arrière",
+      "legende": "Sièges",
+      "type": "Intérieur",
+      "a_confirmer": true,
+      "note_apercu": "photo provisoire"
+    },
+    {
+      "src": "assets/images/g700-interieur/combine-instruments-1600.webp",
+      "srcset": "assets/images/g700-interieur/combine-instruments-640.webp 640w, assets/images/g700-interieur/combine-instruments-1024.webp 1024w, assets/images/g700-interieur/combine-instruments-1600.webp 1600w",
+      "alt": "Combiné d’instruments numérique du JETOUR G700",
+      "legende": "Combiné numérique",
+      "type": "Intérieur",
+      "a_confirmer": true,
+      "note_apercu": "photo provisoire"
+    },
+    {
+      "src": "assets/images/g700-interieur/refrigerateur-1600.webp",
+      "srcset": "assets/images/g700-interieur/refrigerateur-640.webp 640w, assets/images/g700-interieur/refrigerateur-1024.webp 1024w, assets/images/g700-interieur/refrigerateur-1600.webp 1600w",
+      "alt": "Console centrale du JETOUR G700 avec réfrigérateur intégré",
+      "legende": "Réfrigérateur embarqué",
+      "type": "Intérieur",
+      "a_confirmer": true,
+      "note_apercu": "photo provisoire"
     }
   ]
 }

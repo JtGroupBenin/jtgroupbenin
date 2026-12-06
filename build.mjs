@@ -398,7 +398,7 @@ function pageModele(m) {
       <h3 class="gal-sub">${type}</h3>
       <ul class="gal">${imgs.filter(i => i.type === type).map(i => `<li class="gal-i" data-trim="${i.f ? i.f.id : 'all'}">
         <figure>${media(i, { ratio: '3/2', sizes: '(min-width: 960px) 33vw, (min-width: 600px) 50vw, 100vw' })}
-        <figcaption>${i.f ? `<span class="chip">${esc(i.f.libelle)}</span> ` : ''}${i.legende ? esc(i.legende) : type}${S.brouillon && i.a_confirmer ? ` <span class="chip chip-review">${i.f ? 'finition' : esc(i.a_confirmer_libelle || 'modèle')} à confirmer</span>` : ''}</figcaption></figure></li>`).join('')}</ul>`).join('')}
+        <figcaption>${i.f ? `<span class="chip">${esc(i.f.libelle)}</span> ` : ''}${i.legende ? esc(i.legende) : type}${S.brouillon && i.a_confirmer ? ` <span class="chip chip-review">${i.note_apercu ? esc(i.note_apercu) : (i.f ? 'finition' : 'modèle') + ' à confirmer'}</span>` : ''}</figcaption></figure></li>`).join('')}</ul>`).join('')}
     </div>
   </section>` : '';
 
