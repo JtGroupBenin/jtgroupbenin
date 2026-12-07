@@ -305,6 +305,7 @@ button { font: inherit; color: inherit; }
 .wa-float span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .wa-float:hover { background: #22b85e; }
 @media (min-width: 1024px) { .wa-float { width: auto; padding: 0 1.25rem 0 1rem; border-radius: 28px; height: 52px; } .wa-float span { position: static; width: auto; height: auto; clip: auto; } .wa-float svg { width: 22px; height: 22px; } }
+.nl-badge .wa-float { bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 64px); transition: bottom .2s; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 

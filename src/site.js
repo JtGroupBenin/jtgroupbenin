@@ -59,3 +59,14 @@
     it.addEventListener('mouseleave', () => clearTimeout(t));
   });
 })();
+
+/* Badge « Powered by Netlify » (offre gratuite) : remonter le bouton WhatsApp tant qu'il est affiché */
+(() => {
+  const sync = () => {
+    const f = document.getElementById('nl-badge-frame');
+    const on = !!f && f.offsetParent !== null && f.getBoundingClientRect().height > 0;
+    document.documentElement.classList.toggle('nl-badge', on);
+  };
+  new MutationObserver(sync).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class', 'hidden'] });
+  addEventListener('load', sync);
+})();
