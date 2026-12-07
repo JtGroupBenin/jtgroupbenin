@@ -370,3 +370,9 @@ button { font: inherit; color: inherit; }
   .acc-prix { font-size: 1.1875rem; }
 }
 @media (prefers-reduced-motion: reduce) { .acc-i, .acc-p, .acc-media img { transition: none !important; } }
+
+.acc-prix-nd { font-weight: 500; }
+.acc-prix-nd .chip { margin-left: .4rem; font-size: .6875rem; text-shadow: none; background: rgba(14,15,17,.7); }
+.trim-nd { padding: 1.25rem 1.5rem; font-size: var(--t-xs); flex: 1; }
+@media (min-width: 900px) { .trim-nd { padding: 1.5rem 2.25rem; } }
+.trim-nd + .trim-specs:empty { display: none; }

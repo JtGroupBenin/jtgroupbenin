@@ -187,7 +187,7 @@ function blocShowroom() {
 
 // ---------- pages ----------
 function panneauAccueil(m, i) {
-  const fins = finitionsDe(m.id).filter(f => f.prix_ttc && f.prix_approuve);
+  const fins = finitionsDe(m.id);
   const titre = titreModele(m);
   const id = `acc-${m.id}`;
   const open = i === 0;
@@ -198,9 +198,9 @@ function panneauAccueil(m, i) {
     : `<div class="acc-media ph"><span class="ph-tag">Photo officielle à fournir</span></div>`;
   const plaque = (cls) => m.plaque ? `<img class="${cls}" src="${esc(m.plaque)}" alt="" height="120">` : `<span class="${cls} acc-txtname">${esc(m.nom)}</span>`;
   const trims = fins.length
-    ? `<ul class="acc-trims">${fins.map(f => `<li><span class="acc-trim">${esc(f.libelle)}</span><span class="acc-prix">${prix(f.prix_ttc)}</span></li>`).join('')}</ul>`
+    ? `<ul class="acc-trims">${fins.map(f => `<li><span class="acc-trim">${esc(f.libelle)}</span>${f.prix_ttc && f.prix_approuve ? `<span class="acc-prix">${prix(f.prix_ttc)}</span>` : `<span class="acc-prix acc-prix-nd">Prix sur demande${S.brouillon ? ' <span class="chip chip-review">prix à fournir</span>' : ''}</span>`}</li>`).join('')}</ul>`
     : `<p class="acc-trims acc-nd">Finitions et prix sur demande${S.brouillon ? ' <span class="chip chip-review">à fournir par JT GROUP</span>' : ''}</p>`;
-  const msg = `Bonjour JT GROUP, je souhaite connaître la disponibilité du ${titre}.`;
+  const msg = fins.length === 1 && fins[0].whatsapp_message ? fins[0].whatsapp_message : `Bonjour JT GROUP, je souhaite connaître la disponibilité du ${titre}.`;
   return `<li class="acc-i${open ? ' is-open' : ''}" data-brand="${esc(m.marque.toLowerCase())}">
       ${pic}
       <button type="button" class="acc-b" aria-expanded="${open}" aria-controls="${id}"><span class="sr-only">${esc(titre)}</span>${plaque('acc-b-plaque')}<span class="acc-b-brand" aria-hidden="true">${esc(m.marque)}</span></button>
@@ -355,12 +355,12 @@ function pageModele(m) {
     ? `<p class="promo" hidden data-start="${esc(f.promo_debut)}" data-end="${esc(f.promo_fin)}"><span class="promo-tag">Offre</span> ${prix(f.promo_prix_ttc)} <span class="promo-dates">jusqu’au ${esc(new Date(f.promo_fin).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }))}</span></p>` : '';
 
   const rows = [
-    ['Places', f => `${f.places} places`],
+    ['Places', f => f.places ? `${f.places} places` : ''],
     ['Motorisation', f => f.motorisation],
     ['Boîte de vitesses', f => f.boite],
     ['Transmission', f => f.transmission],
     ['Modes de conduite', f => f.modes_conduite],
-    ['Sièges', f => f.configuration_sieges ? f.configuration_sieges.replace(/^Configuration des sièges\s*/i, '') : '—'],
+    ['Sièges', f => f.configuration_sieges ? f.configuration_sieges.replace(/^Configuration des sièges\s*/i, '') : (f.motorisation ? '—' : '')],
   ];
 
   const trims = fins.length ? `
@@ -375,7 +375,7 @@ function pageModele(m) {
             <p class="trim-price${f.promo_approuvee ? ' has-promo' : ''}"><span class="trim-price-k">Prix catalogue</span> ${f.prix_ttc ? prix(f.prix_ttc) : 'Prix sur demande'}</p>
             ${promoHTML(f)}
           </header>
-          <dl class="trim-specs">${rows.map(([k, fn]) => `<div><dt>${k}</dt><dd>${esc(nbsp(fn(f)))}</dd></div>`).join('')}</dl>
+          ${rows.some(([, fn]) => fn(f)) ? '' : (S.brouillon ? '<p class="trim-nd"><span class="chip chip-review">caractéristiques à fournir par JT GROUP</span></p>' : '')}<dl class="trim-specs">${rows.filter(([, fn]) => fn(f)).map(([k, fn]) => `<div><dt>${k}</dt><dd>${esc(nbsp(fn(f)))}</dd></div>`).join('')}</dl>
           <div class="trim-cta">
             ${btn(wa(f.whatsapp_message), 'Demander la disponibilité', 'primary', ICON.wa, true)}
             ${f.brochure_pdf ? btn(f.brochure_pdf, 'Télécharger la brochure', 'ghost', ICON.dl) : ''}
