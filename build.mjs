@@ -223,12 +223,12 @@ function pageAccueil() {
   const body = `
   <section class="home-intro" aria-labelledby="hero-t">
     <div class="wrap home-intro-in">
-      <h1 id="hero-t" class="home-h">Découvrez la gamme JETOUR au Bénin</h1>
+      <h1 id="hero-t" class="home-h">Découvrez la gamme JETOUR et SOUEAST au Bénin</h1>
       <div class="home-intro-side">
         <p class="hero-sub">${esc(S.accroche)}</p>
         <div class="btn-row">
           ${btn('#gamme', 'Découvrir les modèles', 'primary')}
-          ${btn(wa('Bonjour JT GROUP, je souhaite des informations sur la gamme JETOUR.'), 'Nous contacter sur WhatsApp', 'ghost', ICON.wa, true)}
+          ${btn(wa('Bonjour JT GROUP, je souhaite des informations sur les gammes JETOUR et SOUEAST.'), 'Nous contacter sur WhatsApp', 'ghost', ICON.wa, true)}
         </div>
       </div>
     </div>
@@ -251,11 +251,11 @@ function pageAccueil() {
     telephone: '+2290197777122', brand: [{ '@type': 'Brand', name: 'JETOUR' }, { '@type': 'Brand', name: 'SOUEAST' }],
     address: { '@type': 'PostalAddress', streetAddress: 'Avenue Clozel, Ganhi', addressLocality: 'Cotonou', addressCountry: 'BJ' },
   })}</script>`;
-  return layout({ file: 'index.html', current: 'index.html', title: 'JT GROUP | Concessionnaire officiel JETOUR au Bénin', description: 'JT GROUP, concessionnaire officiel JETOUR au Bénin. Découvrez les JETOUR G700, F700, X50 et T2 et la gamme SOUEAST au showroom de Ganhi, Cotonou.', body, jsonld: ld });
+  return layout({ file: 'index.html', current: 'index.html', title: 'JT GROUP | Concessionnaire officiel JETOUR et SOUEAST au Bénin', description: 'JT GROUP, concessionnaire officiel JETOUR et SOUEAST au Bénin. Découvrez les JETOUR X50, T2, F700 et G700 et les SOUEAST S06 et S07 au showroom de Ganhi, Cotonou.', body, jsonld: ld });
 }
 
 function pageGamme() {
-  const jetour = modeles.filter(m => m.marque === 'JETOUR');
+  const jetour = modeles.filter(m => m.marque === 'JETOUR').sort((a, b) => (a.ordre_accueil || 99) - (b.ordre_accueil || 99));
   const body = `
   <section class="page-head">
     <div class="wrap">
@@ -268,7 +268,7 @@ function pageGamme() {
     <div class="wrap"><h2 class="sr-only">Modèles JETOUR</h2><ul class="mgrid">${jetour.map(carteModele).join('')}</ul></div>
   </section>
   ${blocGarantie()}`;
-  return layout({ file: 'jetour.html', current: 'jetour.html', title: 'Gamme JETOUR au Bénin | JT GROUP', description: 'Toute la gamme JETOUR chez JT GROUP à Cotonou : G700, F700, X50 et T2. Prix catalogue TTC et disponibilité sur WhatsApp.', body });
+  return layout({ file: 'jetour.html', current: 'jetour.html', title: 'Gamme JETOUR au Bénin | JT GROUP', description: 'Toute la gamme JETOUR chez JT GROUP à Cotonou : X50, T2, F700 et G700. Prix catalogue TTC et disponibilité sur WhatsApp.', body });
 }
 
 function pageSoueast() {
