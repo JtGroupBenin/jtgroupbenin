@@ -55,6 +55,23 @@ collections:
           - { name: type, label: Type, widget: select, options: [Extérieur, Intérieur] }
           - { name: a_confirmer, label: "À confirmer (aperçu uniquement)", widget: boolean, required: false }
           - { name: note_apercu, label: "Mention dans l’aperçu (ex. photo provisoire)", widget: string, required: false }
+          - { name: finition, label: "Finition présentée", widget: string, required: false }
+      - name: couleurs_exterieur
+        label: "Couleurs extérieures"
+        widget: list
+        required: false
+        fields:
+          - { name: nom, label: Nom, widget: string }
+          - { name: teinte, label: "Teinte (code couleur)", widget: color, required: false }
+          - { name: mat, label: Mat, widget: boolean, required: false }
+      - name: couleurs_interieur
+        label: "Couleurs intérieures"
+        widget: list
+        required: false
+        fields:
+          - { name: nom, label: Nom, widget: string }
+          - { name: teintes, label: "Teintes (1 ou 2 codes couleur)", widget: list, required: false, field: { name: teinte, label: Teinte, widget: color } }
+      - { name: garantie_batterie, label: "Garantie batterie (hybrides)", widget: string, required: false }
       - { name: ordre, label: "Ordre d’affichage", widget: number }
       - { name: statut, label: "Statut de publication", widget: select, options: [{label: Publié, value: publie}, {label: Brouillon, value: brouillon}] }
       - { name: page_prete, label: "Fiche détaillée prête", widget: boolean, default: false }
@@ -123,6 +140,22 @@ collections:
           - { name: logo_jtgroup_blanc, label: "Logo JT GROUP blanc transparent (sans « Benin »)", widget: image, required: false }
           - { name: logo_soueast_blanc, label: "Logo SOUEAST blanc", widget: image, required: false }
           - { name: logo_soueast_couleur, label: "Logo SOUEAST orange", widget: image, required: false }
+          - { name: service_centre, label: "Texte centre de service", widget: text, required: false }
+          - name: legal
+            label: "Mentions légales"
+            widget: object
+            required: false
+            fields:
+              - { name: raison_sociale, label: "Raison sociale", widget: string, required: false }
+              - { name: forme_capital, label: "Forme juridique et capital", widget: string, required: false }
+              - { name: rccm, label: RCCM, widget: string, required: false }
+              - { name: ifu, label: IFU, widget: string, required: false }
+              - { name: siege, label: "Siège social", widget: string, required: false }
+              - { name: directeur_publication, label: "Directeur de la publication", widget: string, required: false }
+              - { name: hebergeur, label: "Hébergeur", widget: text, required: false }
+              - { name: duree_conservation, label: "Durée de conservation des données", widget: string, required: false }
+              - { name: autorite, label: "Autorité / cadre légal des données personnelles", widget: text, required: false }
+              - { name: date_maj, label: "Date de mise à jour", widget: string, required: false }
           - { name: horaires_approuves, label: "Horaires approuvés", widget: boolean }
           - { name: horaires, label: Horaires, widget: list, required: false, fields: [ { name: jours, label: Jours, widget: string }, { name: heures, label: Heures, widget: string } ] }
           - { name: nom, label: Nom, widget: string }

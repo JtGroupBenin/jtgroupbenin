@@ -10,8 +10,13 @@
   "email": "contact@jtgroupbenin.com",
   "adresse": "Avenue Clozel, Ganhi, Cotonou, Bénin",
   "itineraire_lien": "https://www.google.com/maps/search/?api=1&query=Avenue%20Clozel%2C%20Ganhi%2C%20Cotonou%2C%20B%C3%A9nin",
-  "horaires_approuves": false,
-  "horaires": [],
+  "horaires_approuves": true,
+  "horaires": [
+    {
+      "jours": "Tous les jours",
+      "heures": "10 h – 20 h"
+    }
+  ],
   "garantie": "Garantie 5 ans ou 150 000 km",
   "logo_jetour_blanc": "assets/logos/jetour-blanc.png",
   "logo_jtgroup_blanc": "assets/logos/jtgroup-blanc.png",
@@ -35,5 +40,6 @@
   "showroom_image": "/assets/images/showroom/showroom-avenue-clozel-800.webp",
   "apres_vente_image": "",
   "showroom_srcset": "/assets/images/showroom/showroom-avenue-clozel-480.webp 480w, /assets/images/showroom/showroom-avenue-clozel-800.webp 800w, /assets/images/showroom/showroom-avenue-clozel-1200.webp 1200w",
-  "showroom_ouverture": "Ouverture en décembre 2026"
+  "showroom_ouverture": "Ouverture en décembre 2026",
+  "service_centre": "Toutes les pièces de rechange et l’entretien sont assurés au centre de service intégré à notre showroom, par des techniciens spécialisés venus du siège de JETOUR en Chine."
 }

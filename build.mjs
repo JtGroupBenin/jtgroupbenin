@@ -123,7 +123,7 @@ ${body}
       <li>${esc(S.adresse)}</li>
     </ul>
     <nav aria-label="Pied de page"><ul class="ftr-nav">${navHTML}</ul></nav>
-    <p class="ftr-legal">© ${new Date().getFullYear()} JT GROUP. Prix catalogue indicatifs TTC, sous réserve de disponibilité.</p>
+    <p class="ftr-legal">© ${new Date().getFullYear()} JT GROUP. Prix catalogue indicatifs TTC, sous réserve de disponibilité. <a href="mentions-legales.html">Mentions légales et confidentialité</a></p>
   </div>
 </footer>
 <a class="wa-float" href="${wa('Bonjour JT GROUP, je souhaite obtenir des informations.')}" aria-label="Nous écrire sur WhatsApp" target="_blank" rel="noopener">${ICON.wa}<span>WhatsApp</span></a>
@@ -157,7 +157,7 @@ function blocGarantie() {
       <div>
         <p class="eyebrow">Après-vente</p>
         <h2 id="garantie-t" class="h2">${esc(nbsp(S.garantie))}.</h2>
-        <p class="lead">Entretien, pièces de rechange et prise en charge sous garantie : l’équipe JT GROUP vous accompagne après l’achat.</p>
+        <p class="lead">Toutes les pièces d’origine et l’entretien au centre de service de notre showroom, par des techniciens spécialisés venus du siège de JETOUR en Chine.</p>
       </div>
       <div class="warranty-cta">${btn('apres-vente.html', 'Après-vente', 'ghost', '', false)}</div>
     </div>
@@ -251,6 +251,7 @@ function pageAccueil() {
     '@context': 'https://schema.org', '@type': 'AutoDealer', name: 'JT GROUP', url: S.domaine, email: S.email,
     telephone: '+2290197777122', brand: [{ '@type': 'Brand', name: 'JETOUR' }, { '@type': 'Brand', name: 'SOUEAST' }],
     address: { '@type': 'PostalAddress', streetAddress: 'Avenue Clozel, Ganhi', addressLocality: 'Cotonou', addressCountry: 'BJ' },
+    ...(S.horaires_approuves ? { openingHours: 'Mo-Su 10:00-20:00' } : {}),
   })}</script>`;
   return layout({ file: 'index.html', current: 'index.html', title: 'JT GROUP | Concessionnaire officiel JETOUR et SOUEAST au Bénin', description: 'JT GROUP, concessionnaire officiel JETOUR et SOUEAST au Bénin : X50, T2, F700, G700, S06 et S07. Showroom à Ganhi, Cotonou, ouverture en décembre 2026.', body, jsonld: ld });
 }
@@ -299,16 +300,16 @@ function pageSoueast() {
 
 function pageApresVente() {
   const services = [
-    ['Entretien', 'Révisions et entretien de votre JETOUR ou SOUEAST par notre équipe.', 'Bonjour JT GROUP, je souhaite prendre rendez-vous pour l’entretien de mon véhicule.', 'Prendre rendez-vous'],
-    ['Pièces de rechange', 'Commande et disponibilité des pièces d’origine.', 'Bonjour JT GROUP, je recherche une pièce de rechange pour mon véhicule.', 'Demander une pièce'],
-    ['Garantie', `${S.garantie}. Une question sur votre couverture ou une prise en charge ?`, 'Bonjour JT GROUP, j’ai une question concernant la garantie de mon véhicule.', 'Poser une question'],
+    ['Entretien', 'Révisions, diagnostics et réparations de votre JETOUR ou SOUEAST par des techniciens spécialisés venus du siège de JETOUR en Chine.', 'Bonjour JT GROUP, je souhaite prendre rendez-vous pour l’entretien de mon véhicule.', 'Prendre rendez-vous'],
+    ['Pièces de rechange', 'Toutes les pièces de rechange d’origine, disponibles au centre de service de notre showroom.', 'Bonjour JT GROUP, je recherche une pièce de rechange pour mon véhicule.', 'Demander une pièce'],
+    ['Garantie', `${S.garantie}. Batterie haute tension des JETOUR F700 et G700 hybrides rechargeables : 8 ans ou 160 000 km. Une question sur votre couverture ?`, 'Bonjour JT GROUP, j’ai une question concernant la garantie de mon véhicule.', 'Poser une question'],
   ];
   const body = `
   <section class="page-head">
     <div class="wrap">
       <p class="eyebrow">Après-vente</p>
       <h1 class="h1">Service, pièces et garantie</h1>
-      <p class="lead">${esc(nbsp(S.garantie))}.</p>
+      <p class="lead">${esc(nbsp(S.garantie))}. ${esc(S.service_centre)}${S.showroom_ouverture ? ' Ouverture du centre de service en décembre 2026.' : ''}</p>
     </div>
   </section>
   <section class="sec sec-tight">
@@ -318,7 +319,7 @@ function pageApresVente() {
     </div>
   </section>
   ${blocShowroom()}`;
-  return layout({ file: 'apres-vente.html', current: 'apres-vente.html', title: 'Après-vente JETOUR & SOUEAST | JT GROUP Cotonou', description: 'Entretien, pièces de rechange et garantie 5 ans ou 150 000 km : contactez le service après-vente JT GROUP à Cotonou sur WhatsApp ou par téléphone.', body });
+  return layout({ file: 'apres-vente.html', current: 'apres-vente.html', title: 'Après-vente JETOUR & SOUEAST | JT GROUP Cotonou', description: 'Centre de service JETOUR & SOUEAST à Cotonou : toutes les pièces d’origine, techniciens spécialisés JETOUR, garantie 5 ans ou 150 000 km. Ouverture en décembre 2026.', body });
 }
 
 function pageContact() {
@@ -338,11 +339,60 @@ function pageContact() {
         <li><span class="cl-k">WhatsApp</span><a href="${S.whatsapp_lien}" target="_blank" rel="noopener">${ICON.wa}${S.whatsapp_affiche.replace(/ /g, NB)}</a></li>
         <li><span class="cl-k">Ligne directe</span><a href="${S.telephone_lien}">${ICON.tel}${S.telephone_affiche.replace(/ /g, NB)}</a></li>
         <li><span class="cl-k">E-mail</span><a href="mailto:${S.email}">${ICON.mail}${S.email}</a></li>
+        ${S.horaires_approuves && S.horaires.length ? `<li><span class="cl-k">Horaires</span><span class="cl-v">${S.horaires.map(h => `${esc(h.jours)}, ${esc(nbsp(h.heures))}`).join(' · ')}${S.showroom_ouverture ? ' (dès l’ouverture en décembre 2026)' : ''}</span></li>` : ''}
         <li><span class="cl-k">Adresse</span><a href="${S.itineraire_lien}" target="_blank" rel="noopener">${ICON.map}${esc(S.adresse)}</a></li>
       </ul>
     </div>
   </section>`;
   return layout({ file: 'showroom-contact.html', current: 'showroom-contact.html', title: 'Showroom & Contact | JT GROUP, Avenue Clozel, Cotonou', description: 'Showroom JETOUR & SOUEAST de JT GROUP, Avenue Clozel, Ganhi, Cotonou : ouverture en décembre 2026. WhatsApp +229 01 96 63 00 00, ligne directe +229 01 97 77 71 22.', body });
+}
+
+function pageLegal() {
+  const L = S.legal || {};
+  const v = (k, label) => L[k] ? esc(L[k]) : `<span class="todo">${label} à compléter</span>`;
+  const body = `
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Informations légales</p>
+      <h1 class="h1">Mentions légales et confidentialité</h1>
+      ${S.brouillon ? '<p class="lead"><span class="chip chip-review">Page provisoire : contenu à compléter et à faire valider par le conseil juridique de JT GROUP</span></p>' : ''}
+    </div>
+  </section>
+  <section class="sec sec-tight legal">
+    <div class="wrap legal-in">
+      <h2 class="h3">Éditeur du site</h2>
+      <dl class="legal-dl">
+        <div><dt>Raison sociale</dt><dd>${v('raison_sociale', 'Raison sociale')}</dd></div>
+        <div><dt>Forme juridique et capital</dt><dd>${v('forme_capital', 'Forme juridique et capital')}</dd></div>
+        <div><dt>RCCM</dt><dd>${v('rccm', 'Numéro RCCM')}</dd></div>
+        <div><dt>IFU</dt><dd>${v('ifu', 'Numéro IFU')}</dd></div>
+        <div><dt>Siège social</dt><dd>${v('siege', 'Adresse du siège')}</dd></div>
+        <div><dt>Directeur de la publication</dt><dd>${v('directeur_publication', 'Nom du directeur de la publication')}</dd></div>
+        <div><dt>Contact</dt><dd><a href="mailto:${S.email}">${S.email}</a> · <a href="${S.telephone_lien}">${S.telephone_affiche.replace(/ /g, NB)}</a></dd></div>
+      </dl>
+
+      <h2 class="h3">Hébergement</h2>
+      <p>${v('hebergeur', 'Nom, adresse et contact de l’hébergeur')}</p>
+
+      <h2 class="h3">Marques et contenus</h2>
+      <p>JETOUR et SOUEAST sont des marques de leurs titulaires respectifs. JT GROUP en est le concessionnaire officiel au Bénin. Les textes, photos et logos de ce site ne peuvent être reproduits sans autorisation.</p>
+
+      <h2 class="h3">Prix et informations produits</h2>
+      <p>Les prix sont des prix catalogue indicatifs, toutes taxes comprises (TTC), exprimés en francs CFA et donnés sous réserve de disponibilité. Les caractéristiques, équipements et couleurs peuvent varier selon la finition et le stock. Seul le bon de commande signé en concession fait foi.</p>
+
+      <h2 class="h3">Données personnelles</h2>
+      <p>Lorsque vous nous contactez par WhatsApp, téléphone ou e-mail, nous utilisons vos coordonnées et votre message uniquement pour répondre à votre demande (information, disponibilité, essai, entretien). Ces données ne sont ni vendues ni cédées à des tiers.</p>
+      <p>Durée de conservation : ${v('duree_conservation', 'Durée de conservation')}.</p>
+      <p>Vous pouvez demander l’accès, la rectification ou la suppression de vos données en écrivant à <a href="mailto:${S.email}">${S.email}</a>. ${v('autorite', 'Référence à l’autorité de protection des données compétente et au cadre légal applicable au Bénin')}.</p>
+      <p>Les échanges par WhatsApp sont également soumis aux conditions et à la politique de confidentialité de WhatsApp.</p>
+
+      <h2 class="h3">Cookies</h2>
+      <p>Ce site n’utilise pas de cookies publicitaires ni de mesure d’audience. Cette section sera mise à jour si un outil de mesure est ajouté.</p>
+
+      <p class="note">Dernière mise à jour : ${v('date_maj', 'Date')}.</p>
+    </div>
+  </section>`;
+  return layout({ file: 'mentions-legales.html', current: '', title: 'Mentions légales et confidentialité | JT GROUP', description: 'Mentions légales, informations sur l’éditeur et politique de confidentialité du site de JT GROUP, concessionnaire officiel JETOUR et SOUEAST au Bénin.', body });
 }
 
 // Gabarit véhicule réutilisable
@@ -383,7 +433,7 @@ function pageModele(m) {
           </div>
         </article>`).join('')}
       </div>
-      <p class="note">Prix catalogue TTC, sous réserve de disponibilité. ${esc(nbsp(S.garantie))}.</p>
+      <p class="note">Prix catalogue TTC, sous réserve de disponibilité. ${esc(nbsp(S.garantie))}.${m.garantie_batterie ? ' ' + esc(nbsp(m.garantie_batterie)) + '.' : ''}</p>
     </div>
   </section>` : `
   <section class="sec" aria-labelledby="prep-t">
@@ -418,7 +468,7 @@ function pageModele(m) {
       <h3 class="gal-sub">${type}</h3>
       <ul class="gal">${imgs.filter(i => i.type === type).map(i => `<li class="gal-i" data-trim="${i.f ? i.f.id : 'all'}">
         <figure>${media(i, { ratio: '3/2', sizes: '(min-width: 960px) 33vw, (min-width: 600px) 50vw, 100vw' })}
-        <figcaption>${i.f ? `<span class="chip">${esc(i.f.libelle)}</span> ` : ''}${i.legende ? esc(i.legende) : type}${S.brouillon && i.a_confirmer ? ` <span class="chip chip-review">${i.note_apercu ? esc(i.note_apercu) : (i.f ? 'finition' : 'modèle') + ' à confirmer'}</span>` : ''}</figcaption></figure></li>`).join('')}</ul>`).join('')}
+        <figcaption>${i.f ? `<span class="chip">${esc(i.f.libelle)}</span> ` : (i.finition ? `<span class="chip">${esc(i.finition)}</span> ` : '')}${i.legende ? esc(i.legende) : type}${S.brouillon && i.a_confirmer ? ` <span class="chip chip-review">${i.note_apercu ? esc(i.note_apercu) : (i.f ? 'finition' : 'modèle') + ' à confirmer'}</span>` : ''}</figcaption></figure></li>`).join('')}</ul>`).join('')}
     </div>
   </section>` : '';
 
@@ -429,6 +479,21 @@ function pageModele(m) {
     const facts = m_ ? [[m_[1].replace(' L turbo', ' L'), hyb ? 'Turbo + 2 moteurs électriques' : 'Turbo essence'], [m_[2], hyb ? 'Puissance cumulée' : 'Puissance'], [m_[3].replace(/[ \u202f]/g, NB), hyb ? 'Couple cumulé' : 'Couple'], ['5 ans', 'ou 150 000 km de garantie']] : [];
     return facts.length ? `<ul class="facts">${facts.map(([v, k]) => `<li><span class="fact-v">${v}</span><span class="fact-k">${k}</span></li>`).join('')}</ul>` : '';
   })() : '';
+
+  const pastille = (teintes, mat) => `<span class="sw${mat ? ' sw-mat' : ''}" style="background:${teintes.length > 1 ? `linear-gradient(135deg, ${teintes[0]} 50%, ${teintes[1]} 50%)` : teintes[0]}" aria-hidden="true"></span>`;
+  const ext = m.couleurs_exterieur || [], int = m.couleurs_interieur || [];
+  const couleurs = ext.length || int.length ? `
+  <section class="sec sec-tight colors" aria-labelledby="col-t">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="col-t" class="h2">Couleurs</h2></div>
+      <div class="col-grid">
+        ${ext.length ? `<div><h3 class="col-k">Extérieur</h3><ul class="col-list">${ext.map(c => `<li>${pastille([c.teinte], c.mat)}${esc(c.nom)}</li>`).join('')}</ul></div>` : ''}
+        ${int.length ? `<div><h3 class="col-k">Intérieur</h3><ul class="col-list">${int.map(c => `<li>${pastille(c.teintes || [], false)}${esc(c.nom)}</li>`).join('')}</ul></div>` : ''}
+      </div>
+      <p class="note">Teintes présentées à titre indicatif. Disponibilité des couleurs selon la finition et le stock : demandez-nous sur WhatsApp.</p>
+    </div>
+  </section>` : '';
+  const batterie = m.garantie_batterie ? `<p class="facts-note">${esc(nbsp(m.garantie_batterie))}.</p>` : '';
 
   const p = prixDepart(m);
   const brochures = fins.filter(f => f.brochure_pdf);
@@ -447,9 +512,10 @@ function pageModele(m) {
     <div class="wrap-wide">${media(m.image_hero, { ratio: '16/9', eager: true, sizes: '(min-width: 1400px) 1400px, 100vw', cls: 'mhero-img' })}
       ${m.image_hero.finition ? `<p class="mhero-cap">Modèle présenté : ${esc(m.image_hero.finition)}${S.brouillon && m.image_hero.a_confirmer ? ' <span class="chip chip-review">finition à confirmer</span>' : ''}</p>` : (fins.length && S.brouillon ? '<p class="mhero-cap">Modèle présenté : <span class="chip chip-review">finition à confirmer</span></p>' : '')}
     </div>
-    <div class="wrap">${keyFacts}</div>
+    <div class="wrap">${keyFacts}${batterie}</div>
   </section>
   ${gallery}
+  ${couleurs}
   ${trims}
   ${blocGarantie()}
   ${blocShowroom()}
@@ -474,7 +540,7 @@ const ff = Object.entries(poids).filter(([n]) => fs.existsSync(path.join(fontDir
   .map(([n, w]) => `@font-face{font-family:"HarmonyOS Sans";src:url("fonts/HarmonyOS_Sans_${n}.woff2") format("woff2");font-weight:${w};font-display:swap}`).join('\n');
 fs.writeFileSync(path.join(OUT, 'assets/site.css'), fs.readFileSync(path.join(ROOT, 'src/site.css'), 'utf8').replace('/*FONTFACE*/', ff));
 fs.copyFileSync(path.join(ROOT, 'src/site.js'), path.join(OUT, 'assets/site.js'));
-const pages = { 'index.html': pageAccueil(), 'jetour.html': pageGamme(), 'soueast.html': pageSoueast(), 'apres-vente.html': pageApresVente(), 'showroom-contact.html': pageContact() };
+const pages = { 'index.html': pageAccueil(), 'jetour.html': pageGamme(), 'soueast.html': pageSoueast(), 'apres-vente.html': pageApresVente(), 'showroom-contact.html': pageContact(), 'mentions-legales.html': pageLegal() };
 for (const m of modeles) pages[slug(m)] = pageModele(m);
 for (const [f, html] of Object.entries(pages)) fs.writeFileSync(path.join(OUT, f), html);
 const urls = Object.keys(pages).map(f => `<url><loc>${S.domaine}/${f === 'index.html' ? '' : f}</loc></url>`).join('');

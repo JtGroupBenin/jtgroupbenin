@@ -89,5 +89,36 @@
     }
   ],
   "plaque": "assets/plaques/x50.webp",
-  "ordre_accueil": 1
+  "ordre_accueil": 1,
+  "couleurs_exterieur": [
+    {
+      "nom": "Noir",
+      "teinte": "#111214",
+      "mat": false
+    },
+    {
+      "nom": "Gris",
+      "teinte": "#6f7378",
+      "mat": false
+    },
+    {
+      "nom": "Bleu clair",
+      "teinte": "#9db8cc",
+      "mat": false
+    },
+    {
+      "nom": "Blanc",
+      "teinte": "#f1f0eb",
+      "mat": false
+    }
+  ],
+  "couleurs_interieur": [
+    {
+      "nom": "Noir et rouge",
+      "teintes": [
+        "#141416",
+        "#9b2128"
+      ]
+    }
+  ]
 }

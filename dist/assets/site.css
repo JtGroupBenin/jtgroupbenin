@@ -380,3 +380,24 @@ button { font: inherit; color: inherit; }
 /* Mention « ouverture prochaine » du showroom */
 .soon { display: inline-flex; align-items: center; gap: .5rem; margin-bottom: .875rem; font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .14em; font-weight: 500; color: var(--text); }
 .soon-dot { width: .5rem; height: .5rem; border-radius: 50%; background: var(--red, #d4202c); flex: none; }
+
+/* Couleurs */
+.col-grid { display: grid; gap: 2rem; }
+@media (min-width: 768px) { .col-grid { grid-template-columns: 3fr 2fr; } }
+.col-k { font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .14em; color: var(--text-3); font-weight: 500; margin-bottom: 1rem; }
+.col-list { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
+.col-list li { display: inline-flex; align-items: center; gap: .625rem; color: var(--text); }
+.sw { width: 1.75rem; height: 1.75rem; border-radius: 50%; border: 1px solid rgba(255,255,255,.28); flex: none; }
+.sw-mat { box-shadow: inset 0 0 0 3px rgba(255,255,255,.06); filter: saturate(.8); }
+.facts-note { margin-top: 1rem; color: var(--text-2); font-size: var(--t-sm); }
+
+/* Mentions légales */
+.legal-in { max-width: 46rem; display: grid; gap: 1rem; }
+.legal-in h2 { margin-top: 1.5rem; }
+.legal-in p { color: var(--text-2); }
+.legal-in a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.legal-dl div { display: grid; grid-template-columns: minmax(9rem, 14rem) 1fr; gap: 1rem; padding: .75rem 0; border-bottom: 1px solid var(--line); }
+.legal-dl dt { color: var(--text-3); font-size: var(--t-sm); }
+.todo { display: inline-block; padding: .1rem .45rem; border: 1px dashed #6b5a2e; color: #e8c98a; font-size: var(--t-sm); }
+.ftr-legal a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 520px) { .legal-dl div { grid-template-columns: 1fr; gap: .25rem; } }

@@ -89,5 +89,36 @@
     }
   ],
   "plaque": "assets/plaques/s07.webp",
-  "ordre_accueil": 6
+  "ordre_accueil": 6,
+  "couleurs_exterieur": [
+    {
+      "nom": "Noir",
+      "teinte": "#111214",
+      "mat": false
+    },
+    {
+      "nom": "Gris",
+      "teinte": "#6f7378",
+      "mat": false
+    },
+    {
+      "nom": "Blanc",
+      "teinte": "#f1f0eb",
+      "mat": false
+    }
+  ],
+  "couleurs_interieur": [
+    {
+      "nom": "Noir",
+      "teintes": [
+        "#141416"
+      ]
+    },
+    {
+      "nom": "Rouge",
+      "teintes": [
+        "#9b2128"
+      ]
+    }
+  ]
 }

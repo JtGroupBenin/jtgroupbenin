@@ -10,7 +10,8 @@
     "srcset_mobile": "assets/images/g700/hero-34-avant-mobile-480.webp 480w, assets/images/g700/hero-34-avant-mobile-800.webp 800w",
     "alt": "JETOUR G700 orange, vue de trois quarts avant gauche sur une piste de latérite au coucher du soleil",
     "description_attendue": "",
-    "finition": ""
+    "finition": "Luxury",
+    "a_confirmer": false
   },
   "ordre": 4,
   "statut": "publie",
@@ -29,35 +30,45 @@
       "srcset": "assets/images/g700/34-avant-640.webp 640w, assets/images/g700/34-avant-1080.webp 1080w",
       "alt": "JETOUR G700 orange, trois quarts avant gauche",
       "type": "Extérieur",
-      "legende": "Trois quarts avant"
+      "legende": "Trois quarts avant",
+      "finition": "Luxury",
+      "a_confirmer": false
     },
     {
       "src": "assets/images/g700/profil-1080.webp",
       "srcset": "assets/images/g700/profil-640.webp 640w, assets/images/g700/profil-1080.webp 1080w",
       "alt": "JETOUR G700 orange, vue de profil devant une lagune",
       "type": "Extérieur",
-      "legende": "Profil"
+      "legende": "Profil",
+      "finition": "Luxury",
+      "a_confirmer": false
     },
     {
       "src": "assets/images/g700/face-avant-1080.webp",
       "srcset": "assets/images/g700/face-avant-640.webp 640w, assets/images/g700/face-avant-1080.webp 1080w",
       "alt": "JETOUR G700, face avant avec calandre JETOUR et plaque G700",
       "type": "Extérieur",
-      "legende": "Face avant"
+      "legende": "Face avant",
+      "finition": "Luxury",
+      "a_confirmer": false
     },
     {
       "src": "assets/images/g700/34-avant-droit-1080.webp",
       "srcset": "assets/images/g700/34-avant-droit-640.webp 640w, assets/images/g700/34-avant-droit-1080.webp 1080w",
       "alt": "JETOUR G700 orange, trois quarts avant droit",
       "type": "Extérieur",
-      "legende": "Trois quarts avant droit"
+      "legende": "Trois quarts avant droit",
+      "finition": "Luxury",
+      "a_confirmer": false
     },
     {
       "src": "assets/images/g700/34-arriere-1080.webp",
       "srcset": "assets/images/g700/34-arriere-640.webp 640w, assets/images/g700/34-arriere-1080.webp 1080w",
       "alt": "JETOUR G700 orange, trois quarts arrière avec roue de secours",
       "type": "Extérieur",
-      "legende": "Trois quarts arrière"
+      "legende": "Trois quarts arrière",
+      "finition": "Luxury",
+      "a_confirmer": false
     },
     {
       "src": "assets/images/f700-interieur/planche-bord-1600.webp",
@@ -97,5 +108,43 @@
     }
   ],
   "plaque": "assets/plaques/g700.webp",
-  "ordre_accueil": 4
+  "ordre_accueil": 4,
+  "couleurs_exterieur": [
+    {
+      "nom": "Noir",
+      "teinte": "#111214",
+      "mat": false
+    },
+    {
+      "nom": "Gris mat",
+      "teinte": "#5c5f63",
+      "mat": true
+    },
+    {
+      "nom": "Orange",
+      "teinte": "#d8621f",
+      "mat": false
+    },
+    {
+      "nom": "Blanc",
+      "teinte": "#f1f0eb",
+      "mat": false
+    }
+  ],
+  "couleurs_interieur": [
+    {
+      "nom": "Noir et rouge",
+      "teintes": [
+        "#141416",
+        "#9b2128"
+      ]
+    },
+    {
+      "nom": "Orange",
+      "teintes": [
+        "#c8642a"
+      ]
+    }
+  ],
+  "garantie_batterie": "Batterie haute tension garantie 8 ans ou 160 000 km"
 }

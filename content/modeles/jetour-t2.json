@@ -10,8 +10,8 @@
     "srcset_mobile": "assets/images/t2/hero-34-avant-mobile-480.webp 480w, assets/images/t2/hero-34-avant-mobile-800.webp 800w",
     "alt": "JETOUR T2 2027 gris avec galerie de toit et échelle latérale, vue de trois quarts avant gauche",
     "description_attendue": "",
-    "finition": "",
-    "a_confirmer": true
+    "finition": "Adventure 5 places",
+    "a_confirmer": false
   },
   "ordre": 2,
   "statut": "publie",
@@ -31,8 +31,8 @@
       "alt": "JETOUR T2 gris, trois quarts avant gauche",
       "legende": "Trois quarts avant",
       "type": "Extérieur",
-      "a_confirmer": true,
-      "note_apercu": "finition à confirmer"
+      "a_confirmer": false,
+      "finition": "Adventure"
     },
     {
       "src": "assets/images/t2/profil-1080.webp",
@@ -40,8 +40,8 @@
       "alt": "JETOUR T2 gris, vue de profil avec galerie de toit",
       "legende": "Profil",
       "type": "Extérieur",
-      "a_confirmer": true,
-      "note_apercu": "finition à confirmer"
+      "a_confirmer": false,
+      "finition": "Adventure"
     },
     {
       "src": "assets/images/t2/34-arriere-1080.webp",
@@ -49,8 +49,8 @@
       "alt": "JETOUR T2, trois quarts arrière avec roue de secours carénée et échelle",
       "legende": "Trois quarts arrière",
       "type": "Extérieur",
-      "a_confirmer": true,
-      "note_apercu": "finition à confirmer"
+      "a_confirmer": false,
+      "finition": "Adventure"
     },
     {
       "src": "assets/images/t2/face-avant-1080.webp",
@@ -58,8 +58,8 @@
       "alt": "JETOUR T2, face avant avec calandre JETOUR et feux de toit",
       "legende": "Face avant",
       "type": "Extérieur",
-      "a_confirmer": true,
-      "note_apercu": "finition à confirmer"
+      "a_confirmer": false,
+      "finition": "Adventure"
     },
     {
       "src": "assets/images/t2/porte-conducteur-1080.webp",
@@ -67,8 +67,8 @@
       "alt": "Poste de conduite du JETOUR T2 vu depuis la porte conducteur, sièges noirs à surpiqûres rouges",
       "legende": "Accès conducteur",
       "type": "Intérieur",
-      "a_confirmer": true,
-      "note_apercu": "finition à confirmer"
+      "a_confirmer": false,
+      "finition": "Adventure"
     },
     {
       "src": "assets/images/t2/combine-instruments-1080.webp",
@@ -76,8 +76,8 @@
       "alt": "Volant et combiné d’instruments numérique du JETOUR T2",
       "legende": "Combiné numérique",
       "type": "Intérieur",
-      "a_confirmer": true,
-      "note_apercu": "finition à confirmer"
+      "a_confirmer": false,
+      "finition": "Adventure"
     },
     {
       "src": "assets/images/t2/planche-bord-1080.webp",
@@ -85,10 +85,52 @@
       "alt": "Planche de bord du JETOUR T2 avec grand écran central",
       "legende": "Planche de bord",
       "type": "Intérieur",
-      "a_confirmer": true,
-      "note_apercu": "finition à confirmer"
+      "a_confirmer": false,
+      "finition": "Adventure"
     }
   ],
   "plaque": "assets/plaques/t2.webp",
-  "ordre_accueil": 2
+  "ordre_accueil": 2,
+  "couleurs_exterieur": [
+    {
+      "nom": "Noir",
+      "teinte": "#111214",
+      "mat": false
+    },
+    {
+      "nom": "Noir mat",
+      "teinte": "#202123",
+      "mat": true
+    },
+    {
+      "nom": "Gris mat",
+      "teinte": "#5c5f63",
+      "mat": true
+    },
+    {
+      "nom": "Sable",
+      "teinte": "#b49a74",
+      "mat": false
+    },
+    {
+      "nom": "Blanc",
+      "teinte": "#f1f0eb",
+      "mat": false
+    }
+  ],
+  "couleurs_interieur": [
+    {
+      "nom": "Noir et rouge",
+      "teintes": [
+        "#141416",
+        "#9b2128"
+      ]
+    },
+    {
+      "nom": "Marron",
+      "teintes": [
+        "#6b4a33"
+      ]
+    }
+  ]
 }

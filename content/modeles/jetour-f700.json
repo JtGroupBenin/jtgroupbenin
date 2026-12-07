@@ -96,5 +96,43 @@
     }
   ],
   "plaque": "assets/plaques/f700.webp",
-  "ordre_accueil": 3
+  "ordre_accueil": 3,
+  "couleurs_exterieur": [
+    {
+      "nom": "Noir",
+      "teinte": "#111214",
+      "mat": false
+    },
+    {
+      "nom": "Gris mat",
+      "teinte": "#5c5f63",
+      "mat": true
+    },
+    {
+      "nom": "Sable",
+      "teinte": "#b49a74",
+      "mat": false
+    },
+    {
+      "nom": "Blanc",
+      "teinte": "#f1f0eb",
+      "mat": false
+    }
+  ],
+  "couleurs_interieur": [
+    {
+      "nom": "Noir et rouge",
+      "teintes": [
+        "#141416",
+        "#9b2128"
+      ]
+    },
+    {
+      "nom": "Orange",
+      "teintes": [
+        "#c8642a"
+      ]
+    }
+  ],
+  "garantie_batterie": "Batterie haute tension garantie 8 ans ou 160 000 km"
 }
