@@ -1,7 +1,11 @@
-# Decap CMS — catalogue JT GROUP (à activer : dépôt Git + authentification, voir README)
+# Decap CMS — catalogue JT GROUP
+# Connexion des éditeurs avec un compte GitHub, via le fournisseur OAuth de Netlify
+# (Git Gateway est obsolète chez Netlify pour les nouveaux sites). Voir README.
 backend:
-  name: git-gateway
+  name: github
+  repo: A-RENSEIGNER/jtgroupbenin   # compte-ou-organisation/nom-du-depot GitHub
   branch: main
+  base_url: https://api.netlify.com
 locale: fr
 media_folder: static/assets/images
 public_folder: assets/images

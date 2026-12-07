@@ -13,6 +13,9 @@ const modeles = readDir('content/modeles').filter(m => m.statut === 'publie').so
 const finitions = readDir('content/finitions').sort((a, b) => a.ordre - b.ordre);
 const finitionsDe = (id) => finitions.filter(f => f.modele === id);
 
+// Version des fichiers CSS/JS (empreinte du contenu) pour le cache navigateur
+const VER = (await import('node:crypto')).createHash('sha1').update(fs.readFileSync(path.join(ROOT, 'src/site.css')) + fs.readFileSync(path.join(ROOT, 'src/site.js'))).digest('hex').slice(0, 8);
+
 // ---------- helpers ----------
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const NB = '\u00A0';
@@ -95,7 +98,7 @@ ${og ? `<meta property="og:image" content="${esc(S.domaine + '/' + og.replace(/^
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141517'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='13' fill='%23f3efe8' text-anchor='middle'%3EJT%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/HarmonyOS_Sans_Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/HarmonyOS_Sans_Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=${VER}">
 ${jsonld}
 </head>
 <body>
@@ -127,7 +130,7 @@ ${body}
   </div>
 </footer>
 <a class="wa-float" href="${wa('Bonjour JT GROUP, je souhaite obtenir des informations.')}" aria-label="Nous écrire sur WhatsApp" target="_blank" rel="noopener">${ICON.wa}<span>WhatsApp</span></a>
-<script src="assets/site.js" defer></script>
+<script src="assets/site.js?v=${VER}" defer></script>
 </body>
 </html>`;
 }
@@ -531,7 +534,9 @@ function pageModele(m) {
 // ---------- écriture ----------
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.cpSync(path.join(ROOT, 'static'), OUT, { recursive: true });
-fs.rmSync(path.join(OUT, 'admin'), { recursive: true, force: true }); // l’admin CMS n’est pas publié dans l’aperçu
+fs.rmSync(path.join(OUT, 'admin'), { recursive: true, force: true });
+// Interface CMS (/admin) : incluse seulement pour le site hébergé (INCLUDE_ADMIN=1, défini dans netlify.toml), pas dans l’aperçu
+if (process.env.INCLUDE_ADMIN === '1') fs.cpSync(path.join(ROOT, 'admin'), path.join(OUT, 'admin'), { recursive: true });
 fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
 // HarmonyOS Sans : déclarée seulement si les fichiers fournis sont présents dans static/assets/fonts
 const fontDir = path.join(ROOT, 'static/assets/fonts');
