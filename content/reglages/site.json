@@ -41,5 +41,16 @@
   "apres_vente_image": "",
   "showroom_srcset": "/assets/images/showroom/showroom-avenue-clozel-480.webp 480w, /assets/images/showroom/showroom-avenue-clozel-800.webp 800w, /assets/images/showroom/showroom-avenue-clozel-1200.webp 1200w",
   "showroom_ouverture": "Ouverture en décembre 2026",
-  "service_centre": "Toutes les pièces de rechange et l’entretien sont assurés au centre de service intégré à notre showroom, par des techniciens spécialisés venus du siège de JETOUR en Chine."
+  "service_centre": "Toutes les pièces de rechange et l’entretien sont assurés au centre de service intégré à notre showroom, par des techniciens spécialisés venus du siège de JETOUR en Chine.",
+  "legal": {
+    "raison_sociale": "JT GROUP",
+    "forme_capital": "Société à responsabilité limitée (SARL) au capital de 10 000 000 FCFA",
+    "rccm": "RB/COT/26 B 44146 (Cotonou)",
+    "ifu": "3202652815332",
+    "siege": "Maison SCI COOP Partenaires Maison, Placodji-Kpodji, 5ᵉ arrondissement, Cotonou, Littoral, Bénin",
+    "directeur_publication": "Tarek El Baset",
+    "contact_nom": "Tarek El Baset",
+    "contact_tel": "+229 01 96 63 00 00",
+    "contact_tel_lien": "tel:+2290196630000"
+  }
 }

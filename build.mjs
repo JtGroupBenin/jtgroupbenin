@@ -363,12 +363,12 @@ function pageLegal() {
       <h2 class="h3">Éditeur du site</h2>
       <dl class="legal-dl">
         <div><dt>Raison sociale</dt><dd>${v('raison_sociale', 'Raison sociale')}</dd></div>
-        <div><dt>Forme juridique et capital</dt><dd>${v('forme_capital', 'Forme juridique et capital')}</dd></div>
+        <div><dt>Forme juridique</dt><dd>${v('forme_capital', 'Forme juridique et capital')}</dd></div>
         <div><dt>RCCM</dt><dd>${v('rccm', 'Numéro RCCM')}</dd></div>
         <div><dt>IFU</dt><dd>${v('ifu', 'Numéro IFU')}</dd></div>
         <div><dt>Siège social</dt><dd>${v('siege', 'Adresse du siège')}</dd></div>
         <div><dt>Directeur de la publication</dt><dd>${v('directeur_publication', 'Nom du directeur de la publication')}</dd></div>
-        <div><dt>Contact</dt><dd><a href="mailto:${S.email}">${S.email}</a> · <a href="${S.telephone_lien}">${S.telephone_affiche.replace(/ /g, NB)}</a></dd></div>
+        <div><dt>Contact</dt><dd>${L.contact_nom ? esc(L.contact_nom) + '<br>' : ''}<a href="${L.contact_tel_lien || S.telephone_lien}">${(L.contact_tel || S.telephone_affiche).replace(/ /g, NB)}</a><br><a href="mailto:${S.email}">${S.email}</a></dd></div>
       </dl>
 
       <h2 class="h3">Hébergement</h2>

@@ -152,6 +152,9 @@ collections:
               - { name: ifu, label: IFU, widget: string, required: false }
               - { name: siege, label: "Siège social", widget: string, required: false }
               - { name: directeur_publication, label: "Directeur de la publication", widget: string, required: false }
+              - { name: contact_nom, label: "Contact (nom)", widget: string, required: false }
+              - { name: contact_tel, label: "Contact (téléphone affiché)", widget: string, required: false }
+              - { name: contact_tel_lien, label: "Contact (lien tel:)", widget: string, required: false }
               - { name: hebergeur, label: "Hébergeur", widget: text, required: false }
               - { name: duree_conservation, label: "Durée de conservation des données", widget: string, required: false }
               - { name: autorite, label: "Autorité / cadre légal des données personnelles", widget: text, required: false }
