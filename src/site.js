@@ -64,7 +64,7 @@
 (() => {
   const sync = () => {
     const f = document.getElementById('nl-badge-frame');
-    const on = !!f && f.offsetParent !== null && f.getBoundingClientRect().height > 0;
+    const r = f && f.getBoundingClientRect(); const on = !!r && r.height > 0 && getComputedStyle(f).display !== 'none' && getComputedStyle(f).visibility !== 'hidden';
     document.documentElement.classList.toggle('nl-badge', on);
   };
   new MutationObserver(sync).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class', 'hidden'] });
