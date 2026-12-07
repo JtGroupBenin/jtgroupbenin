@@ -172,12 +172,13 @@ function blocShowroom() {
     <div class="wrap showroom-in">
       <div class="showroom-media">${media({ src: S.showroom_image, srcset: S.showroom_srcset, alt: 'Façade du showroom JETOUR et SOUEAST de JT GROUP, Avenue Clozel à Cotonou', description_attendue: 'Photo du showroom JT GROUP, Avenue Clozel' }, { ratio: '4/3', sizes: '(min-width: 960px) 50vw, 100vw' })}</div>
       <div class="showroom-txt">
+        ${S.showroom_ouverture ? `<p class="soon"><span class="soon-dot" aria-hidden="true"></span>Bientôt · ${esc(S.showroom_ouverture)}</p>` : ''}
         <h2 id="showroom-t" class="h2">SHOWROOM JETOUR &amp; SOUEAST</h2>
         <address class="addr">${esc(S.adresse)}</address>
         ${horaires}
         <div class="btn-row">
           ${btn(S.itineraire_lien, 'Itinéraire', 'ghost', ICON.map, true)}
-          ${btn(wa('Bonjour JT GROUP, je souhaite passer au showroom.'), 'WhatsApp', 'primary', ICON.wa, true)}
+          ${btn(wa(S.showroom_ouverture ? 'Bonjour JT GROUP, je souhaite être informé(e) de l’ouverture du showroom Avenue Clozel en décembre 2026.' : 'Bonjour JT GROUP, je souhaite passer au showroom.'), 'WhatsApp', 'primary', ICON.wa, true)}
           ${btn(S.telephone_lien, 'Appeler', 'ghost', ICON.tel)}
         </div>
       </div>
@@ -251,7 +252,7 @@ function pageAccueil() {
     telephone: '+2290197777122', brand: [{ '@type': 'Brand', name: 'JETOUR' }, { '@type': 'Brand', name: 'SOUEAST' }],
     address: { '@type': 'PostalAddress', streetAddress: 'Avenue Clozel, Ganhi', addressLocality: 'Cotonou', addressCountry: 'BJ' },
   })}</script>`;
-  return layout({ file: 'index.html', current: 'index.html', title: 'JT GROUP | Concessionnaire officiel JETOUR et SOUEAST au Bénin', description: 'JT GROUP, concessionnaire officiel JETOUR et SOUEAST au Bénin. Découvrez les JETOUR X50, T2, F700 et G700 et les SOUEAST S06 et S07 au showroom de Ganhi, Cotonou.', body, jsonld: ld });
+  return layout({ file: 'index.html', current: 'index.html', title: 'JT GROUP | Concessionnaire officiel JETOUR et SOUEAST au Bénin', description: 'JT GROUP, concessionnaire officiel JETOUR et SOUEAST au Bénin : X50, T2, F700, G700, S06 et S07. Showroom à Ganhi, Cotonou, ouverture en décembre 2026.', body, jsonld: ld });
 }
 
 function pageGamme() {
@@ -287,13 +288,13 @@ function pageSoueast() {
       ${se.length ? `<h2 class="h2">Les modèles SOUEAST</h2><ul class="mgrid${se.length < 4 ? ' mgrid-2' : ''}">${se.map(carteModele).join('')}</ul>` : `
       <div class="empty">
         <h2 class="h3">La gamme SOUEAST arrive bientôt en ligne</h2>
-        <p>Pour connaître les modèles SOUEAST disponibles au showroom, écrivez-nous sur WhatsApp.</p>
+        <p>Pour connaître les modèles SOUEAST disponibles, écrivez-nous sur WhatsApp. Notre showroom Avenue Clozel ouvre en décembre 2026.</p>
         ${btn(wa('Bonjour JT GROUP, je souhaite connaître les modèles SOUEAST disponibles.'), 'Nous contacter sur WhatsApp', 'primary', ICON.wa, true)}
       </div>`}
     </div>
   </section>
   ${blocShowroom()}`;
-  return layout({ file: 'soueast.html', current: 'soueast.html', title: 'Gamme SOUEAST au Bénin | JT GROUP', description: 'Découvrez la gamme SOUEAST chez JT GROUP, showroom JETOUR & SOUEAST, Avenue Clozel à Ganhi, Cotonou. Informations et disponibilité sur WhatsApp.', body });
+  return layout({ file: 'soueast.html', current: 'soueast.html', title: 'Gamme SOUEAST au Bénin | JT GROUP', description: 'Découvrez la gamme SOUEAST chez JT GROUP à Cotonou. Showroom JETOUR & SOUEAST Avenue Clozel, ouverture en décembre 2026. Disponibilité sur WhatsApp.', body });
 }
 
 function pageApresVente() {
@@ -325,8 +326,8 @@ function pageContact() {
   <section class="page-head">
     <div class="wrap">
       <p class="eyebrow">Showroom &amp; Contact</p>
-      <h1 class="h1">Venez nous rencontrer à Ganhi</h1>
-      <p class="lead">${esc(S.accroche)}</p>
+      <h1 class="h1">${S.showroom_ouverture ? 'Rendez-vous à Ganhi en décembre 2026' : 'Venez nous rencontrer à Ganhi'}</h1>
+      <p class="lead">${esc(S.accroche)}${S.showroom_ouverture ? ' Notre showroom Avenue Clozel ouvre en décembre 2026 ; d’ici là, nous restons joignables sur WhatsApp et par téléphone.' : ''}</p>
     </div>
   </section>
   ${blocShowroom()}
@@ -341,7 +342,7 @@ function pageContact() {
       </ul>
     </div>
   </section>`;
-  return layout({ file: 'showroom-contact.html', current: 'showroom-contact.html', title: 'Showroom & Contact | JT GROUP, Avenue Clozel, Cotonou', description: 'Showroom JETOUR & SOUEAST de JT GROUP, Avenue Clozel, Ganhi, Cotonou. WhatsApp +229 01 96 63 00 00, ligne directe +229 01 97 77 71 22.', body });
+  return layout({ file: 'showroom-contact.html', current: 'showroom-contact.html', title: 'Showroom & Contact | JT GROUP, Avenue Clozel, Cotonou', description: 'Showroom JETOUR & SOUEAST de JT GROUP, Avenue Clozel, Ganhi, Cotonou : ouverture en décembre 2026. WhatsApp +229 01 96 63 00 00, ligne directe +229 01 97 77 71 22.', body });
 }
 
 // Gabarit véhicule réutilisable

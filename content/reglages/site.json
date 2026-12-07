@@ -34,5 +34,6 @@
   },
   "showroom_image": "/assets/images/showroom/showroom-avenue-clozel-800.webp",
   "apres_vente_image": "",
-  "showroom_srcset": "/assets/images/showroom/showroom-avenue-clozel-480.webp 480w, /assets/images/showroom/showroom-avenue-clozel-800.webp 800w, /assets/images/showroom/showroom-avenue-clozel-1200.webp 1200w"
+  "showroom_srcset": "/assets/images/showroom/showroom-avenue-clozel-480.webp 480w, /assets/images/showroom/showroom-avenue-clozel-800.webp 800w, /assets/images/showroom/showroom-avenue-clozel-1200.webp 1200w",
+  "showroom_ouverture": "Ouverture en décembre 2026"
 }
