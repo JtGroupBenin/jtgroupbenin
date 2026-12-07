@@ -20,6 +20,8 @@ collections:
       - { name: id, label: "Identifiant (ex. jetour-t2)", widget: string }
       - { name: marque, label: Marque, widget: select, options: [JETOUR, SOUEAST] }
       - { name: nom, label: "Nom du modèle", widget: string }
+      - { name: plaque, label: "Plaque du modèle (blanche, fond transparent)", widget: image, required: false }
+      - { name: ordre_accueil, label: "Position dans l’accordéon de l’accueil (vide = masqué)", widget: number, value_type: int, required: false }
       - { name: annee, label: "Année modèle", widget: number, required: false }
       - { name: description_courte, label: "Description courte", widget: text }
       - name: image_hero

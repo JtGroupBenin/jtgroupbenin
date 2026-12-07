@@ -87,5 +87,7 @@
       "type": "Intérieur",
       "legende": "Écran multimédia"
     }
-  ]
+  ],
+  "plaque": "assets/plaques/x50.webp",
+  "ordre_accueil": 1
 }

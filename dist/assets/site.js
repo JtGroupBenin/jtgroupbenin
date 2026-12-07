@@ -38,3 +38,24 @@
     lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
   }
 })();
+
+// Accueil — accordéon des modèles
+(() => {
+  const items = [...document.querySelectorAll('.acc-i')];
+  if (!items.length) return;
+  const openItem = (it) => items.forEach((x) => {
+    const on = x === it;
+    x.classList.toggle('is-open', on);
+    x.querySelector('.acc-b').setAttribute('aria-expanded', String(on));
+  });
+  items.forEach((it) => {
+    const b = it.querySelector('.acc-b');
+    b.addEventListener('click', () => {
+      openItem(it);
+      if (matchMedia('(max-width: 899px)').matches) setTimeout(() => it.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 350);
+    });
+    let t;
+    it.addEventListener('mouseenter', () => { if (matchMedia('(hover: hover) and (min-width: 900px)').matches) t = setTimeout(() => openItem(it), 160); });
+    it.addEventListener('mouseleave', () => clearTimeout(t));
+  });
+})();

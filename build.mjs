@@ -186,42 +186,61 @@ function blocShowroom() {
 }
 
 // ---------- pages ----------
+function panneauAccueil(m, i) {
+  const fins = finitionsDe(m.id).filter(f => f.prix_ttc && f.prix_approuve);
+  const titre = titreModele(m);
+  const id = `acc-${m.id}`;
+  const open = i === 0;
+  const desk = m.image_carte && m.image_carte.src ? m.image_carte : m.image_hero;
+  const mob = m.image_hero.srcset_mobile;
+  const pic = desk.src
+    ? `<picture class="acc-media">${mob ? `<source media="(max-width: 899px)" srcset="${esc(mob)}" sizes="100vw">` : ''}<img src="${esc(desk.src)}"${desk.srcset ? ` srcset="${esc(desk.srcset)}" sizes="(min-width: 900px) 62vw, 100vw"` : ''} alt="" ${i < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`
+    : `<div class="acc-media ph"><span class="ph-tag">Photo officielle à fournir</span></div>`;
+  const plaque = (cls) => m.plaque ? `<img class="${cls}" src="${esc(m.plaque)}" alt="" height="120">` : `<span class="${cls} acc-txtname">${esc(m.nom)}</span>`;
+  const trims = fins.length
+    ? `<ul class="acc-trims">${fins.map(f => `<li><span class="acc-trim">${esc(f.libelle)}</span><span class="acc-prix">${prix(f.prix_ttc)}</span></li>`).join('')}</ul>`
+    : `<p class="acc-trims acc-nd">Finitions et prix sur demande${S.brouillon ? ' <span class="chip chip-review">à fournir par JT GROUP</span>' : ''}</p>`;
+  const msg = `Bonjour JT GROUP, je souhaite connaître la disponibilité du ${titre}.`;
+  return `<li class="acc-i${open ? ' is-open' : ''}" data-brand="${esc(m.marque.toLowerCase())}">
+      ${pic}
+      <button type="button" class="acc-b" aria-expanded="${open}" aria-controls="${id}"><span class="sr-only">${esc(titre)}</span>${plaque('acc-b-plaque')}<span class="acc-b-brand" aria-hidden="true">${esc(m.marque)}</span></button>
+      <div class="acc-p" id="${id}" role="region" aria-label="${esc(titre)}">
+        <div class="acc-top">
+          <p class="acc-brand">${esc(m.marque)}</p>
+          <h2 class="acc-name"><span class="sr-only">${esc(titre)}</span>${plaque('acc-plaque')}</h2>
+          ${trims}
+        </div>
+        <div class="acc-ctas">
+          ${btn(slug(m), 'Découvrir', 'primary')}
+          ${btn(wa(msg), 'Disponibilité', 'ghost', ICON.wa, true)}
+        </div>
+      </div>
+    </li>`;
+}
+
 function pageAccueil() {
-  const jetour = modeles.filter(m => m.marque === 'JETOUR');
-  const heroMedia = S.hero.image_bureau
-    ? `<div class="hero-media"><picture>${S.hero.image_mobile ? `<source media="(max-width: 767px)" srcset="${esc(S.hero.image_mobile)}">` : ''}<img class="hero-img" src="${esc(S.hero.image_bureau)}"${S.hero.srcset ? ` srcset="${esc(S.hero.srcset)}" sizes="(min-width: 768px) 62vw, 100vw"` : ''} alt="${esc(S.hero.alt)}" width="1600" height="1200" fetchpriority="high" decoding="async"></picture></div>`
-    : `<div class="hero-img ph ph-hero" role="img" aria-label="Photo officielle à fournir : ${esc(S.hero.description_attendue)}"><span class="ph-tag">Photo officielle à fournir</span><span class="ph-desc">${esc(S.hero.description_attendue)} · version mobile optimisée à fournir</span></div>`;
+  const acc = modeles.filter(m => m.ordre_accueil).sort((a, b) => a.ordre_accueil - b.ordre_accueil);
   const body = `
-  <section class="hero${S.hero.image_bureau ? ' hero-has-img' : ''}" aria-labelledby="hero-t">
-    ${heroMedia}
-    <div class="hero-shade" aria-hidden="true"></div>
-    <div class="wrap hero-txt">
-      <h1 id="hero-t" class="hero-h">Découvrez la gamme JETOUR au Bénin</h1>
-      <p class="hero-sub">${esc(S.accroche)}</p>
-      <div class="btn-row">
-        ${btn('#gamme-jetour', 'Découvrir les modèles', 'primary')}
-        ${btn(wa('Bonjour JT GROUP, je souhaite des informations sur la gamme JETOUR.'), 'Nous contacter sur WhatsApp', 'ghost', ICON.wa, true)}
+  <section class="home-intro" aria-labelledby="hero-t">
+    <div class="wrap home-intro-in">
+      <h1 id="hero-t" class="home-h">Découvrez la gamme JETOUR au Bénin</h1>
+      <div class="home-intro-side">
+        <p class="hero-sub">${esc(S.accroche)}</p>
+        <div class="btn-row">
+          ${btn('#gamme', 'Découvrir les modèles', 'primary')}
+          ${btn(wa('Bonjour JT GROUP, je souhaite des informations sur la gamme JETOUR.'), 'Nous contacter sur WhatsApp', 'ghost', ICON.wa, true)}
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="sec" id="gamme-jetour" aria-labelledby="gamme-t">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="gamme-t" class="h2">La gamme JETOUR</h2>
-        <a class="link" href="jetour.html">Tous les modèles JETOUR ${ICON.arrow}</a>
-      </div>
-      <ul class="mgrid">${jetour.map(carteModele).join('')}</ul>
-    </div>
-  </section>
-
-  <section class="soueast" aria-labelledby="soueast-t">
-    ${media({ ...S.soueast, src: S.soueast.image }, { ratio: '21/9', cls: 'soueast-img', sizes: '100vw' })}
-    <div class="wrap soueast-txt">
-      <p class="eyebrow">Également au showroom</p>
-      <h2 id="soueast-t" class="h2 h-logo">${logoSoueast()}</h2>
-      <p class="lead">Des SUV modernes et connectés, à découvrir chez JT GROUP à Cotonou.</p>
-      ${btn('soueast.html', 'Découvrir la gamme SOUEAST', 'ghost')}
+  <section class="acc-sec" id="gamme" aria-label="Nos modèles JETOUR et SOUEAST">
+    <ul class="acc wrap-wide">
+      ${acc.map(panneauAccueil).join('')}
+    </ul>
+    <div class="wrap acc-links">
+      <a class="link" href="jetour.html">Toute la gamme JETOUR ${ICON.arrow}</a>
+      <a class="link" href="soueast.html">Découvrir la gamme SOUEAST ${ICON.arrow}</a>
     </div>
   </section>
 

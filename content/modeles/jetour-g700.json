@@ -95,5 +95,7 @@
       "a_confirmer": true,
       "note_apercu": "photo provisoire"
     }
-  ]
+  ],
+  "plaque": "assets/plaques/g700.webp",
+  "ordre_accueil": 4
 }

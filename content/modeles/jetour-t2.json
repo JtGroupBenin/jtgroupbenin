@@ -88,5 +88,7 @@
       "a_confirmer": true,
       "note_apercu": "finition à confirmer"
     }
-  ]
+  ],
+  "plaque": "assets/plaques/t2.webp",
+  "ordre_accueil": 2
 }

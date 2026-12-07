@@ -73,5 +73,7 @@
       "type": "Intérieur",
       "legende": "Sièges"
     }
-  ]
+  ],
+  "plaque": "assets/plaques/s06.webp",
+  "ordre_accueil": 5
 }

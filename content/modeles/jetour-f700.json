@@ -94,5 +94,7 @@
       "legende": "Réfrigérateur embarqué",
       "type": "Intérieur"
     }
-  ]
+  ],
+  "plaque": "assets/plaques/f700.webp",
+  "ordre_accueil": 3
 }

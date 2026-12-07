@@ -87,5 +87,7 @@
       "type": "Intérieur",
       "legende": "Combiné numérique"
     }
-  ]
+  ],
+  "plaque": "assets/plaques/s07.webp",
+  "ordre_accueil": 6
 }
