@@ -421,10 +421,11 @@ function pageModele(m) {
     </div>
   </section>` : '';
 
-  const keyFacts = fins.length ? (() => {
+  const keyFacts = fins.length && fins.every(f => f.motorisation && f.motorisation === fins[0].motorisation) ? (() => {
     const f0 = fins[0];
-    const m_ = f0.motorisation.match(/([\d,]+ L turbo).*?(\d+ kW).*?(\d+ Nm)/);
-    const facts = m_ ? [[m_[1].replace(' L turbo', ' L'), 'Turbo essence'], [m_[2], 'Puissance'], [m_[3], 'Couple'], ['5 ans', 'ou 150 000 km de garantie']] : [];
+    const m_ = (f0.motorisation || '').match(/([\d,]+ L turbo).*?([\d,]+ kW).*?(\d{1,3}(?:[ \u00a0\u202f]\d{3})* Nm)/);
+    const hyb = /hybride/i.test(f0.motorisation || '');
+    const facts = m_ ? [[m_[1].replace(' L turbo', ' L'), hyb ? 'Turbo + 2 moteurs électriques' : 'Turbo essence'], [m_[2], hyb ? 'Puissance cumulée' : 'Puissance'], [m_[3].replace(/[ \u202f]/g, NB), hyb ? 'Couple cumulé' : 'Couple'], ['5 ans', 'ou 150 000 km de garantie']] : [];
     return facts.length ? `<ul class="facts">${facts.map(([v, k]) => `<li><span class="fact-v">${v}</span><span class="fact-k">${k}</span></li>`).join('')}</ul>` : '';
   })() : '';
 
