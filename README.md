@@ -25,7 +25,7 @@ Le site est hébergé sur **Netlify** ; le nom de domaine **jtgroupbenin.com** r
 ### 1. Dépôt GitHub
 1. Créer un compte ou une organisation GitHub pour JT GROUP, puis un dépôt privé (ex. `jtgroupbenin`).
 2. Pousser ce projet sur la branche `main`.
-3. Dans `admin/config.yml`, remplacer `A-RENSEIGNER/jtgroupbenin` par `compte/nom-du-depot`.
+3. `admin/config.yml` pointe déjà vers le dépôt `JtGroupBenin/jtgroupbenin` (https://github.com/JtGroupBenin/jtgroupbenin).
 
 ### 2. Site Netlify
 1. Netlify → **Add new project → Import an existing project → GitHub**, choisir le dépôt.

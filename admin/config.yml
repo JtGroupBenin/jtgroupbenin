@@ -3,7 +3,7 @@
 # (Git Gateway est obsolète chez Netlify pour les nouveaux sites). Voir README.
 backend:
   name: github
-  repo: A-RENSEIGNER/jtgroupbenin   # compte-ou-organisation/nom-du-depot GitHub
+  repo: JtGroupBenin/jtgroupbenin
   branch: main
   base_url: https://api.netlify.com
 locale: fr
