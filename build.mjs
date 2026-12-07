@@ -170,7 +170,7 @@ function blocShowroom() {
     : '';
   return `<section class="sec showroom" aria-labelledby="showroom-t">
     <div class="wrap showroom-in">
-      <div class="showroom-media">${media({ src: S.showroom_image, alt: 'Showroom JT GROUP, Avenue Clozel à Cotonou', description_attendue: 'Photo du showroom JT GROUP, Avenue Clozel' }, { ratio: '4/3', sizes: '(min-width: 960px) 50vw, 100vw' })}</div>
+      <div class="showroom-media">${media({ src: S.showroom_image, srcset: S.showroom_srcset, alt: 'Façade du showroom JETOUR et SOUEAST de JT GROUP, Avenue Clozel à Cotonou', description_attendue: 'Photo du showroom JT GROUP, Avenue Clozel' }, { ratio: '4/3', sizes: '(min-width: 960px) 50vw, 100vw' })}</div>
       <div class="showroom-txt">
         <h2 id="showroom-t" class="h2">SHOWROOM JETOUR &amp; SOUEAST</h2>
         <address class="addr">${esc(S.adresse)}</address>
