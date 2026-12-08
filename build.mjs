@@ -123,7 +123,7 @@ ${body}
       <li><a href="${S.whatsapp_lien}">WhatsApp ${S.whatsapp_affiche.replace(/ /g, NB)}</a></li>
       <li><a href="${S.telephone_lien}">Ligne directe ${S.telephone_affiche.replace(/ /g, NB)}</a></li>
       <li><a href="mailto:${S.email}">${S.email}</a></li>
-      <li>${esc(S.adresse)}</li>
+      <li>${esc(S.adresse)}${S.adresse_repere ? ` — ${esc(S.adresse_repere)}` : ''}</li>
     </ul>
     <nav aria-label="Pied de page"><ul class="ftr-nav">${navHTML}</ul></nav>
     <p class="ftr-legal">© ${new Date().getFullYear()} JT GROUP. Prix catalogue indicatifs TTC, sous réserve de disponibilité. <a href="mentions-legales.html">Mentions légales et confidentialité</a></p>
@@ -177,11 +177,11 @@ function blocShowroom() {
       <div class="showroom-txt">
         ${S.showroom_ouverture ? `<p class="soon"><span class="soon-dot" aria-hidden="true"></span>Bientôt · ${esc(S.showroom_ouverture)}</p>` : ''}
         <h2 id="showroom-t" class="h2">SHOWROOM JETOUR &amp; SOUEAST</h2>
-        <address class="addr">${esc(S.adresse)}</address>
+        <address class="addr">${esc(S.adresse)}${S.adresse_repere ? `<br><span class="addr-rep">${esc(S.adresse_repere)}</span>` : ''}</address>
         ${horaires}
         <div class="btn-row">
           ${btn(S.itineraire_lien, 'Itinéraire', 'ghost', ICON.map, true)}
-          ${btn(wa(S.showroom_ouverture ? 'Bonjour JT GROUP, je souhaite être informé(e) de l’ouverture du showroom Avenue Clozel en décembre 2026.' : 'Bonjour JT GROUP, je souhaite passer au showroom.'), 'WhatsApp', 'primary', ICON.wa, true)}
+          ${btn(wa(S.showroom_ouverture ? 'Bonjour JT GROUP, je souhaite être informé(e) de l’ouverture du showroom Avenue Clozel en Décembre 2026.' : 'Bonjour JT GROUP, je souhaite passer au showroom.'), 'WhatsApp', 'primary', ICON.wa, true)}
           ${btn(S.telephone_lien, 'Appeler', 'ghost', ICON.tel)}
         </div>
       </div>
@@ -253,11 +253,11 @@ function pageAccueil() {
   const ld = `<script type="application/ld+json">${JSON.stringify({
     '@context': 'https://schema.org', '@type': 'AutoDealer', name: 'JT GROUP', url: S.domaine, email: S.email,
     telephone: '+2290197777122', brand: [{ '@type': 'Brand', name: 'JETOUR' }, { '@type': 'Brand', name: 'SOUEAST' }],
-    address: { '@type': 'PostalAddress', streetAddress: 'Avenue Clozel, Ganhi', addressLocality: 'Cotonou', addressCountry: 'BJ' },
+    address: { '@type': 'PostalAddress', streetAddress: 'Avenue Clozel, Ganhi (à côté de la banque Société Générale)', addressLocality: 'Cotonou', addressCountry: 'BJ' },
     ...(S.latitude && S.longitude ? { geo: { '@type': 'GeoCoordinates', latitude: S.latitude, longitude: S.longitude }, hasMap: S.itineraire_lien } : {}),
     ...(S.horaires_approuves ? { openingHours: 'Mo-Su 10:00-20:00' } : {}),
   })}</script>`;
-  return layout({ file: 'index.html', current: 'index.html', title: 'JT GROUP | Concessionnaire officiel JETOUR et SOUEAST au Bénin', description: 'JT GROUP, concessionnaire officiel JETOUR et SOUEAST au Bénin : X50, T2, F700, G700, S06 et S07. Showroom à Ganhi, Cotonou, ouverture en décembre 2026.', body, jsonld: ld });
+  return layout({ file: 'index.html', current: 'index.html', title: 'JT GROUP | Concessionnaire officiel JETOUR et SOUEAST au Bénin', description: 'JT GROUP, concessionnaire officiel JETOUR et SOUEAST au Bénin : X50, T2, F700, G700, S06 et S07. Showroom à Ganhi, Cotonou, ouverture en Décembre 2026.', body, jsonld: ld });
 }
 
 function pageGamme() {
@@ -293,13 +293,13 @@ function pageSoueast() {
       ${se.length ? `<h2 class="h2">Les modèles SOUEAST</h2><ul class="mgrid${se.length < 4 ? ' mgrid-2' : ''}">${se.map(carteModele).join('')}</ul>` : `
       <div class="empty">
         <h2 class="h3">La gamme SOUEAST arrive bientôt en ligne</h2>
-        <p>Pour connaître les modèles SOUEAST disponibles, écrivez-nous sur WhatsApp. Notre showroom Avenue Clozel ouvre en décembre 2026.</p>
+        <p>Pour connaître les modèles SOUEAST disponibles, écrivez-nous sur WhatsApp. Notre showroom Avenue Clozel (à côté de la banque Société Générale) ouvre en Décembre 2026.</p>
         ${btn(wa('Bonjour JT GROUP, je souhaite connaître les modèles SOUEAST disponibles.'), 'Nous contacter sur WhatsApp', 'primary', ICON.wa, true)}
       </div>`}
     </div>
   </section>
   ${blocShowroom()}`;
-  return layout({ file: 'soueast.html', current: 'soueast.html', title: 'Gamme SOUEAST au Bénin | JT GROUP', description: 'Découvrez la gamme SOUEAST chez JT GROUP à Cotonou. Showroom JETOUR & SOUEAST Avenue Clozel, ouverture en décembre 2026. Disponibilité sur WhatsApp.', body });
+  return layout({ file: 'soueast.html', current: 'soueast.html', title: 'Gamme SOUEAST au Bénin | JT GROUP', description: 'Découvrez la gamme SOUEAST chez JT GROUP à Cotonou. Showroom JETOUR & SOUEAST Avenue Clozel, à côté de la banque Société Générale, ouverture en Décembre 2026. Disponibilité sur WhatsApp.', body });
 }
 
 function pageApresVente() {
@@ -313,7 +313,7 @@ function pageApresVente() {
     <div class="wrap">
       <p class="eyebrow">Après-vente</p>
       <h1 class="h1">Service, pièces et garantie</h1>
-      <p class="lead">${esc(nbsp(S.garantie))}. ${esc(S.service_centre)}${S.showroom_ouverture ? ' Ouverture du centre de service en décembre 2026.' : ''}</p>
+      <p class="lead">${esc(nbsp(S.garantie))}. ${esc(S.service_centre)}${S.showroom_ouverture ? ' Ouverture du centre de service en Décembre 2026.' : ''}</p>
     </div>
   </section>
   <section class="sec sec-tight">
@@ -323,7 +323,7 @@ function pageApresVente() {
     </div>
   </section>
   ${blocShowroom()}`;
-  return layout({ file: 'apres-vente.html', current: 'apres-vente.html', title: 'Après-vente JETOUR & SOUEAST | JT GROUP Cotonou', description: 'Centre de service JETOUR & SOUEAST à Cotonou : toutes les pièces d’origine, techniciens spécialisés JETOUR, garantie 5 ans ou 150 000 km. Ouverture en décembre 2026.', body });
+  return layout({ file: 'apres-vente.html', current: 'apres-vente.html', title: 'Après-vente JETOUR & SOUEAST | JT GROUP Cotonou', description: 'Centre de service JETOUR & SOUEAST à Cotonou : toutes les pièces d’origine, techniciens spécialisés JETOUR, garantie 5 ans ou 150 000 km. Ouverture en Décembre 2026.', body });
 }
 
 function pageContact() {
@@ -331,8 +331,8 @@ function pageContact() {
   <section class="page-head">
     <div class="wrap">
       <p class="eyebrow">Showroom &amp; Contact</p>
-      <h1 class="h1">${S.showroom_ouverture ? 'Rendez-vous à Ganhi en décembre 2026' : 'Venez nous rencontrer à Ganhi'}</h1>
-      <p class="lead">${esc(S.accroche)}${S.showroom_ouverture ? ' Notre showroom Avenue Clozel ouvre en décembre 2026 ; d’ici là, nous restons joignables sur WhatsApp et par téléphone.' : ''}</p>
+      <h1 class="h1">${S.showroom_ouverture ? 'Rendez-vous à Ganhi en Décembre 2026' : 'Venez nous rencontrer à Ganhi'}</h1>
+      <p class="lead">${esc(S.accroche)}${S.showroom_ouverture ? ' Notre showroom Avenue Clozel (à côté de la banque Société Générale) ouvre en Décembre 2026 ; d’ici là, nous restons joignables sur WhatsApp et par téléphone.' : ''}</p>
     </div>
   </section>
   ${blocShowroom()}
@@ -343,12 +343,12 @@ function pageContact() {
         <li><span class="cl-k">WhatsApp</span><a href="${S.whatsapp_lien}" target="_blank" rel="noopener">${ICON.wa}${S.whatsapp_affiche.replace(/ /g, NB)}</a></li>
         <li><span class="cl-k">Ligne directe</span><a href="${S.telephone_lien}">${ICON.tel}${S.telephone_affiche.replace(/ /g, NB)}</a></li>
         <li><span class="cl-k">E-mail</span><a href="mailto:${S.email}">${ICON.mail}${S.email}</a></li>
-        ${S.horaires_approuves && S.horaires.length ? `<li><span class="cl-k">Horaires</span><span class="cl-v">${S.horaires.map(h => `${esc(h.jours)}, ${esc(nbsp(h.heures))}`).join(' · ')}${S.showroom_ouverture ? ' (dès l’ouverture en décembre 2026)' : ''}</span></li>` : ''}
-        <li><span class="cl-k">Adresse</span><a href="${S.itineraire_lien}" target="_blank" rel="noopener">${ICON.map}${esc(S.adresse)}</a></li>
+        ${S.horaires_approuves && S.horaires.length ? `<li><span class="cl-k">Horaires</span><span class="cl-v">${S.horaires.map(h => `${esc(h.jours)}, ${esc(nbsp(h.heures))}`).join(' · ')}${S.showroom_ouverture ? ' (dès l’ouverture en Décembre 2026)' : ''}</span></li>` : ''}
+        <li><span class="cl-k">Adresse</span><a href="${S.itineraire_lien}" target="_blank" rel="noopener">${ICON.map}<span>${esc(S.adresse)}${S.adresse_repere ? `<br><span class="addr-rep">${esc(S.adresse_repere)}</span>` : ''}</span></a></li>
       </ul>
     </div>
   </section>`;
-  return layout({ file: 'showroom-contact.html', current: 'showroom-contact.html', title: 'Showroom & Contact | JT GROUP, Avenue Clozel, Cotonou', description: 'Showroom JETOUR & SOUEAST de JT GROUP, Avenue Clozel, Ganhi, Cotonou : ouverture en décembre 2026. WhatsApp +229 01 96 63 00 00, ligne directe +229 01 97 77 71 22.', body });
+  return layout({ file: 'showroom-contact.html', current: 'showroom-contact.html', title: 'Showroom & Contact | JT GROUP, Avenue Clozel, Cotonou', description: 'Showroom JETOUR & SOUEAST de JT GROUP, Avenue Clozel, Ganhi, Cotonou (à côté de la banque Société Générale) : ouverture en Décembre 2026. WhatsApp +229 01 96 63 00 00, ligne directe +229 01 97 77 71 22.', body });
 }
 
 function pageLegal() {

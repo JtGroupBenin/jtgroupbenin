@@ -40,7 +40,7 @@
   "showroom_image": "/assets/images/showroom/showroom-avenue-clozel-800.webp",
   "apres_vente_image": "",
   "showroom_srcset": "/assets/images/showroom/showroom-avenue-clozel-480.webp 480w, /assets/images/showroom/showroom-avenue-clozel-800.webp 800w, /assets/images/showroom/showroom-avenue-clozel-1200.webp 1200w",
-  "showroom_ouverture": "Ouverture en décembre 2026",
+  "showroom_ouverture": "Ouverture en Décembre 2026",
   "service_centre": "Toutes les pièces de rechange et l’entretien sont assurés au centre de service intégré à notre showroom, par des techniciens spécialisés venus du siège de JETOUR en Chine.",
   "legal": {
     "raison_sociale": "JT GROUP",
@@ -55,5 +55,6 @@
     "hebergeur": "Netlify, Inc., 101 2nd Street, Suite 575, San Francisco, CA 94105, États-Unis – www.netlify.com. Nom de domaine enregistré auprès de Squarespace Domains."
   },
   "latitude": 6.357002622089842,
-  "longitude": 2.4397496470060553
+  "longitude": 2.4397496470060553,
+  "adresse_repere": "À côté de la banque Société Générale"
 }

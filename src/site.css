@@ -402,3 +402,4 @@ button { font: inherit; color: inherit; }
 .todo { display: inline-block; padding: .1rem .45rem; border: 1px dashed #6b5a2e; color: #e8c98a; font-size: var(--t-sm); }
 .ftr-legal a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 520px) { .legal-dl div { grid-template-columns: 1fr; gap: .25rem; } }
+.addr-rep { color: var(--text-2); font-style: normal; }
