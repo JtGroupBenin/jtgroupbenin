@@ -117,7 +117,7 @@ ${body}
 </main>
 <footer class="ftr">
   <div class="wrap ftr-grid">
-    <div class="ftr-brands">${logo('jetour')}<span class="ftr-sep" aria-hidden="true"></span>${logo('jtgroup')}</div>
+    <div class="ftr-brands"><span class="ftr-marques">${logo('jetour')}${S.logo_soueast_couleur ? `<img class="logo-img logo-img-soueast" src="${esc(S.logo_soueast_couleur)}" alt="SOUEAST" width="1083" height="72" loading="lazy">` : ''}</span><span class="ftr-sep" aria-hidden="true"></span>${logo('jtgroup')}</div>
     <p class="ftr-line">${esc(S.accroche)}</p>
     <ul class="ftr-contact">
       <li><a href="${S.whatsapp_lien}">WhatsApp ${S.whatsapp_affiche.replace(/ /g, NB)}</a></li>
@@ -254,6 +254,7 @@ function pageAccueil() {
     '@context': 'https://schema.org', '@type': 'AutoDealer', name: 'JT GROUP', url: S.domaine, email: S.email,
     telephone: '+2290197777122', brand: [{ '@type': 'Brand', name: 'JETOUR' }, { '@type': 'Brand', name: 'SOUEAST' }],
     address: { '@type': 'PostalAddress', streetAddress: 'Avenue Clozel, Ganhi', addressLocality: 'Cotonou', addressCountry: 'BJ' },
+    ...(S.latitude && S.longitude ? { geo: { '@type': 'GeoCoordinates', latitude: S.latitude, longitude: S.longitude }, hasMap: S.itineraire_lien } : {}),
     ...(S.horaires_approuves ? { openingHours: 'Mo-Su 10:00-20:00' } : {}),
   })}</script>`;
   return layout({ file: 'index.html', current: 'index.html', title: 'JT GROUP | Concessionnaire officiel JETOUR et SOUEAST au Bénin', description: 'JT GROUP, concessionnaire officiel JETOUR et SOUEAST au Bénin : X50, T2, F700, G700, S06 et S07. Showroom à Ganhi, Cotonou, ouverture en décembre 2026.', body, jsonld: ld });

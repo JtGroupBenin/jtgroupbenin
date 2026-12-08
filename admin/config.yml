@@ -175,6 +175,8 @@ collections:
           - { name: email, label: E-mail, widget: string }
           - { name: adresse, label: Adresse, widget: string }
           - { name: itineraire_lien, label: "Lien itinéraire", widget: string }
+          - { name: latitude, label: "Latitude (showroom)", widget: number, value_type: float, required: false }
+          - { name: longitude, label: "Longitude (showroom)", widget: number, value_type: float, required: false }
           - { name: garantie, label: Garantie, widget: string }
           - { name: image_partage_defaut, label: "Image de partage par défaut", widget: image, required: false }
           - { name: hero, label: "Hero accueil", widget: object, fields: [ { name: image_bureau, label: "Image bureau", widget: image, required: false }, { name: image_mobile, label: "Image mobile optimisée", widget: image, required: false }, { name: alt, label: "Texte alternatif", widget: string, required: false }, { name: description_attendue, label: "Description (placeholder)", widget: string, required: false } ] }

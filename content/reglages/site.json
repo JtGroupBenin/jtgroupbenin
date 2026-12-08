@@ -9,7 +9,7 @@
   "telephone_lien": "tel:+2290197777122",
   "email": "contact@jtgroupbenin.com",
   "adresse": "Avenue Clozel, Ganhi, Cotonou, Bénin",
-  "itineraire_lien": "https://www.google.com/maps/search/?api=1&query=Avenue%20Clozel%2C%20Ganhi%2C%20Cotonou%2C%20B%C3%A9nin",
+  "itineraire_lien": "https://www.google.com/maps/search/?api=1&query=6.357002622089842%2C2.4397496470060553",
   "horaires_approuves": true,
   "horaires": [
     {
@@ -53,5 +53,7 @@
     "contact_tel": "+229 01 96 63 00 00",
     "contact_tel_lien": "tel:+2290196630000",
     "hebergeur": "Netlify, Inc., 101 2nd Street, Suite 575, San Francisco, CA 94105, États-Unis – www.netlify.com. Nom de domaine enregistré auprès de Squarespace Domains."
-  }
+  },
+  "latitude": 6.357002622089842,
+  "longitude": 2.4397496470060553
 }
