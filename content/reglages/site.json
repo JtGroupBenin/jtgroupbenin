@@ -1,5 +1,29 @@
 {
-  "brouillon": true,
+  "brouillon": false,
+  "logo_jetour_blanc": "assets/logos/jetour-blanc.png",
+  "logo_jtgroup_blanc": "assets/logos/jtgroup-blanc.png",
+  "logo_soueast_blanc": "assets/logos/soueast-blanc.png",
+  "logo_soueast_couleur": "assets/logos/soueast-orange.png",
+  "service_centre": "Toutes les pièces de rechange et l’entretien sont assurés au centre de service intégré à notre showroom, par des techniciens spécialisés venus du siège de JETOUR en Chine.",
+  "legal": {
+    "directeur_publication": "Tarek El Baset",
+    "contact_tel_lien": "tel:+2290196630000",
+    "forme_capital": "Société à responsabilité limitée (SARL) au capital de 10 000 000 FCFA",
+    "hebergeur": "Netlify, Inc., 101 2nd Street, Suite 575, San Francisco, CA 94105, États-Unis – www.netlify.com. Nom de domaine enregistré auprès de Squarespace Domains.",
+    "siege": "Maison SCI COOP Partenaires Maison, Placodji-Kpodji, 5ᵉ arrondissement, Cotonou, Littoral, Bénin",
+    "contact_nom": "Tarek El Baset",
+    "raison_sociale": "JT GROUP",
+    "ifu": "3202652815332",
+    "rccm": "RB/COT/26 B 44146 (Cotonou)",
+    "contact_tel": "+229 01 96 63 00 00"
+  },
+  "horaires_approuves": true,
+  "horaires": [
+    {
+      "jours": "Tous les jours",
+      "heures": "10 h – 20 h"
+    }
+  ],
   "nom": "JT GROUP",
   "accroche": "JT GROUP, concessionnaire officiel JETOUR et SOUEAST au Bénin.",
   "domaine": "https://jtgroupbenin.com",
@@ -9,19 +33,18 @@
   "telephone_lien": "tel:+2290197777122",
   "email": "contact@jtgroupbenin.com",
   "adresse": "Avenue Clozel, Ganhi, Cotonou, Bénin",
+  "reseaux": {
+    "facebook": "https://www.facebook.com/profile.php?id=61596116543046",
+    "instagram": "https://www.instagram.com/jetour_benin/",
+    "tiktok": "https://www.tiktok.com/@jetour_benin",
+    "youtube": "",
+    "linkedin": ""
+  },
+  "adresse_repere": "À côté de la banque Société Générale",
   "itineraire_lien": "https://www.google.com/maps/search/?api=1&query=6.357002622089842%2C2.4397496470060553",
-  "horaires_approuves": true,
-  "horaires": [
-    {
-      "jours": "Tous les jours",
-      "heures": "10 h – 20 h"
-    }
-  ],
+  "latitude": 6.357002622089842,
+  "longitude": 2.4397496470060553,
   "garantie": "Garantie 5 ans ou 150 000 km",
-  "logo_jetour_blanc": "assets/logos/jetour-blanc.png",
-  "logo_jtgroup_blanc": "assets/logos/jtgroup-blanc.png",
-  "logo_soueast_blanc": "assets/logos/soueast-blanc.png",
-  "logo_soueast_couleur": "assets/logos/soueast-orange.png",
   "image_partage_defaut": "assets/images/t2/partage-accueil.jpg",
   "hero": {
     "image_bureau": "assets/images/t2/accueil-t2-1080.webp",
@@ -37,31 +60,8 @@
     "alt": "SUV SOUEAST S07 gris vu de profil sur une avenue en bord de mer",
     "description_attendue": "Photo officielle SOUEAST fournie par JT GROUP ou le constructeur"
   },
-  "showroom_image": "/assets/images/showroom/showroom-avenue-clozel-800.webp",
-  "apres_vente_image": "",
-  "showroom_srcset": "/assets/images/showroom/showroom-avenue-clozel-480.webp 480w, /assets/images/showroom/showroom-avenue-clozel-800.webp 800w, /assets/images/showroom/showroom-avenue-clozel-1200.webp 1200w",
   "showroom_ouverture": "Ouverture en Décembre 2026",
-  "service_centre": "Toutes les pièces de rechange et l’entretien sont assurés au centre de service intégré à notre showroom, par des techniciens spécialisés venus du siège de JETOUR en Chine.",
-  "legal": {
-    "raison_sociale": "JT GROUP",
-    "forme_capital": "Société à responsabilité limitée (SARL) au capital de 10 000 000 FCFA",
-    "rccm": "RB/COT/26 B 44146 (Cotonou)",
-    "ifu": "3202652815332",
-    "siege": "Maison SCI COOP Partenaires Maison, Placodji-Kpodji, 5ᵉ arrondissement, Cotonou, Littoral, Bénin",
-    "directeur_publication": "Tarek El Baset",
-    "contact_nom": "Tarek El Baset",
-    "contact_tel": "+229 01 96 63 00 00",
-    "contact_tel_lien": "tel:+2290196630000",
-    "hebergeur": "Netlify, Inc., 101 2nd Street, Suite 575, San Francisco, CA 94105, États-Unis – www.netlify.com. Nom de domaine enregistré auprès de Squarespace Domains."
-  },
-  "latitude": 6.357002622089842,
-  "longitude": 2.4397496470060553,
-  "adresse_repere": "À côté de la banque Société Générale",
-  "reseaux": {
-    "facebook": "https://www.facebook.com/profile.php?id=61596116543046",
-    "instagram": "https://www.instagram.com/jetour_benin/",
-    "tiktok": "https://www.tiktok.com/@jetour_benin",
-    "youtube": "",
-    "linkedin": ""
-  }
+  "showroom_image": "/assets/images/showroom/showroom-avenue-clozel-800.webp",
+  "showroom_srcset": "/assets/images/showroom/showroom-avenue-clozel-480.webp 480w, /assets/images/showroom/showroom-avenue-clozel-800.webp 800w, /assets/images/showroom/showroom-avenue-clozel-1200.webp 1200w",
+  "apres_vente_image": ""
 }
