@@ -32,6 +32,12 @@ const prixDepart = (m) => {
 };
 
 const ICON = {
+  key: '<svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M5 17h14M6.5 17V11l2-5h7l2 5v6M6.5 11h11M8 20v-3m8 3v-3"/></svg>',
+  facebook: '<svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4a21 21 0 0 0-2.4-.1c-2.4 0-4 1.4-4 4.1v2.1H7.7v3h2.6V21h3.2Z"/></svg>',
+  instagram: '<svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>',
+  tiktok: '<svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path fill="currentColor" d="M16.6 3h-3.1v12.2a2.7 2.7 0 1 1-2.7-2.7c.3 0 .5 0 .8.1V9.4a5.9 5.9 0 1 0 5 5.8V9.1a7.6 7.6 0 0 0 4.4 1.4V7.4a4.4 4.4 0 0 1-4.4-4.4Z"/></svg>',
+  youtube: '<svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg>',
+  linkedin: '<svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4V9.5Z"/></svg>',
   wa: '<svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.86 9.86 0 0 0 12.04 2Zm0 18.15h-.01a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.24 8.24 0 0 1 8.24 8.25c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29Z"/></svg>',
   tel: '<svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 3h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 7.1 7.1l1.4-2.3L21 15.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg>',
   map: '<svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
@@ -69,7 +75,7 @@ function logo(kind) {
 }
 
 // ---------- layout ----------
-function layout({ file, title, description, ogImage, body, current, jsonld = '' }) {
+function layout({ file, title, description, ogImage, body, current, jsonld = '', base = false, noindex = false }) {
   const canonical = `${S.domaine}/${file === 'index.html' ? '' : file}`;
   const nav = [
     ['index.html', 'Accueil'], ['jetour.html', 'JETOUR'], ['soueast.html', 'SOUEAST'],
@@ -81,10 +87,10 @@ function layout({ file, title, description, ogImage, body, current, jsonld = '' 
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+${base ? '<base href="/">\n' : ''}<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-${S.brouillon ? '<meta name="robots" content="noindex, nofollow">' : ''}
+${S.brouillon || noindex ? '<meta name="robots" content="noindex, nofollow">' : ''}
 <link rel="canonical" href="${canonical}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_BJ">
@@ -119,6 +125,7 @@ ${body}
   <div class="wrap ftr-grid">
     <div class="ftr-brands"><span class="ftr-marques">${logo('jetour')}${S.logo_soueast_couleur ? `<img class="logo-img logo-img-soueast" src="${esc(S.logo_soueast_couleur)}" alt="SOUEAST" width="1083" height="72" loading="lazy">` : ''}</span><span class="ftr-sep" aria-hidden="true"></span>${logo('jtgroup')}</div>
     <p class="ftr-line">${esc(S.accroche)}</p>
+    ${reseauxHTML()}
     <ul class="ftr-contact">
       <li><a href="${S.whatsapp_lien}">WhatsApp ${S.whatsapp_affiche.replace(/ /g, NB)}</a></li>
       <li><a href="${S.telephone_lien}">Ligne directe ${S.telephone_affiche.replace(/ /g, NB)}</a></li>
@@ -136,6 +143,19 @@ ${body}
 }
 
 // ---------- blocs réutilisables ----------
+const RESEAUX = [['facebook', 'Facebook'], ['instagram', 'Instagram'], ['tiktok', 'TikTok'], ['youtube', 'YouTube'], ['linkedin', 'LinkedIn']];
+function reseauxHTML() {
+  const r = S.reseaux || {};
+  const items = RESEAUX.filter(([k]) => r[k] && /^https?:\/\//.test(r[k]));
+  if (!items.length) return '';
+  return `<ul class="ftr-social" aria-label="JT GROUP sur les réseaux sociaux">${items.map(([k, l]) => `<li><a href="${esc(r[k])}" target="_blank" rel="noopener" aria-label="JT GROUP sur ${l}">${ICON[k]}</a></li>`).join('')}</ul>`;
+}
+// Brochure : lien direct vers le PDF, avec le poids du fichier (utile sur connexion mobile)
+function brochureBtn(href) {
+  let taille = '';
+  try { const o = fs.statSync(path.join(ROOT, 'static', href.replace(/^\//, ''))).size; taille = ` (PDF, ${(o / 1048576).toFixed(1).replace('.', ',')}${NB}Mo)`; } catch {}
+  return `<a class="btn btn-ghost" href="${href}" target="_blank" rel="noopener" type="application/pdf" title="Brochure en français${taille}" aria-label="Télécharger la brochure${taille}">${ICON.dl}<span>Télécharger la brochure</span></a>`;
+}
 const btn = (href, label, kind = 'primary', icon = '', ext = false) =>
   `<a class="btn btn-${kind}" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}>${icon}<span>${label}</span></a>`;
 
@@ -326,6 +346,25 @@ function pageApresVente() {
   return layout({ file: 'apres-vente.html', current: 'apres-vente.html', title: 'Après-vente JETOUR & SOUEAST | JT GROUP Cotonou', description: 'Centre de service JETOUR & SOUEAST à Cotonou : toutes les pièces d’origine, techniciens spécialisés JETOUR, garantie 5 ans ou 150 000 km. Ouverture en Décembre 2026.', body });
 }
 
+function page404() {
+  const liste = modeles.map(m => `<li><a href="${slug(m)}">${esc(titreModele(m))}</a></li>`).join('');
+  const body = `
+  <section class="sec nf" aria-labelledby="nf-t">
+    <div class="wrap">
+      <p class="eyebrow">Erreur 404</p>
+      <h1 id="nf-t" class="h1">Page introuvable</h1>
+      <p class="lead">La page que vous cherchez n’existe pas ou a été déplacée. Découvrez nos modèles ou écrivez-nous directement.</p>
+      <div class="btn-row">
+        ${btn('index.html', 'Retour à l’accueil', 'primary')}
+        ${btn(wa('Bonjour JT GROUP, je souhaite obtenir des informations.'), 'Nous écrire sur WhatsApp', 'ghost', ICON.wa, true)}
+      </div>
+      <h2 class="h3 nf-h">Nos modèles</h2>
+      <ul class="nf-list">${liste}</ul>
+    </div>
+  </section>`;
+  return layout({ file: '404.html', current: '', title: 'Page introuvable | JT GROUP', description: 'Cette page est introuvable. Découvrez la gamme JETOUR et SOUEAST de JT GROUP au Bénin.', body, base: true, noindex: true });
+}
+
 function pageContact() {
   const body = `
   <section class="page-head">
@@ -433,7 +472,8 @@ function pageModele(m) {
           ${rows.some(([, fn]) => fn(f)) ? '' : (S.brouillon ? '<p class="trim-nd"><span class="chip chip-review">caractéristiques à fournir par JT GROUP</span></p>' : '')}<dl class="trim-specs">${rows.filter(([, fn]) => fn(f)).map(([k, fn]) => `<div><dt>${k}</dt><dd>${esc(nbsp(fn(f)))}</dd></div>`).join('')}</dl>
           <div class="trim-cta">
             ${btn(wa(f.whatsapp_message), 'Demander la disponibilité', 'primary', ICON.wa, true)}
-            ${f.brochure_pdf ? btn(f.brochure_pdf, 'Télécharger la brochure', 'ghost', ICON.dl) : ''}
+            ${btn(wa(`Bonjour JT GROUP, je souhaite réserver un essai du ${m.marque} ${m.nom} ${f.libelle}.`), 'Demander un essai', 'ghost', ICON.key, true)}
+            ${f.brochure_pdf ? brochureBtn(f.brochure_pdf) : ''}
           </div>
         </article>`).join('')}
       </div>
@@ -500,7 +540,7 @@ function pageModele(m) {
   const batterie = m.garantie_batterie ? `<p class="facts-note">${esc(nbsp(m.garantie_batterie))}.</p>` : '';
 
   const p = prixDepart(m);
-  const brochures = fins.filter(f => f.brochure_pdf);
+  const brochures = [...new Set(fins.map(f => f.brochure_pdf).filter(Boolean))];
   const body = `
   <nav class="crumbs wrap" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><a href="${m.marque === 'SOUEAST' ? 'soueast.html' : 'jetour.html'}">${esc(m.marque)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(m.nom)}</span></nav>
   <section class="mhero" aria-labelledby="m-t">
@@ -510,7 +550,7 @@ function pageModele(m) {
       ${p ? `<p class="mhero-price"><span>À partir de</span> ${prix(p)}</p>` : ''}
       <div class="btn-row">
         ${fins.length ? btn('#finitions', 'Voir les finitions', 'primary') : btn(wa(infoMsg), 'Demander la disponibilité', 'primary', ICON.wa, true)}
-        ${brochures.length === 1 ? btn(brochures[0].brochure_pdf, 'Télécharger la brochure', 'ghost', ICON.dl) : ''}
+        ${brochures.length === 1 ? brochureBtn(brochures[0]) : ''}
       </div>
     </div>
     <div class="wrap-wide">${media(m.image_hero, { ratio: '16/9', eager: true, sizes: '(min-width: 1400px) 1400px, 100vw', cls: 'mhero-img' })}
@@ -549,6 +589,7 @@ fs.copyFileSync(path.join(ROOT, 'src/site.js'), path.join(OUT, 'assets/site.js')
 const pages = { 'index.html': pageAccueil(), 'jetour.html': pageGamme(), 'soueast.html': pageSoueast(), 'apres-vente.html': pageApresVente(), 'showroom-contact.html': pageContact(), 'mentions-legales.html': pageLegal() };
 for (const m of modeles) pages[slug(m)] = pageModele(m);
 for (const [f, html] of Object.entries(pages)) fs.writeFileSync(path.join(OUT, f), html);
+fs.writeFileSync(path.join(OUT, '404.html'), page404());
 const urls = Object.keys(pages).map(f => `<url><loc>${S.domaine}/${f === 'index.html' ? '' : f}</loc></url>`).join('');
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`);
 fs.writeFileSync(path.join(OUT, 'robots.txt'), S.brouillon ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${S.domaine}/sitemap.xml\n`);

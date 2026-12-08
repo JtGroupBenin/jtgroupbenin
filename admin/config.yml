@@ -129,7 +129,7 @@ collections:
           - { name: alt, label: "Texte alternatif", widget: string, required: false }
           - { name: description_attendue, label: "Description (placeholder)", widget: string, required: false }
           - { name: a_confirmer, label: "Finition à confirmer", widget: boolean, required: false }
-      - { name: brochure_pdf, label: "Brochure PDF (FR)", widget: file, required: false }
+      - { name: brochure_pdf, label: "Brochure PDF (FR)", widget: file, required: false, media_folder: "/static/brochures", public_folder: "/brochures", hint: "PDF en français uniquement. Le bouton « Télécharger la brochure » apparaît dès qu’un fichier est ajouté." }
       - { name: whatsapp_message, label: "Message WhatsApp pré-rempli", widget: text }
 
   - name: reglages
@@ -174,6 +174,17 @@ collections:
           - { name: telephone_lien, label: "Téléphone (lien tel:)", widget: string }
           - { name: email, label: E-mail, widget: string }
           - { name: adresse, label: Adresse, widget: string }
+          - name: reseaux
+            label: "Réseaux sociaux (liens complets https://…)"
+            widget: object
+            required: false
+            hint: "Laisser vide pour masquer l’icône dans le pied de page."
+            fields:
+              - { name: facebook, label: Facebook, widget: string, required: false }
+              - { name: instagram, label: Instagram, widget: string, required: false }
+              - { name: tiktok, label: TikTok, widget: string, required: false }
+              - { name: youtube, label: YouTube, widget: string, required: false }
+              - { name: linkedin, label: LinkedIn, widget: string, required: false }
           - { name: adresse_repere, label: "Point de repère (adresse)", widget: string, required: false }
           - { name: itineraire_lien, label: "Lien itinéraire", widget: string }
           - { name: latitude, label: "Latitude (showroom)", widget: number, value_type: float, required: false }

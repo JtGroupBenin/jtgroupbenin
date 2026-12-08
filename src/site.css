@@ -403,3 +403,11 @@ button { font: inherit; color: inherit; }
 .ftr-legal a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 520px) { .legal-dl div { grid-template-columns: 1fr; gap: .25rem; } }
 .addr-rep { color: var(--text-2); font-style: normal; }
+.ftr-social { display: flex; gap: .25rem; margin-left: -.625rem; }
+.ftr-social a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--text-2); border-radius: 50%; }
+.ftr-social a:hover { color: var(--text); background: rgba(255,255,255,.06); }
+.nf { padding-block: 4rem 5rem; }
+.nf-h { margin-top: 3rem; margin-bottom: .75rem; }
+.nf-list { display: grid; gap: 0; max-width: 28rem; }
+.nf-list a { display: flex; min-height: 48px; align-items: center; border-bottom: 1px solid var(--line); text-decoration: none; }
+.nf-list a:hover { color: var(--accent, #d11f2f); }

@@ -56,5 +56,12 @@
   },
   "latitude": 6.357002622089842,
   "longitude": 2.4397496470060553,
-  "adresse_repere": "À côté de la banque Société Générale"
+  "adresse_repere": "À côté de la banque Société Générale",
+  "reseaux": {
+    "facebook": "",
+    "instagram": "",
+    "tiktok": "",
+    "youtube": "",
+    "linkedin": ""
+  }
 }
