@@ -452,12 +452,60 @@ function pageLegal() {
   return layout({ file: 'mentions-legales.html', current: '', title: 'Mentions légales et confidentialité | JT GROUP', description: 'Mentions légales, informations sur l’éditeur et politique de confidentialité du site de JT GROUP, concessionnaire officiel JETOUR et SOUEAST au Bénin.', body });
 }
 
+// Questions fréquentes : générées uniquement à partir des données approuvées (prix, finitions, garantie, showroom, contacts)
+function faqModele(m, fins) {
+  const nomM = `${m.marque} ${m.nom}`;
+  const lien = (h, t, ext) => `<a href="${esc(h)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${t}</a>`;
+  const q = [];
+  const prixOk = fins.filter(f => f.prix_ttc && f.prix_approuve);
+  if (prixOk.length) {
+    const intro = `chez JT GROUP, concessionnaire officiel ${m.marque} au Bénin`;
+    q.push([`Quel est le prix du ${nomM} au Bénin ?`, prixOk.length === 1
+      ? `Le ${nomM} ${prixOk[0].libelle} est proposé à ${prix(prixOk[0].prix_ttc)} ${intro} (prix catalogue).`
+      : `Le ${nomM} est proposé à partir de ${prix(Math.min(...prixOk.map(f => f.prix_ttc)))} ${intro}. ${prixOk.map(f => `${f.libelle} : ${prix(f.prix_ttc)}`).join(' ; ')} (prix catalogue).`]);
+  }
+  if (fins.length) {
+    const lc = (t = '') => t.charAt(0).toLowerCase() + t.slice(1);
+    const tech = (f) => [lc(f.motorisation), lc(f.boite), lc(f.transmission)].filter(Boolean).join(', ');
+    const pl = (f) => f.places && !/places/.test(f.libelle) ? ` (${f.places} places)` : '';
+    const memes = fins.every(f => tech(f) === tech(fins[0]));
+    const memesPl = fins.every(f => pl(f) === pl(fins[0]));
+    const noms = fins.map(f => f.libelle + (memesPl ? '' : pl(f)));
+    const plC = memesPl ? pl(fins[0]) : '';
+    const txt = fins.length === 1 ? `Finition ${noms[0]}${plC} : ${tech(fins[0])}.`
+      : memes ? `Finitions ${noms.slice(0, -1).join(', ')} et ${noms.at(-1)}${plC}, avec la même motorisation : ${tech(fins[0])}.`
+      : fins.map(f => `${f.libelle}${pl(f)} : ${tech(f)}`).join(' ; ') + '.';
+    q.push([fins.length > 1 ? `Quelles sont les finitions et motorisations du ${nomM} ?` : `Quelle est la motorisation du ${nomM} ?`, nbsp(txt)]);
+  }
+  q.push([`Quelle est la garantie du ${nomM} ?`,
+    `${esc(nbsp(S.garantie))}${m.garantie_batterie ? ` ; ${esc(nbsp(m.garantie_batterie.charAt(0).toLowerCase() + m.garantie_batterie.slice(1)))}` : ''}. Entretien et pièces d’origine au centre de service JT GROUP : voir la page ${lien('apres-vente.html', 'Après-vente')}.`, true]);
+  q.push([`Comment réserver un essai du ${nomM} à Cotonou ?`,
+    `Écrivez-nous sur ${lien(wa(`Bonjour JT GROUP, je souhaite réserver un essai du ${nomM}.`), `WhatsApp au ${esc(S.whatsapp_affiche)}`, true)} ou appelez la ligne directe au ${lien(S.telephone_lien, esc(S.telephone_affiche))}. Vous pouvez aussi écrire à ${lien('mailto:' + S.email, esc(S.email))}.`, true]);
+  q.push([`Où voir le ${nomM} à Cotonou ?`,
+    `Au showroom JETOUR &amp; SOUEAST de JT GROUP, ${esc(S.adresse)}${S.adresse_repere ? ` (${esc(S.adresse_repere.charAt(0).toLowerCase() + S.adresse_repere.slice(1))})` : ''}${S.showroom_ouverture ? `. ${esc(S.showroom_ouverture)}` : ''}. ${lien(S.itineraire_lien, 'Voir l’itinéraire sur Google Maps', true)}.`, true]);
+  if (fins.some(f => f.disponibilite === 'sur_demande'))
+    q.push([`Le ${nomM} est-il disponible ?`, `La disponibilité est confirmée sur demande. Contactez-nous sur ${lien(wa(`Bonjour JT GROUP, je souhaite connaître la disponibilité du ${nomM}.`), 'WhatsApp', true)} pour connaître le stock et les couleurs disponibles.`, true]);
+  const pdf = [...new Set(fins.map(f => f.brochure_pdf).filter(Boolean))];
+  if (pdf.length === 1) q.push([`Existe-t-il une brochure du ${nomM} ?`, `Oui, ${lien(pdf[0], 'téléchargez la brochure en français')} (PDF).`, true]);
+  const strip = (h) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\u00A0/g, ' ');
+  const html = `
+  <section class="sec faq" aria-labelledby="faq-t">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="faq-t" class="h2">Questions fréquentes</h2></div>
+      <div class="faq-list">${q.map(([qq, r, isHtml]) => `<details class="faq-i"><summary>${esc(qq).replace(/ \?$/, '\u00A0?')}</summary><p>${isHtml ? r : esc(r)}</p></details>`).join('')}</div>
+    </div>
+  </section>`;
+  const ld = { '@type': 'FAQPage', mainEntity: q.map(([qq, r, isHtml]) => ({ '@type': 'Question', name: qq.replace(/ \?$/, '\u00A0?'), acceptedAnswer: { '@type': 'Answer', text: strip(isHtml ? r : r) } })) };
+  return { html, ld };
+}
+
 // Gabarit véhicule réutilisable
 function pageModele(m) {
   const fins = finitionsDe(m.id);
   const titre = titreModele(m);
   const file = slug(m);
   const infoMsg = `Bonjour JT GROUP, je souhaite des informations sur le ${m.marque} ${m.nom}.`;
+  const faq = faqModele(m, fins);
 
   const promoHTML = (f) => (f.promo_approuvee && f.promo_prix_ttc && f.promo_debut && f.promo_fin)
     ? `<p class="promo" hidden data-start="${esc(f.promo_debut)}" data-end="${esc(f.promo_fin)}"><span class="promo-tag">Offre</span> ${prix(f.promo_prix_ttc)} <span class="promo-dates">jusqu’au ${esc(new Date(f.promo_fin).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }))}</span></p>` : '';
@@ -575,6 +623,7 @@ function pageModele(m) {
   ${gallery}
   ${couleurs}
   ${trims}
+  ${faq.html}
   ${blocGarantie()}
   ${blocShowroom()}
   <dialog class="lb" aria-label="Image agrandie"><button type="button" class="lb-x" aria-label="Fermer">×</button><img alt=""></dialog>`;
@@ -589,7 +638,8 @@ function pageModele(m) {
         ? { '@type': 'Offer', name: `${titre} ${offres[0].libelle}`, price: offres[0].prix_ttc, priceCurrency: 'XOF', url: `${S.domaine}/${file}`, seller: { '@id': `${S.domaine}/#dealer` } }
         : { '@type': 'AggregateOffer', lowPrice: Math.min(...offres.map(f => f.prix_ttc)), highPrice: Math.max(...offres.map(f => f.prix_ttc)), offerCount: offres.length, priceCurrency: 'XOF', url: `${S.domaine}/${file}`, seller: { '@id': `${S.domaine}/#dealer` } } } : {}) },
     dealerLD(),
-    crumbs([['Accueil', ''], [m.marque, gamme], [`${m.marque} ${m.nom}`, file]]));
+    crumbs([['Accueil', ''], [m.marque, gamme], [`${m.marque} ${m.nom}`, file]]),
+    faq.ld);
   return layout({ file, current: m.marque === 'SOUEAST' ? 'soueast.html' : 'jetour.html', title: seoTxt(m.seo_titre, m), description: seoTxt(m.seo_description, m), ogImage: m.image_partage || m.image_hero.src, body, jsonld: ld });
 }
 
