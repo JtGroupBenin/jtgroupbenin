@@ -662,7 +662,20 @@ for (const m of modeles) pages[slug(m)] = pageModele(m);
 for (const [f, html] of Object.entries(pages)) fs.writeFileSync(path.join(OUT, f), html);
 fs.writeFileSync(path.join(OUT, '404.html'), page404());
 const today = new Date().toISOString().slice(0, 10);
-const urls = Object.keys(pages).map(f => `<url><loc>${S.domaine}/${f === 'index.html' ? '' : f}</loc><lastmod>${today}</lastmod></url>`).join('');
-fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`);
+// Sitemap avec images (Google Images) : plus grande variante de chaque image utilisée sur la page
+const imagesDe = (html) => {
+  const set = new Map();
+  for (const [, src] of html.matchAll(/(?:src|srcset)="([^"]+)"/g))
+    for (const part of src.split(',')) {
+      const u = part.trim().split(/\s+/)[0];
+      if (!/^assets\/images\/.+\.(webp|jpe?g|png)$/.test(u)) continue;
+      const key = u.replace(/-(?:mobile-)?\d+\.(webp|jpe?g|png)$/, '');
+      const w = +(u.match(/-(\d+)\.\w+$/) || [0, 0])[1];
+      if (!set.has(key) || w > set.get(key).w) set.set(key, { u, w });
+    }
+  return [...set.values()].map(v => `<image:image><image:loc>${S.domaine}/${v.u}</image:loc></image:image>`).join('');
+};
+const urls = Object.entries(pages).map(([f, html]) => `<url><loc>${S.domaine}/${f === 'index.html' ? '' : f}</loc><lastmod>${today}</lastmod>${imagesDe(html)}</url>`).join('');
+fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">${urls}</urlset>`);
 fs.writeFileSync(path.join(OUT, 'robots.txt'), S.brouillon ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${S.domaine}/sitemap.xml\n`);
 console.log('Pages générées :', Object.keys(pages).join(', '));

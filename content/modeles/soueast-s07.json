@@ -5,9 +5,9 @@
   "annee": null,
   "description_courte": "Le SUV SOUEAST S07, au style affirmé et à la calandre verticale, à découvrir au showroom de Cotonou dès son ouverture en Décembre 2026.",
   "image_hero": {
-    "src": "assets/images/s07/hero-34-avant-1080.webp",
-    "srcset": "assets/images/s07/hero-34-avant-640.webp 640w, assets/images/s07/hero-34-avant-1080.webp 1080w",
-    "srcset_mobile": "assets/images/s07/hero-34-avant-mobile-480.webp 480w, assets/images/s07/hero-34-avant-mobile-800.webp 800w",
+    "src": "assets/images/s07/soueast-s07-benin-principale-trois-quarts-avant-1080.webp",
+    "srcset": "assets/images/s07/soueast-s07-benin-principale-trois-quarts-avant-640.webp 640w, assets/images/s07/soueast-s07-benin-principale-trois-quarts-avant-1080.webp 1080w",
+    "srcset_mobile": "assets/images/s07/soueast-s07-benin-principale-trois-quarts-avant-mobile-480.webp 480w, assets/images/s07/soueast-s07-benin-principale-trois-quarts-avant-mobile-800.webp 800w",
     "alt": "SUV SOUEAST S07 gris vu de trois quarts avant sur une avenue en bord de mer bordée de palmiers",
     "finition": "",
     "description_attendue": ""
@@ -17,72 +17,72 @@
   "page_prete": false,
   "seo_titre": "SOUEAST S07 neuf au Bénin, à partir de {prix} | JT GROUP",
   "seo_description": "SOUEAST S07 neuf chez JT GROUP, concessionnaire officiel SOUEAST à Cotonou : SUV au style affirmé, finitions Comfort et Luxury, à partir de {prix}. Garantie 5 ans ou 150 000 km. Essai sur WhatsApp.",
-  "image_partage": "assets/images/s07/partage-s07.jpg",
+  "image_partage": "assets/images/s07/soueast-s07-benin-partage.jpg",
   "image_carte": {
-    "src": "assets/images/s07/card-s07-800.webp",
-    "srcset": "assets/images/s07/card-s07-480.webp 480w, assets/images/s07/card-s07-800.webp 800w",
+    "src": "assets/images/s07/soueast-s07-benin-vignette-800.webp",
+    "srcset": "assets/images/s07/soueast-s07-benin-vignette-480.webp 480w, assets/images/s07/soueast-s07-benin-vignette-800.webp 800w",
     "alt": "SOUEAST S07 vu de trois quarts avant"
   },
   "galerie": [
     {
-      "src": "assets/images/s07/34-avant-1080.webp",
-      "srcset": "assets/images/s07/34-avant-640.webp 640w, assets/images/s07/34-avant-1080.webp 1080w",
+      "src": "assets/images/s07/soueast-s07-benin-trois-quarts-avant-1080.webp",
+      "srcset": "assets/images/s07/soueast-s07-benin-trois-quarts-avant-640.webp 640w, assets/images/s07/soueast-s07-benin-trois-quarts-avant-1080.webp 1080w",
       "alt": "SOUEAST S07 gris, trois quarts avant gauche",
       "type": "Extérieur",
       "legende": "Trois quarts avant"
     },
     {
-      "src": "assets/images/s07/34-avant-droit-1080.webp",
-      "srcset": "assets/images/s07/34-avant-droit-640.webp 640w, assets/images/s07/34-avant-droit-1080.webp 1080w",
+      "src": "assets/images/s07/soueast-s07-benin-trois-quarts-avant-droit-1080.webp",
+      "srcset": "assets/images/s07/soueast-s07-benin-trois-quarts-avant-droit-640.webp 640w, assets/images/s07/soueast-s07-benin-trois-quarts-avant-droit-1080.webp 1080w",
       "alt": "SOUEAST S07, trois quarts avant droit",
       "type": "Extérieur",
       "legende": "Trois quarts avant droit"
     },
     {
-      "src": "assets/images/s07/face-avant-1080.webp",
-      "srcset": "assets/images/s07/face-avant-640.webp 640w, assets/images/s07/face-avant-1080.webp 1080w",
+      "src": "assets/images/s07/soueast-s07-benin-face-avant-1080.webp",
+      "srcset": "assets/images/s07/soueast-s07-benin-face-avant-640.webp 640w, assets/images/s07/soueast-s07-benin-face-avant-1080.webp 1080w",
       "alt": "SOUEAST S07, face avant avec calandre verticale",
       "type": "Extérieur",
       "legende": "Face avant"
     },
     {
-      "src": "assets/images/s07/profil-1080.webp",
-      "srcset": "assets/images/s07/profil-640.webp 640w, assets/images/s07/profil-1080.webp 1080w",
+      "src": "assets/images/s07/soueast-s07-benin-profil-1080.webp",
+      "srcset": "assets/images/s07/soueast-s07-benin-profil-640.webp 640w, assets/images/s07/soueast-s07-benin-profil-1080.webp 1080w",
       "alt": "SOUEAST S07, vue de profil",
       "type": "Extérieur",
       "legende": "Profil"
     },
     {
-      "src": "assets/images/s07/34-arriere-1080.webp",
-      "srcset": "assets/images/s07/34-arriere-640.webp 640w, assets/images/s07/34-arriere-1080.webp 1080w",
+      "src": "assets/images/s07/soueast-s07-benin-trois-quarts-arriere-1080.webp",
+      "srcset": "assets/images/s07/soueast-s07-benin-trois-quarts-arriere-640.webp 640w, assets/images/s07/soueast-s07-benin-trois-quarts-arriere-1080.webp 1080w",
       "alt": "SOUEAST S07, trois quarts arrière gauche",
       "type": "Extérieur",
       "legende": "Trois quarts arrière"
     },
     {
-      "src": "assets/images/s07/arriere-1080.webp",
-      "srcset": "assets/images/s07/arriere-640.webp 640w, assets/images/s07/arriere-1080.webp 1080w",
+      "src": "assets/images/s07/soueast-s07-benin-arriere-1080.webp",
+      "srcset": "assets/images/s07/soueast-s07-benin-arriere-640.webp 640w, assets/images/s07/soueast-s07-benin-arriere-1080.webp 1080w",
       "alt": "SOUEAST S07, vue arrière avec double sortie d’échappement",
       "type": "Extérieur",
       "legende": "Arrière"
     },
     {
-      "src": "assets/images/s07/planche-bord-1080.webp",
-      "srcset": "assets/images/s07/planche-bord-640.webp 640w, assets/images/s07/planche-bord-1080.webp 1080w",
+      "src": "assets/images/s07/soueast-s07-benin-planche-bord-1080.webp",
+      "srcset": "assets/images/s07/soueast-s07-benin-planche-bord-640.webp 640w, assets/images/s07/soueast-s07-benin-planche-bord-1080.webp 1080w",
       "alt": "Planche de bord du SOUEAST S07, finitions noires et double écran",
       "type": "Intérieur",
       "legende": "Planche de bord"
     },
     {
-      "src": "assets/images/s07/habitacle-passager-1080.webp",
-      "srcset": "assets/images/s07/habitacle-passager-640.webp 640w, assets/images/s07/habitacle-passager-1080.webp 1080w",
+      "src": "assets/images/s07/soueast-s07-benin-habitacle-passager-1080.webp",
+      "srcset": "assets/images/s07/soueast-s07-benin-habitacle-passager-640.webp 640w, assets/images/s07/soueast-s07-benin-habitacle-passager-1080.webp 1080w",
       "alt": "Habitacle du SOUEAST S07 côté passager",
       "type": "Intérieur",
       "legende": "Côté passager"
     },
     {
-      "src": "assets/images/s07/combine-instruments-1080.webp",
-      "srcset": "assets/images/s07/combine-instruments-640.webp 640w, assets/images/s07/combine-instruments-1080.webp 1080w",
+      "src": "assets/images/s07/soueast-s07-benin-combine-instruments-1080.webp",
+      "srcset": "assets/images/s07/soueast-s07-benin-combine-instruments-640.webp 640w, assets/images/s07/soueast-s07-benin-combine-instruments-1080.webp 1080w",
       "alt": "Volant et combiné d’instruments numérique du SOUEAST S07",
       "type": "Intérieur",
       "legende": "Combiné numérique"

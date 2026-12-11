@@ -5,9 +5,9 @@
   "annee": null,
   "description_courte": "Le SUV compact et urbain de JETOUR, agile en ville et confortable au quotidien, avec moteur 1,5 L turbo.",
   "image_hero": {
-    "src": "assets/images/x50/hero-34-avant-1080.webp",
-    "srcset": "assets/images/x50/hero-34-avant-640.webp 640w, assets/images/x50/hero-34-avant-1080.webp 1080w",
-    "srcset_mobile": "assets/images/x50/hero-34-avant-mobile-480.webp 480w, assets/images/x50/hero-34-avant-mobile-800.webp 800w",
+    "src": "assets/images/x50/jetour-x50-benin-principale-trois-quarts-avant-1080.webp",
+    "srcset": "assets/images/x50/jetour-x50-benin-principale-trois-quarts-avant-640.webp 640w, assets/images/x50/jetour-x50-benin-principale-trois-quarts-avant-1080.webp 1080w",
+    "srcset_mobile": "assets/images/x50/jetour-x50-benin-principale-trois-quarts-avant-mobile-480.webp 480w, assets/images/x50/jetour-x50-benin-principale-trois-quarts-avant-mobile-800.webp 800w",
     "alt": "SUV JETOUR X50 gris anthracite vu de trois quarts avant sur une avenue bordée de palmiers au coucher du soleil",
     "finition": "Luxury",
     "description_attendue": ""
@@ -17,72 +17,72 @@
   "page_prete": false,
   "seo_titre": "JETOUR X50 neuf au Bénin, à partir de {prix} | JT GROUP",
   "seo_description": "JETOUR X50 neuf chez JT GROUP, concessionnaire officiel JETOUR à Cotonou : SUV compact, finition Luxury à partir de {prix}. Garantie 5 ans ou 150 000 km. Disponibilité et essai sur WhatsApp.",
-  "image_partage": "assets/images/x50/partage-x50.jpg",
+  "image_partage": "assets/images/x50/jetour-x50-benin-partage.jpg",
   "image_carte": {
-    "src": "assets/images/x50/card-x50-800.webp",
-    "srcset": "assets/images/x50/card-x50-480.webp 480w, assets/images/x50/card-x50-800.webp 800w",
+    "src": "assets/images/x50/jetour-x50-benin-vignette-800.webp",
+    "srcset": "assets/images/x50/jetour-x50-benin-vignette-480.webp 480w, assets/images/x50/jetour-x50-benin-vignette-800.webp 800w",
     "alt": "JETOUR X50 gris anthracite vu de trois quarts avant"
   },
   "galerie": [
     {
-      "src": "assets/images/x50/34-avant-1080.webp",
-      "srcset": "assets/images/x50/34-avant-640.webp 640w, assets/images/x50/34-avant-1080.webp 1080w",
+      "src": "assets/images/x50/jetour-x50-benin-trois-quarts-avant-1080.webp",
+      "srcset": "assets/images/x50/jetour-x50-benin-trois-quarts-avant-640.webp 640w, assets/images/x50/jetour-x50-benin-trois-quarts-avant-1080.webp 1080w",
       "alt": "JETOUR X50 gris anthracite, trois quarts avant gauche",
       "type": "Extérieur",
       "legende": "Trois quarts avant"
     },
     {
-      "src": "assets/images/x50/face-avant-1080.webp",
-      "srcset": "assets/images/x50/face-avant-640.webp 640w, assets/images/x50/face-avant-1080.webp 1080w",
+      "src": "assets/images/x50/jetour-x50-benin-face-avant-1080.webp",
+      "srcset": "assets/images/x50/jetour-x50-benin-face-avant-640.webp 640w, assets/images/x50/jetour-x50-benin-face-avant-1080.webp 1080w",
       "alt": "JETOUR X50, face avant avec calandre chromée",
       "type": "Extérieur",
       "legende": "Face avant"
     },
     {
-      "src": "assets/images/x50/profil-1080.webp",
-      "srcset": "assets/images/x50/profil-640.webp 640w, assets/images/x50/profil-1080.webp 1080w",
+      "src": "assets/images/x50/jetour-x50-benin-profil-1080.webp",
+      "srcset": "assets/images/x50/jetour-x50-benin-profil-640.webp 640w, assets/images/x50/jetour-x50-benin-profil-1080.webp 1080w",
       "alt": "JETOUR X50, vue de profil",
       "type": "Extérieur",
       "legende": "Profil"
     },
     {
-      "src": "assets/images/x50/34-avant-haut-1080.webp",
-      "srcset": "assets/images/x50/34-avant-haut-640.webp 640w, assets/images/x50/34-avant-haut-1080.webp 1080w",
+      "src": "assets/images/x50/jetour-x50-benin-trois-quarts-avant-vue-haute-1080.webp",
+      "srcset": "assets/images/x50/jetour-x50-benin-trois-quarts-avant-vue-haute-640.webp 640w, assets/images/x50/jetour-x50-benin-trois-quarts-avant-vue-haute-1080.webp 1080w",
       "alt": "JETOUR X50, trois quarts avant droit vu en plongée",
       "type": "Extérieur",
       "legende": "Vue plongeante avant"
     },
     {
-      "src": "assets/images/x50/34-arriere-1080.webp",
-      "srcset": "assets/images/x50/34-arriere-640.webp 640w, assets/images/x50/34-arriere-1080.webp 1080w",
+      "src": "assets/images/x50/jetour-x50-benin-trois-quarts-arriere-1080.webp",
+      "srcset": "assets/images/x50/jetour-x50-benin-trois-quarts-arriere-640.webp 640w, assets/images/x50/jetour-x50-benin-trois-quarts-arriere-1080.webp 1080w",
       "alt": "JETOUR X50, trois quarts arrière gauche",
       "type": "Extérieur",
       "legende": "Trois quarts arrière"
     },
     {
-      "src": "assets/images/x50/arriere-haut-1080.webp",
-      "srcset": "assets/images/x50/arriere-haut-640.webp 640w, assets/images/x50/arriere-haut-1080.webp 1080w",
+      "src": "assets/images/x50/jetour-x50-benin-arriere-vue-haute-1080.webp",
+      "srcset": "assets/images/x50/jetour-x50-benin-arriere-vue-haute-640.webp 640w, assets/images/x50/jetour-x50-benin-arriere-vue-haute-1080.webp 1080w",
       "alt": "JETOUR X50, arrière vu en plongée",
       "type": "Extérieur",
       "legende": "Arrière"
     },
     {
-      "src": "assets/images/x50/poste-conduite-1600.webp",
-      "srcset": "assets/images/x50/poste-conduite-640.webp 640w, assets/images/x50/poste-conduite-1024.webp 1024w, assets/images/x50/poste-conduite-1600.webp 1600w",
+      "src": "assets/images/x50/jetour-x50-benin-poste-conduite-1600.webp",
+      "srcset": "assets/images/x50/jetour-x50-benin-poste-conduite-640.webp 640w, assets/images/x50/jetour-x50-benin-poste-conduite-1024.webp 1024w, assets/images/x50/jetour-x50-benin-poste-conduite-1600.webp 1600w",
       "alt": "Poste de conduite du JETOUR X50, finitions noires à liseré rouge et double écran",
       "type": "Intérieur",
       "legende": "Poste de conduite"
     },
     {
-      "src": "assets/images/x50/sieges-avant-1600.webp",
-      "srcset": "assets/images/x50/sieges-avant-640.webp 640w, assets/images/x50/sieges-avant-1024.webp 1024w, assets/images/x50/sieges-avant-1600.webp 1600w",
+      "src": "assets/images/x50/jetour-x50-benin-sieges-avant-1600.webp",
+      "srcset": "assets/images/x50/jetour-x50-benin-sieges-avant-640.webp 640w, assets/images/x50/jetour-x50-benin-sieges-avant-1024.webp 1024w, assets/images/x50/jetour-x50-benin-sieges-avant-1600.webp 1600w",
       "alt": "Sièges avant du JETOUR X50 en cuir noir matelassé, toit ouvrant panoramique",
       "type": "Intérieur",
       "legende": "Sièges avant"
     },
     {
-      "src": "assets/images/x50/ecran-central-1600.webp",
-      "srcset": "assets/images/x50/ecran-central-640.webp 640w, assets/images/x50/ecran-central-1024.webp 1024w, assets/images/x50/ecran-central-1600.webp 1600w",
+      "src": "assets/images/x50/jetour-x50-benin-ecran-central-1600.webp",
+      "srcset": "assets/images/x50/jetour-x50-benin-ecran-central-640.webp 640w, assets/images/x50/jetour-x50-benin-ecran-central-1024.webp 1024w, assets/images/x50/jetour-x50-benin-ecran-central-1600.webp 1600w",
       "alt": "Écran central multimédia du JETOUR X50",
       "type": "Intérieur",
       "legende": "Écran multimédia"

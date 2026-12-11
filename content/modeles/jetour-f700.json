@@ -5,9 +5,9 @@
   "annee": null,
   "description_courte": "Le pick-up hybride rechargeable de JETOUR : châssis séparé, transmission intégrale et vraie benne pour le travail comme pour les loisirs.",
   "image_hero": {
-    "src": "assets/images/f700/hero-34-avant-1080.webp",
-    "srcset": "assets/images/f700/hero-34-avant-640.webp 640w, assets/images/f700/hero-34-avant-1080.webp 1080w",
-    "srcset_mobile": "assets/images/f700/hero-34-avant-mobile-480.webp 480w, assets/images/f700/hero-34-avant-mobile-800.webp 800w",
+    "src": "assets/images/f700/jetour-f700-benin-principale-trois-quarts-avant-1080.webp",
+    "srcset": "assets/images/f700/jetour-f700-benin-principale-trois-quarts-avant-640.webp 640w, assets/images/f700/jetour-f700-benin-principale-trois-quarts-avant-1080.webp 1080w",
+    "srcset_mobile": "assets/images/f700/jetour-f700-benin-principale-trois-quarts-avant-mobile-480.webp 480w, assets/images/f700/jetour-f700-benin-principale-trois-quarts-avant-mobile-800.webp 800w",
     "alt": "Pick-up JETOUR F700 gris vu de trois quarts avant sur une piste de latérite bordée de palmiers",
     "finition": "Luxury",
     "description_attendue": ""
@@ -17,79 +17,79 @@
   "page_prete": false,
   "seo_titre": "JETOUR F700 pick-up neuf au Bénin, {prix} | JT GROUP",
   "seo_description": "Pick-up JETOUR F700 neuf chez JT GROUP, concessionnaire officiel JETOUR à Cotonou : finition Luxury à partir de {prix}. Garantie 5 ans ou 150 000 km. Disponibilité et essai sur WhatsApp.",
-  "image_partage": "assets/images/f700/partage-f700.jpg",
+  "image_partage": "assets/images/f700/jetour-f700-benin-partage.jpg",
   "image_carte": {
-    "src": "assets/images/f700/card-f700-800.webp",
-    "srcset": "assets/images/f700/card-f700-480.webp 480w, assets/images/f700/card-f700-800.webp 800w",
+    "src": "assets/images/f700/jetour-f700-benin-vignette-800.webp",
+    "srcset": "assets/images/f700/jetour-f700-benin-vignette-480.webp 480w, assets/images/f700/jetour-f700-benin-vignette-800.webp 800w",
     "alt": "Pick-up JETOUR F700 gris vu de trois quarts avant"
   },
   "galerie": [
     {
-      "src": "assets/images/f700/34-avant-1080.webp",
-      "srcset": "assets/images/f700/34-avant-640.webp 640w, assets/images/f700/34-avant-1080.webp 1080w",
+      "src": "assets/images/f700/jetour-f700-benin-trois-quarts-avant-1080.webp",
+      "srcset": "assets/images/f700/jetour-f700-benin-trois-quarts-avant-640.webp 640w, assets/images/f700/jetour-f700-benin-trois-quarts-avant-1080.webp 1080w",
       "alt": "JETOUR F700 gris, trois quarts avant gauche sur piste de latérite",
       "type": "Extérieur",
       "legende": "Trois quarts avant"
     },
     {
-      "src": "assets/images/f700/face-avant-1080.webp",
-      "srcset": "assets/images/f700/face-avant-640.webp 640w, assets/images/f700/face-avant-1080.webp 1080w",
+      "src": "assets/images/f700/jetour-f700-benin-face-avant-1080.webp",
+      "srcset": "assets/images/f700/jetour-f700-benin-face-avant-640.webp 640w, assets/images/f700/jetour-f700-benin-face-avant-1080.webp 1080w",
       "alt": "JETOUR F700, face avant avec calandre JETOUR",
       "type": "Extérieur",
       "legende": "Face avant"
     },
     {
-      "src": "assets/images/f700/profil-1080.webp",
-      "srcset": "assets/images/f700/profil-640.webp 640w, assets/images/f700/profil-1080.webp 1080w",
+      "src": "assets/images/f700/jetour-f700-benin-profil-1080.webp",
+      "srcset": "assets/images/f700/jetour-f700-benin-profil-640.webp 640w, assets/images/f700/jetour-f700-benin-profil-1080.webp 1080w",
       "alt": "JETOUR F700, vue de profil au bord d’une lagune au coucher du soleil",
       "type": "Extérieur",
       "legende": "Profil"
     },
     {
-      "src": "assets/images/f700/34-avant-haut-1080.webp",
-      "srcset": "assets/images/f700/34-avant-haut-640.webp 640w, assets/images/f700/34-avant-haut-1080.webp 1080w",
+      "src": "assets/images/f700/jetour-f700-benin-trois-quarts-avant-vue-haute-1080.webp",
+      "srcset": "assets/images/f700/jetour-f700-benin-trois-quarts-avant-vue-haute-640.webp 640w, assets/images/f700/jetour-f700-benin-trois-quarts-avant-vue-haute-1080.webp 1080w",
       "alt": "JETOUR F700, trois quarts avant droit vu en plongée",
       "type": "Extérieur",
       "legende": "Vue plongeante avant"
     },
     {
-      "src": "assets/images/f700/34-arriere-1080.webp",
-      "srcset": "assets/images/f700/34-arriere-640.webp 640w, assets/images/f700/34-arriere-1080.webp 1080w",
+      "src": "assets/images/f700/jetour-f700-benin-trois-quarts-arriere-1080.webp",
+      "srcset": "assets/images/f700/jetour-f700-benin-trois-quarts-arriere-640.webp 640w, assets/images/f700/jetour-f700-benin-trois-quarts-arriere-1080.webp 1080w",
       "alt": "JETOUR F700, trois quarts arrière avec hayon de benne",
       "type": "Extérieur",
       "legende": "Trois quarts arrière"
     },
     {
-      "src": "assets/images/f700/arriere-haut-1080.webp",
-      "srcset": "assets/images/f700/arriere-haut-640.webp 640w, assets/images/f700/arriere-haut-1080.webp 1080w",
+      "src": "assets/images/f700/jetour-f700-benin-arriere-vue-haute-1080.webp",
+      "srcset": "assets/images/f700/jetour-f700-benin-arriere-vue-haute-640.webp 640w, assets/images/f700/jetour-f700-benin-arriere-vue-haute-1080.webp 1080w",
       "alt": "JETOUR F700, arrière vu en plongée avec benne ouverte sur le dessus",
       "type": "Extérieur",
       "legende": "Benne et arrière"
     },
     {
-      "src": "assets/images/f700-interieur/planche-bord-1600.webp",
-      "srcset": "assets/images/f700-interieur/planche-bord-640.webp 640w, assets/images/f700-interieur/planche-bord-1024.webp 1024w, assets/images/f700-interieur/planche-bord-1600.webp 1600w",
+      "src": "assets/images/f700-interieur/jetour-f700-benin-interieur-planche-bord-1600.webp",
+      "srcset": "assets/images/f700-interieur/jetour-f700-benin-interieur-planche-bord-640.webp 640w, assets/images/f700-interieur/jetour-f700-benin-interieur-planche-bord-1024.webp 1024w, assets/images/f700-interieur/jetour-f700-benin-interieur-planche-bord-1600.webp 1600w",
       "alt": "Poste de conduite du JETOUR F700, cuir camel et double écran",
       "legende": "Planche de bord",
       "type": "Intérieur"
     },
     {
-      "src": "assets/images/f700-interieur/sieges-1600.webp",
-      "srcset": "assets/images/f700-interieur/sieges-640.webp 640w, assets/images/f700-interieur/sieges-1024.webp 1024w, assets/images/f700-interieur/sieges-1600.webp 1600w",
+      "src": "assets/images/f700-interieur/jetour-f700-benin-interieur-sieges-1600.webp",
+      "srcset": "assets/images/f700-interieur/jetour-f700-benin-interieur-sieges-640.webp 640w, assets/images/f700-interieur/jetour-f700-benin-interieur-sieges-1024.webp 1024w, assets/images/f700-interieur/jetour-f700-benin-interieur-sieges-1600.webp 1600w",
       "alt": "Habitacle du JETOUR F700, sièges en cuir camel à l’avant et à l’arrière",
       "legende": "Sièges",
       "type": "Intérieur"
     },
     {
-      "src": "assets/images/f700-interieur/combine-instruments-1600.webp",
-      "srcset": "assets/images/f700-interieur/combine-instruments-640.webp 640w, assets/images/f700-interieur/combine-instruments-1024.webp 1024w, assets/images/f700-interieur/combine-instruments-1600.webp 1600w",
+      "src": "assets/images/f700-interieur/jetour-f700-benin-interieur-combine-instruments-1600.webp",
+      "srcset": "assets/images/f700-interieur/jetour-f700-benin-interieur-combine-instruments-640.webp 640w, assets/images/f700-interieur/jetour-f700-benin-interieur-combine-instruments-1024.webp 1024w, assets/images/f700-interieur/jetour-f700-benin-interieur-combine-instruments-1600.webp 1600w",
       "alt": "Combiné d’instruments numérique du JETOUR F700",
       "legende": "Combiné numérique",
       "type": "Intérieur"
     },
     {
-      "src": "assets/images/f700-interieur/refrigerateur-1600.webp",
-      "srcset": "assets/images/f700-interieur/refrigerateur-640.webp 640w, assets/images/f700-interieur/refrigerateur-1024.webp 1024w, assets/images/f700-interieur/refrigerateur-1600.webp 1600w",
+      "src": "assets/images/f700-interieur/jetour-f700-benin-interieur-refrigerateur-1600.webp",
+      "srcset": "assets/images/f700-interieur/jetour-f700-benin-interieur-refrigerateur-640.webp 640w, assets/images/f700-interieur/jetour-f700-benin-interieur-refrigerateur-1024.webp 1024w, assets/images/f700-interieur/jetour-f700-benin-interieur-refrigerateur-1600.webp 1600w",
       "alt": "Console centrale du JETOUR F700 avec réfrigérateur intégré",
       "legende": "Réfrigérateur embarqué",
       "type": "Intérieur"

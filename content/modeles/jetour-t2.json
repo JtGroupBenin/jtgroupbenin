@@ -5,9 +5,9 @@
   "annee": 2027,
   "description_courte": "Le SUV tout-terrain au style affirmé, en 5 ou 7 places, avec moteur 2,0 L turbo et quatre roues motrices.",
   "image_hero": {
-    "src": "assets/images/t2/hero-34-avant-1080.webp",
-    "srcset": "assets/images/t2/hero-34-avant-640.webp 640w, assets/images/t2/hero-34-avant-1080.webp 1080w",
-    "srcset_mobile": "assets/images/t2/hero-34-avant-mobile-480.webp 480w, assets/images/t2/hero-34-avant-mobile-800.webp 800w",
+    "src": "assets/images/t2/jetour-t2-benin-principale-trois-quarts-avant-1080.webp",
+    "srcset": "assets/images/t2/jetour-t2-benin-principale-trois-quarts-avant-640.webp 640w, assets/images/t2/jetour-t2-benin-principale-trois-quarts-avant-1080.webp 1080w",
+    "srcset_mobile": "assets/images/t2/jetour-t2-benin-principale-trois-quarts-avant-mobile-480.webp 480w, assets/images/t2/jetour-t2-benin-principale-trois-quarts-avant-mobile-800.webp 800w",
     "alt": "JETOUR T2 2027 gris avec galerie de toit et échelle latérale, vue de trois quarts avant gauche",
     "description_attendue": "",
     "finition": "Adventure 5 places",
@@ -18,16 +18,16 @@
   "page_prete": true,
   "seo_titre": "JETOUR T2 neuf au Bénin, à partir de {prix} | JT GROUP",
   "seo_description": "JETOUR T2 neuf chez JT GROUP à Cotonou : SUV tout-terrain 5 ou 7 places, 2,0 L turbo, à partir de {prix}. Concessionnaire officiel, garantie 5 ans ou 150 000 km. Essai sur WhatsApp.",
-  "image_partage": "assets/images/t2/partage-t2.jpg",
+  "image_partage": "assets/images/t2/jetour-t2-benin-partage.jpg",
   "image_carte": {
-    "src": "assets/images/t2/card-t2-800.webp",
-    "srcset": "assets/images/t2/card-t2-480.webp 480w, assets/images/t2/card-t2-800.webp 800w",
+    "src": "assets/images/t2/jetour-t2-benin-vignette-800.webp",
+    "srcset": "assets/images/t2/jetour-t2-benin-vignette-480.webp 480w, assets/images/t2/jetour-t2-benin-vignette-800.webp 800w",
     "alt": "JETOUR T2 2027 gris vu de trois quarts avant"
   },
   "galerie": [
     {
-      "src": "assets/images/t2/34-avant-1080.webp",
-      "srcset": "assets/images/t2/34-avant-640.webp 640w, assets/images/t2/34-avant-1080.webp 1080w",
+      "src": "assets/images/t2/jetour-t2-benin-trois-quarts-avant-1080.webp",
+      "srcset": "assets/images/t2/jetour-t2-benin-trois-quarts-avant-640.webp 640w, assets/images/t2/jetour-t2-benin-trois-quarts-avant-1080.webp 1080w",
       "alt": "JETOUR T2 gris, trois quarts avant gauche",
       "legende": "Trois quarts avant",
       "type": "Extérieur",
@@ -35,8 +35,8 @@
       "finition": "Adventure"
     },
     {
-      "src": "assets/images/t2/profil-1080.webp",
-      "srcset": "assets/images/t2/profil-640.webp 640w, assets/images/t2/profil-1080.webp 1080w",
+      "src": "assets/images/t2/jetour-t2-benin-profil-1080.webp",
+      "srcset": "assets/images/t2/jetour-t2-benin-profil-640.webp 640w, assets/images/t2/jetour-t2-benin-profil-1080.webp 1080w",
       "alt": "JETOUR T2 gris, vue de profil avec galerie de toit",
       "legende": "Profil",
       "type": "Extérieur",
@@ -44,8 +44,8 @@
       "finition": "Adventure"
     },
     {
-      "src": "assets/images/t2/34-arriere-1080.webp",
-      "srcset": "assets/images/t2/34-arriere-640.webp 640w, assets/images/t2/34-arriere-1080.webp 1080w",
+      "src": "assets/images/t2/jetour-t2-benin-trois-quarts-arriere-1080.webp",
+      "srcset": "assets/images/t2/jetour-t2-benin-trois-quarts-arriere-640.webp 640w, assets/images/t2/jetour-t2-benin-trois-quarts-arriere-1080.webp 1080w",
       "alt": "JETOUR T2, trois quarts arrière avec roue de secours carénée et échelle",
       "legende": "Trois quarts arrière",
       "type": "Extérieur",
@@ -53,8 +53,8 @@
       "finition": "Adventure"
     },
     {
-      "src": "assets/images/t2/face-avant-1080.webp",
-      "srcset": "assets/images/t2/face-avant-640.webp 640w, assets/images/t2/face-avant-1080.webp 1080w",
+      "src": "assets/images/t2/jetour-t2-benin-face-avant-1080.webp",
+      "srcset": "assets/images/t2/jetour-t2-benin-face-avant-640.webp 640w, assets/images/t2/jetour-t2-benin-face-avant-1080.webp 1080w",
       "alt": "JETOUR T2, face avant avec calandre JETOUR et feux de toit",
       "legende": "Face avant",
       "type": "Extérieur",
@@ -62,8 +62,8 @@
       "finition": "Adventure"
     },
     {
-      "src": "assets/images/t2/porte-conducteur-1080.webp",
-      "srcset": "assets/images/t2/porte-conducteur-640.webp 640w, assets/images/t2/porte-conducteur-1080.webp 1080w",
+      "src": "assets/images/t2/jetour-t2-benin-porte-conducteur-1080.webp",
+      "srcset": "assets/images/t2/jetour-t2-benin-porte-conducteur-640.webp 640w, assets/images/t2/jetour-t2-benin-porte-conducteur-1080.webp 1080w",
       "alt": "Poste de conduite du JETOUR T2 vu depuis la porte conducteur, sièges noirs à surpiqûres rouges",
       "legende": "Accès conducteur",
       "type": "Intérieur",
@@ -71,8 +71,8 @@
       "finition": "Adventure"
     },
     {
-      "src": "assets/images/t2/combine-instruments-1080.webp",
-      "srcset": "assets/images/t2/combine-instruments-640.webp 640w, assets/images/t2/combine-instruments-1080.webp 1080w",
+      "src": "assets/images/t2/jetour-t2-benin-combine-instruments-1080.webp",
+      "srcset": "assets/images/t2/jetour-t2-benin-combine-instruments-640.webp 640w, assets/images/t2/jetour-t2-benin-combine-instruments-1080.webp 1080w",
       "alt": "Volant et combiné d’instruments numérique du JETOUR T2",
       "legende": "Combiné numérique",
       "type": "Intérieur",
@@ -80,8 +80,8 @@
       "finition": "Adventure"
     },
     {
-      "src": "assets/images/t2/planche-bord-1080.webp",
-      "srcset": "assets/images/t2/planche-bord-640.webp 640w, assets/images/t2/planche-bord-1080.webp 1080w",
+      "src": "assets/images/t2/jetour-t2-benin-planche-bord-1080.webp",
+      "srcset": "assets/images/t2/jetour-t2-benin-planche-bord-640.webp 640w, assets/images/t2/jetour-t2-benin-planche-bord-1080.webp 1080w",
       "alt": "Planche de bord du JETOUR T2 avec grand écran central",
       "legende": "Planche de bord",
       "type": "Intérieur",

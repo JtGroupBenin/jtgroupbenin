@@ -5,9 +5,9 @@
   "annee": null,
   "description_courte": "Le grand SUV tout-terrain hybride rechargeable de JETOUR, sur châssis séparé, pensé pour l’aventure en grand.",
   "image_hero": {
-    "src": "assets/images/g700/hero-34-avant-1080.webp",
-    "srcset": "assets/images/g700/hero-34-avant-640.webp 640w, assets/images/g700/hero-34-avant-1080.webp 1080w",
-    "srcset_mobile": "assets/images/g700/hero-34-avant-mobile-480.webp 480w, assets/images/g700/hero-34-avant-mobile-800.webp 800w",
+    "src": "assets/images/g700/jetour-g700-benin-principale-trois-quarts-avant-1080.webp",
+    "srcset": "assets/images/g700/jetour-g700-benin-principale-trois-quarts-avant-640.webp 640w, assets/images/g700/jetour-g700-benin-principale-trois-quarts-avant-1080.webp 1080w",
+    "srcset_mobile": "assets/images/g700/jetour-g700-benin-principale-trois-quarts-avant-mobile-480.webp 480w, assets/images/g700/jetour-g700-benin-principale-trois-quarts-avant-mobile-800.webp 800w",
     "alt": "JETOUR G700 orange, vue de trois quarts avant gauche sur une piste de latérite au coucher du soleil",
     "description_attendue": "",
     "finition": "Luxury",
@@ -18,16 +18,16 @@
   "page_prete": false,
   "seo_titre": "JETOUR G700 neuf au Bénin, à partir de {prix} | JT GROUP",
   "seo_description": "JETOUR G700 neuf chez JT GROUP à Cotonou : grand SUV tout-terrain 6 places, finitions Adventure et Luxury, à partir de {prix}. Concessionnaire officiel, garantie 5 ans ou 150 000 km.",
-  "image_partage": "assets/images/g700/partage-g700.jpg",
+  "image_partage": "assets/images/g700/jetour-g700-benin-partage.jpg",
   "image_carte": {
-    "src": "assets/images/g700/card-g700-800.webp",
-    "srcset": "assets/images/g700/card-g700-480.webp 480w, assets/images/g700/card-g700-800.webp 800w",
+    "src": "assets/images/g700/jetour-g700-benin-vignette-800.webp",
+    "srcset": "assets/images/g700/jetour-g700-benin-vignette-480.webp 480w, assets/images/g700/jetour-g700-benin-vignette-800.webp 800w",
     "alt": "JETOUR G700 orange vu de trois quarts avant"
   },
   "galerie": [
     {
-      "src": "assets/images/g700/34-avant-1080.webp",
-      "srcset": "assets/images/g700/34-avant-640.webp 640w, assets/images/g700/34-avant-1080.webp 1080w",
+      "src": "assets/images/g700/jetour-g700-benin-trois-quarts-avant-1080.webp",
+      "srcset": "assets/images/g700/jetour-g700-benin-trois-quarts-avant-640.webp 640w, assets/images/g700/jetour-g700-benin-trois-quarts-avant-1080.webp 1080w",
       "alt": "JETOUR G700 orange, trois quarts avant gauche",
       "type": "Extérieur",
       "legende": "Trois quarts avant",
@@ -35,8 +35,8 @@
       "a_confirmer": false
     },
     {
-      "src": "assets/images/g700/profil-1080.webp",
-      "srcset": "assets/images/g700/profil-640.webp 640w, assets/images/g700/profil-1080.webp 1080w",
+      "src": "assets/images/g700/jetour-g700-benin-profil-1080.webp",
+      "srcset": "assets/images/g700/jetour-g700-benin-profil-640.webp 640w, assets/images/g700/jetour-g700-benin-profil-1080.webp 1080w",
       "alt": "JETOUR G700 orange, vue de profil devant une lagune",
       "type": "Extérieur",
       "legende": "Profil",
@@ -44,8 +44,8 @@
       "a_confirmer": false
     },
     {
-      "src": "assets/images/g700/face-avant-1080.webp",
-      "srcset": "assets/images/g700/face-avant-640.webp 640w, assets/images/g700/face-avant-1080.webp 1080w",
+      "src": "assets/images/g700/jetour-g700-benin-face-avant-1080.webp",
+      "srcset": "assets/images/g700/jetour-g700-benin-face-avant-640.webp 640w, assets/images/g700/jetour-g700-benin-face-avant-1080.webp 1080w",
       "alt": "JETOUR G700, face avant avec calandre JETOUR et plaque G700",
       "type": "Extérieur",
       "legende": "Face avant",
@@ -53,8 +53,8 @@
       "a_confirmer": false
     },
     {
-      "src": "assets/images/g700/34-avant-droit-1080.webp",
-      "srcset": "assets/images/g700/34-avant-droit-640.webp 640w, assets/images/g700/34-avant-droit-1080.webp 1080w",
+      "src": "assets/images/g700/jetour-g700-benin-trois-quarts-avant-droit-1080.webp",
+      "srcset": "assets/images/g700/jetour-g700-benin-trois-quarts-avant-droit-640.webp 640w, assets/images/g700/jetour-g700-benin-trois-quarts-avant-droit-1080.webp 1080w",
       "alt": "JETOUR G700 orange, trois quarts avant droit",
       "type": "Extérieur",
       "legende": "Trois quarts avant droit",
@@ -62,8 +62,8 @@
       "a_confirmer": false
     },
     {
-      "src": "assets/images/g700/34-arriere-1080.webp",
-      "srcset": "assets/images/g700/34-arriere-640.webp 640w, assets/images/g700/34-arriere-1080.webp 1080w",
+      "src": "assets/images/g700/jetour-g700-benin-trois-quarts-arriere-1080.webp",
+      "srcset": "assets/images/g700/jetour-g700-benin-trois-quarts-arriere-640.webp 640w, assets/images/g700/jetour-g700-benin-trois-quarts-arriere-1080.webp 1080w",
       "alt": "JETOUR G700 orange, trois quarts arrière avec roue de secours",
       "type": "Extérieur",
       "legende": "Trois quarts arrière",
@@ -71,8 +71,8 @@
       "a_confirmer": false
     },
     {
-      "src": "assets/images/f700-interieur/planche-bord-1600.webp",
-      "srcset": "assets/images/f700-interieur/planche-bord-640.webp 640w, assets/images/f700-interieur/planche-bord-1024.webp 1024w, assets/images/f700-interieur/planche-bord-1600.webp 1600w",
+      "src": "assets/images/f700-interieur/jetour-f700-benin-interieur-planche-bord-1600.webp",
+      "srcset": "assets/images/f700-interieur/jetour-f700-benin-interieur-planche-bord-640.webp 640w, assets/images/f700-interieur/jetour-f700-benin-interieur-planche-bord-1024.webp 1024w, assets/images/f700-interieur/jetour-f700-benin-interieur-planche-bord-1600.webp 1600w",
       "alt": "Poste de conduite du JETOUR G700, cuir camel et double écran",
       "legende": "Planche de bord",
       "type": "Intérieur",
@@ -80,8 +80,8 @@
       "note_apercu": "photo provisoire"
     },
     {
-      "src": "assets/images/f700-interieur/sieges-1600.webp",
-      "srcset": "assets/images/f700-interieur/sieges-640.webp 640w, assets/images/f700-interieur/sieges-1024.webp 1024w, assets/images/f700-interieur/sieges-1600.webp 1600w",
+      "src": "assets/images/f700-interieur/jetour-f700-benin-interieur-sieges-1600.webp",
+      "srcset": "assets/images/f700-interieur/jetour-f700-benin-interieur-sieges-640.webp 640w, assets/images/f700-interieur/jetour-f700-benin-interieur-sieges-1024.webp 1024w, assets/images/f700-interieur/jetour-f700-benin-interieur-sieges-1600.webp 1600w",
       "alt": "Habitacle du JETOUR G700, sièges en cuir camel à l’avant et à l’arrière",
       "legende": "Sièges",
       "type": "Intérieur",
@@ -89,8 +89,8 @@
       "note_apercu": "photo provisoire"
     },
     {
-      "src": "assets/images/f700-interieur/combine-instruments-1600.webp",
-      "srcset": "assets/images/f700-interieur/combine-instruments-640.webp 640w, assets/images/f700-interieur/combine-instruments-1024.webp 1024w, assets/images/f700-interieur/combine-instruments-1600.webp 1600w",
+      "src": "assets/images/f700-interieur/jetour-f700-benin-interieur-combine-instruments-1600.webp",
+      "srcset": "assets/images/f700-interieur/jetour-f700-benin-interieur-combine-instruments-640.webp 640w, assets/images/f700-interieur/jetour-f700-benin-interieur-combine-instruments-1024.webp 1024w, assets/images/f700-interieur/jetour-f700-benin-interieur-combine-instruments-1600.webp 1600w",
       "alt": "Combiné d’instruments numérique du JETOUR G700",
       "legende": "Combiné numérique",
       "type": "Intérieur",
@@ -98,8 +98,8 @@
       "note_apercu": "photo provisoire"
     },
     {
-      "src": "assets/images/f700-interieur/refrigerateur-1600.webp",
-      "srcset": "assets/images/f700-interieur/refrigerateur-640.webp 640w, assets/images/f700-interieur/refrigerateur-1024.webp 1024w, assets/images/f700-interieur/refrigerateur-1600.webp 1600w",
+      "src": "assets/images/f700-interieur/jetour-f700-benin-interieur-refrigerateur-1600.webp",
+      "srcset": "assets/images/f700-interieur/jetour-f700-benin-interieur-refrigerateur-640.webp 640w, assets/images/f700-interieur/jetour-f700-benin-interieur-refrigerateur-1024.webp 1024w, assets/images/f700-interieur/jetour-f700-benin-interieur-refrigerateur-1600.webp 1600w",
       "alt": "Console centrale du JETOUR G700 avec réfrigérateur intégré",
       "legende": "Réfrigérateur embarqué",
       "type": "Intérieur",
