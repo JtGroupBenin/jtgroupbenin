@@ -39,6 +39,7 @@ const seoTxt = (t = '', m) => {
 const sameAs = () => Object.values(S.reseaux || {}).filter(Boolean);
 const dealerLD = () => ({
   '@type': 'AutoDealer', '@id': `${S.domaine}/#dealer`, name: 'JT GROUP', url: `${S.domaine}/`, email: S.email,
+  logo: `${S.domaine}/assets/icons/logo-jt-group-benin.png`,
   telephone: '+2290197777122', image: `${S.domaine}/${String(S.image_partage_defaut || '').replace(/^\//, '')}`,
   priceRange: 'FCFA', currenciesAccepted: 'XOF', areaServed: { '@type': 'Country', name: 'Bénin' },
   brand: [{ '@type': 'Brand', name: 'JETOUR' }, { '@type': 'Brand', name: 'SOUEAST' }],
@@ -121,7 +122,9 @@ ${S.google_verification ? `<meta name="google-site-verification" content="${esc(
 ${og ? `<meta property="og:image" content="${esc(S.domaine + '/' + og.replace(/^\//, ''))}">` : '<!-- og:image : image de partage à fournir -->'}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#141517">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141517'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='13' fill='%23f3efe8' text-anchor='middle'%3EJT%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icons/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/HarmonyOS_Sans_Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/HarmonyOS_Sans_Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=${VER}">
