@@ -79,8 +79,8 @@ collections:
       - { name: ordre, label: "Ordre d’affichage", widget: number }
       - { name: statut, label: "Statut de publication", widget: select, options: [{label: Publié, value: publie}, {label: Brouillon, value: brouillon}] }
       - { name: page_prete, label: "Fiche détaillée prête", widget: boolean, default: false }
-      - { name: seo_titre, label: "Titre de page (SEO)", widget: string }
-      - { name: seo_description, label: "Méta-description", widget: text }
+      - { name: seo_titre, label: "Titre de page (SEO)", widget: string, hint: "{prix} est remplacé automatiquement par le prix « À partir de » approuvé." }
+      - { name: seo_description, label: "Méta-description", widget: text, hint: "150 à 160 caractères conseillés. {prix} est remplacé automatiquement." }
       - { name: image_partage, label: "Image de partage (1200×630)", widget: image, required: false }
 
   - name: finitions
@@ -140,6 +140,7 @@ collections:
         file: content/reglages/site.json
         fields:
           - { name: brouillon, label: "Mode aperçu (non indexé)", widget: boolean }
+          - { name: google_verification, label: "Code de vérification Google Search Console", widget: string, required: false, hint: "Uniquement le code (content=\"…\") de la balise HTML fournie par Google." }
           - { name: logo_jetour_blanc, label: "Logo JETOUR blanc transparent", widget: image, required: false }
           - { name: logo_jtgroup_blanc, label: "Logo JT GROUP blanc transparent (sans « Benin »)", widget: image, required: false }
           - { name: logo_soueast_blanc, label: "Logo SOUEAST blanc", widget: image, required: false }

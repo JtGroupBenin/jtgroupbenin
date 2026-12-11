@@ -31,6 +31,25 @@ const prixDepart = (m) => {
   return min.prix_approuve ? min.prix_ttc : null; // « À partir de » seulement si le prix le plus bas est approuvé
 };
 
+// SEO : « {prix} » dans un titre ou une méta-description = prix « À partir de » approuvé (mis à jour à chaque build)
+const seoTxt = (t = '', m) => {
+  const p = prixDepart(m);
+  return p ? t.replace(/\{prix\}/g, prix(p).replace(/\u00A0/g, ' ')) : t.replace(/,?\s*(à partir de|dès)?\s*\{prix\}/gi, '');
+};
+const sameAs = () => Object.values(S.reseaux || {}).filter(Boolean);
+const dealerLD = () => ({
+  '@type': 'AutoDealer', '@id': `${S.domaine}/#dealer`, name: 'JT GROUP', url: `${S.domaine}/`, email: S.email,
+  telephone: '+2290197777122', image: `${S.domaine}/${String(S.image_partage_defaut || '').replace(/^\//, '')}`,
+  priceRange: 'FCFA', currenciesAccepted: 'XOF', areaServed: { '@type': 'Country', name: 'Bénin' },
+  brand: [{ '@type': 'Brand', name: 'JETOUR' }, { '@type': 'Brand', name: 'SOUEAST' }],
+  address: { '@type': 'PostalAddress', streetAddress: 'Avenue Clozel, Ganhi (à côté de la banque Société Générale)', addressLocality: 'Cotonou', addressCountry: 'BJ' },
+  ...(S.latitude && S.longitude ? { geo: { '@type': 'GeoCoordinates', latitude: S.latitude, longitude: S.longitude }, hasMap: S.itineraire_lien } : {}),
+  ...(S.horaires_approuves ? { openingHours: 'Mo-Su 10:00-20:00' } : {}),
+  ...(sameAs().length ? { sameAs: sameAs() } : {}),
+});
+const crumbs = (items) => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: `${S.domaine}/${u}` })) });
+const ldScript = (...g) => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': g })}</script>`;
+
 const ICON = {
   key: '<svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M5 17h14M6.5 17V11l2-5h7l2 5v6M6.5 11h11M8 20v-3m8 3v-3"/></svg>',
   facebook: '<svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4a21 21 0 0 0-2.4-.1c-2.4 0-4 1.4-4 4.1v2.1H7.7v3h2.6V21h3.2Z"/></svg>',
@@ -92,6 +111,7 @@ ${base ? '<base href="/">\n' : ''}<meta name="viewport" content="width=device-wi
 <meta name="description" content="${esc(description)}">
 ${S.brouillon || noindex ? '<meta name="robots" content="noindex, nofollow">' : ''}
 <link rel="canonical" href="${canonical}">
+${S.google_verification ? `<meta name="google-site-verification" content="${esc(S.google_verification)}">` : ''}
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_BJ">
 <meta property="og:site_name" content="JT GROUP">
@@ -270,14 +290,8 @@ function pageAccueil() {
 
   ${blocGarantie()}
   ${blocShowroom()}`;
-  const ld = `<script type="application/ld+json">${JSON.stringify({
-    '@context': 'https://schema.org', '@type': 'AutoDealer', name: 'JT GROUP', url: S.domaine, email: S.email,
-    telephone: '+2290197777122', brand: [{ '@type': 'Brand', name: 'JETOUR' }, { '@type': 'Brand', name: 'SOUEAST' }],
-    address: { '@type': 'PostalAddress', streetAddress: 'Avenue Clozel, Ganhi (à côté de la banque Société Générale)', addressLocality: 'Cotonou', addressCountry: 'BJ' },
-    ...(S.latitude && S.longitude ? { geo: { '@type': 'GeoCoordinates', latitude: S.latitude, longitude: S.longitude }, hasMap: S.itineraire_lien } : {}),
-    ...(S.horaires_approuves ? { openingHours: 'Mo-Su 10:00-20:00' } : {}),
-  })}</script>`;
-  return layout({ file: 'index.html', current: 'index.html', title: 'JT GROUP | Concessionnaire officiel JETOUR et SOUEAST au Bénin', description: 'JT GROUP, concessionnaire officiel JETOUR et SOUEAST au Bénin : X50, T2, F700, G700, S06 et S07. Showroom à Ganhi, Cotonou, ouverture en Décembre 2026.', body, jsonld: ld });
+  const ld = ldScript(dealerLD(), { '@type': 'WebSite', '@id': `${S.domaine}/#site`, name: 'JT GROUP', url: `${S.domaine}/`, inLanguage: 'fr', publisher: { '@id': `${S.domaine}/#dealer` } });
+  return layout({ file: 'index.html', current: 'index.html', title: 'JT GROUP Cotonou | Concessionnaire officiel JETOUR et SOUEAST au Bénin', description: 'JT GROUP, concessionnaire officiel JETOUR et SOUEAST au Bénin : X50, T2, F700, G700, S06 et S07. Showroom à Ganhi, Cotonou, ouverture en Décembre 2026.', body, jsonld: ld });
 }
 
 function pageGamme() {
@@ -294,7 +308,7 @@ function pageGamme() {
     <div class="wrap"><h2 class="sr-only">Modèles JETOUR</h2><ul class="mgrid">${jetour.map(carteModele).join('')}</ul></div>
   </section>
   ${blocGarantie()}`;
-  return layout({ file: 'jetour.html', current: 'jetour.html', title: 'Gamme JETOUR au Bénin | JT GROUP', description: 'Toute la gamme JETOUR chez JT GROUP à Cotonou : X50, T2, F700 et G700. Prix catalogue TTC et disponibilité sur WhatsApp.', body });
+  return layout({ file: 'jetour.html', current: 'jetour.html', title: 'JETOUR Bénin : prix des X50, T2, F700 et G700 neufs | JT GROUP', description: 'Concessionnaire officiel JETOUR au Bénin : JETOUR X50, T2, F700 et G700 neufs à Cotonou, prix catalogue TTC en FCFA, garantie 5 ans ou 150 000 km. Disponibilité et essai sur WhatsApp.', body, jsonld: ldScript(dealerLD(), crumbs([['Accueil', ''], ['JETOUR', 'jetour.html']])) });
 }
 
 function pageSoueast() {
@@ -319,7 +333,7 @@ function pageSoueast() {
     </div>
   </section>
   ${blocShowroom()}`;
-  return layout({ file: 'soueast.html', current: 'soueast.html', title: 'Gamme SOUEAST au Bénin | JT GROUP', description: 'Découvrez la gamme SOUEAST chez JT GROUP à Cotonou. Showroom JETOUR & SOUEAST Avenue Clozel, à côté de la banque Société Générale, ouverture en Décembre 2026. Disponibilité sur WhatsApp.', body });
+  return layout({ file: 'soueast.html', current: 'soueast.html', jsonld: ldScript(dealerLD(), crumbs([['Accueil', ''], ['SOUEAST', 'soueast.html']])), title: 'SOUEAST Bénin : prix des S06 et S07 neufs | JT GROUP', description: 'Concessionnaire officiel SOUEAST au Bénin : SOUEAST S06 et S07 neufs à Cotonou, prix catalogue TTC en FCFA. Showroom Avenue Clozel (à côté de la banque Société Générale), ouverture en Décembre 2026.', body });
 }
 
 function pageApresVente() {
@@ -343,7 +357,7 @@ function pageApresVente() {
     </div>
   </section>
   ${blocShowroom()}`;
-  return layout({ file: 'apres-vente.html', current: 'apres-vente.html', title: 'Après-vente JETOUR & SOUEAST | JT GROUP Cotonou', description: 'Centre de service JETOUR & SOUEAST à Cotonou : toutes les pièces d’origine, techniciens spécialisés JETOUR, garantie 5 ans ou 150 000 km. Ouverture en Décembre 2026.', body });
+  return layout({ file: 'apres-vente.html', current: 'apres-vente.html', jsonld: ldScript(dealerLD(), crumbs([['Accueil', ''], ['Après-vente', 'apres-vente.html']])), title: 'Entretien et pièces JETOUR & SOUEAST à Cotonou | JT GROUP', description: 'Centre de service JETOUR & SOUEAST à Cotonou : toutes les pièces d’origine, techniciens spécialisés JETOUR, garantie 5 ans ou 150 000 km. Ouverture en Décembre 2026.', body });
 }
 
 function page404() {
@@ -387,7 +401,7 @@ function pageContact() {
       </ul>
     </div>
   </section>`;
-  return layout({ file: 'showroom-contact.html', current: 'showroom-contact.html', title: 'Showroom & Contact | JT GROUP, Avenue Clozel, Cotonou', description: 'Showroom JETOUR & SOUEAST de JT GROUP, Avenue Clozel, Ganhi, Cotonou (à côté de la banque Société Générale) : ouverture en Décembre 2026. WhatsApp +229 01 96 63 00 00, ligne directe +229 01 97 77 71 22.', body });
+  return layout({ file: 'showroom-contact.html', current: 'showroom-contact.html', jsonld: ldScript(dealerLD(), crumbs([['Accueil', ''], ['Showroom & Contact', 'showroom-contact.html']])), title: 'Showroom JETOUR & SOUEAST à Cotonou | Contact JT GROUP', description: 'Showroom JETOUR & SOUEAST de JT GROUP, Avenue Clozel, Ganhi, Cotonou (à côté de la banque Société Générale) : ouverture en Décembre 2026. WhatsApp +229 01 96 63 00 00, ligne directe +229 01 97 77 71 22.', body });
 }
 
 function pageLegal() {
@@ -565,11 +579,18 @@ function pageModele(m) {
   ${blocShowroom()}
   <dialog class="lb" aria-label="Image agrandie"><button type="button" class="lb-x" aria-label="Fermer">×</button><img alt=""></dialog>`;
 
-  const ld = fins.length ? `<script type="application/ld+json">${JSON.stringify({
-    '@context': 'https://schema.org', '@type': 'Car', name: titre, brand: { '@type': 'Brand', name: m.marque }, modelDate: String(m.annee || ''),
-    offers: fins.filter(f => f.prix_ttc && f.prix_approuve).map(f => ({ '@type': 'Offer', name: `${titre} ${f.libelle}`, price: f.prix_ttc, priceCurrency: 'XOF', seller: { '@type': 'AutoDealer', name: 'JT GROUP' } })),
-  })}</script>` : '';
-  return layout({ file, current: m.marque === 'SOUEAST' ? 'soueast.html' : 'jetour.html', title: m.seo_titre, description: m.seo_description, ogImage: m.image_partage || m.image_hero.src, body, jsonld: ld });
+  const gamme = m.marque === 'SOUEAST' ? 'soueast.html' : 'jetour.html';
+  const offres = fins.filter(f => f.prix_ttc && f.prix_approuve);
+  const ld = ldScript(
+    { '@type': 'Car', name: `${m.marque} ${m.nom}`, brand: { '@type': 'Brand', name: m.marque }, model: m.nom, url: `${S.domaine}/${file}`,
+      description: m.description_courte, image: `${S.domaine}/${String(m.image_partage || m.image_hero.src).replace(/^\//, '')}`,
+      itemCondition: 'https://schema.org/NewCondition', ...(m.annee ? { modelDate: String(m.annee) } : {}),
+      ...(offres.length ? { offers: offres.length === 1
+        ? { '@type': 'Offer', name: `${titre} ${offres[0].libelle}`, price: offres[0].prix_ttc, priceCurrency: 'XOF', url: `${S.domaine}/${file}`, seller: { '@id': `${S.domaine}/#dealer` } }
+        : { '@type': 'AggregateOffer', lowPrice: Math.min(...offres.map(f => f.prix_ttc)), highPrice: Math.max(...offres.map(f => f.prix_ttc)), offerCount: offres.length, priceCurrency: 'XOF', url: `${S.domaine}/${file}`, seller: { '@id': `${S.domaine}/#dealer` } } } : {}) },
+    dealerLD(),
+    crumbs([['Accueil', ''], [m.marque, gamme], [`${m.marque} ${m.nom}`, file]]));
+  return layout({ file, current: m.marque === 'SOUEAST' ? 'soueast.html' : 'jetour.html', title: seoTxt(m.seo_titre, m), description: seoTxt(m.seo_description, m), ogImage: m.image_partage || m.image_hero.src, body, jsonld: ld });
 }
 
 // ---------- écriture ----------
@@ -590,7 +611,8 @@ const pages = { 'index.html': pageAccueil(), 'jetour.html': pageGamme(), 'soueas
 for (const m of modeles) pages[slug(m)] = pageModele(m);
 for (const [f, html] of Object.entries(pages)) fs.writeFileSync(path.join(OUT, f), html);
 fs.writeFileSync(path.join(OUT, '404.html'), page404());
-const urls = Object.keys(pages).map(f => `<url><loc>${S.domaine}/${f === 'index.html' ? '' : f}</loc></url>`).join('');
+const today = new Date().toISOString().slice(0, 10);
+const urls = Object.keys(pages).map(f => `<url><loc>${S.domaine}/${f === 'index.html' ? '' : f}</loc><lastmod>${today}</lastmod></url>`).join('');
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`);
 fs.writeFileSync(path.join(OUT, 'robots.txt'), S.brouillon ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${S.domaine}/sitemap.xml\n`);
 console.log('Pages générées :', Object.keys(pages).join(', '));
