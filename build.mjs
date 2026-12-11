@@ -126,6 +126,8 @@ ${og ? `<meta property="og:image" content="${esc(S.domaine + '/' + og.replace(/^
 <link rel="preload" href="assets/fonts/HarmonyOS_Sans_Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=${VER}">
 ${jsonld}
+${/^G-[A-Z0-9]+$/.test(S.google_analytics || '') && !noindex ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${S.google_analytics}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${S.google_analytics}',{anonymize_ip:true,allow_google_signals:false,allow_ad_personalization_signals:false});</script>` : ''}
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -444,7 +446,7 @@ function pageLegal() {
       <p>Les échanges par WhatsApp sont également soumis aux conditions et à la politique de confidentialité de WhatsApp.</p>
 
       <h2 class="h3">Cookies</h2>
-      <p>Ce site n’utilise pas de cookies publicitaires ni de mesure d’audience. Cette section sera mise à jour si un outil de mesure est ajouté.</p>
+      ${/^G-/.test(S.google_analytics || '') ? `<p>Ce site utilise Google Analytics (Google LLC) pour mesurer son audience de façon statistique : pages consultées, type d’appareil, pays ou ville approximatifs, et clics sur les boutons WhatsApp, téléphone, e-mail ou brochure. L’adresse IP est anonymisée, aucune donnée n’est utilisée à des fins publicitaires et aucune donnée n’est vendue. Ces mesures reposent sur des cookies (_ga) conservés au maximum 13 mois. Vous pouvez les refuser en bloquant les cookies dans votre navigateur ou en installant le module de désactivation de Google Analytics (<a href="https://tools.google.com/dlpage/gaoptout?hl=fr" target="_blank" rel="noopener">tools.google.com/dlpage/gaoptout</a>).</p>` : '<p>Ce site n’utilise pas de cookies publicitaires ni de mesure d’audience. Cette section sera mise à jour si un outil de mesure est ajouté.</p>'}
 
       <p class="note">Dernière mise à jour : ${v('date_maj', 'Date')}.</p>
     </div>

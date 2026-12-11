@@ -140,6 +140,7 @@ collections:
         file: content/reglages/site.json
         fields:
           - { name: brouillon, label: "Mode aperçu (non indexé)", widget: boolean }
+          - { name: google_analytics, label: "Identifiant Google Analytics (G-…)", widget: string, required: false, hint: "ID de mesure GA4, par exemple G-ABC123XYZ. Laisser vide pour désactiver la mesure d’audience." }
           - { name: google_verification, label: "Code de vérification Google Search Console", widget: string, required: false, hint: "Uniquement le code (content=\"…\") de la balise HTML fournie par Google." }
           - { name: logo_jetour_blanc, label: "Logo JETOUR blanc transparent", widget: image, required: false }
           - { name: logo_jtgroup_blanc, label: "Logo JT GROUP blanc transparent (sans « Benin »)", widget: image, required: false }

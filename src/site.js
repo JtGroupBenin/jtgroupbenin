@@ -70,3 +70,18 @@
   new MutationObserver(sync).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class', 'hidden'] });
   addEventListener('load', sync);
 })();
+
+// Mesure des contacts (Google Analytics, uniquement si activé dans les réglages)
+document.addEventListener('click', (e) => {
+  const a = e.target.closest && e.target.closest('a[href]');
+  if (!a || typeof window.gtag !== 'function') return;
+  const h = a.getAttribute('href') || '';
+  const page = location.pathname.replace(/^\/|\.html$/g, '') || 'accueil';
+  let ev = null;
+  if (h.includes('wa.me/')) ev = /essai/i.test(decodeURIComponent(h)) ? 'demande_essai_whatsapp' : 'clic_whatsapp';
+  else if (h.startsWith('tel:')) ev = 'clic_telephone';
+  else if (h.startsWith('mailto:')) ev = 'clic_email';
+  else if (/\.pdf($|\?)/i.test(h)) ev = 'telechargement_brochure';
+  else if (/google\.[a-z.]+\/maps/i.test(h)) ev = 'clic_itineraire';
+  if (ev) window.gtag('event', ev, { page_modele: page, lien: h.slice(0, 100), transport_type: 'beacon' });
+}, { capture: true });
