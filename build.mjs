@@ -113,6 +113,7 @@ ${base ? '<base href="/">\n' : ''}<meta name="viewport" content="width=device-wi
 ${S.brouillon || noindex ? '<meta name="robots" content="noindex, nofollow">' : ''}
 <link rel="canonical" href="${canonical}">
 ${S.google_verification ? `<meta name="google-site-verification" content="${esc(S.google_verification)}">` : ''}
+${(S.meta_verification || []).filter(v => v && v.name && v.content).map(v => `<meta name="${esc(v.name)}" content="${esc(v.content)}">`).join('\n')}
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_BJ">
 <meta property="og:site_name" content="JT GROUP">
