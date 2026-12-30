@@ -1,0 +1,12 @@
+{
+  "name": "jtgroupbenin",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/cms-oauth.test.mjs"
+  }
+}
