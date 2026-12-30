@@ -654,7 +654,23 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.cpSync(path.join(ROOT, 'static'), OUT, { recursive: true });
 fs.rmSync(path.join(OUT, 'admin'), { recursive: true, force: true });
 // Interface CMS (/admin) : incluse seulement pour le site hébergé (INCLUDE_ADMIN=1, défini dans netlify.toml), pas dans l’aperçu
-if (process.env.INCLUDE_ADMIN === '1') fs.cpSync(path.join(ROOT, 'admin'), path.join(OUT, 'admin'), { recursive: true });
+if (process.env.INCLUDE_ADMIN === '1') {
+  fs.cpSync(path.join(ROOT, 'admin'), path.join(OUT, 'admin'), { recursive: true });
+  // Le fichier source reste compatible avec Netlify. Vercel configure uniquement sa copie générée.
+  if (process.env.CMS_ORIGIN || process.env.VERCEL) {
+    const { cmsOrigin } = await import('./lib/cms-oauth.mjs');
+    const { origin, branch } = cmsOrigin();
+    const configPath = path.join(OUT, 'admin/config.yml');
+    const config = fs.readFileSync(configPath, 'utf8');
+    if (!config.includes('  branch: main') || !config.includes('  base_url: https://api.netlify.com')) {
+      throw new Error('CMS source configuration changed unexpectedly');
+    }
+    fs.writeFileSync(configPath, config
+      .replace('# Connexion des éditeurs avec un compte GitHub, via le fournisseur OAuth de Netlify\n# (Git Gateway est obsolète chez Netlify pour les nouveaux sites). Voir README.', '# Connexion des éditeurs via GitHub OAuth sur Vercel. Voir CMS-VERCEL.md.')
+      .replace('  branch: main', '  branch: ' + branch)
+      .replace('  base_url: https://api.netlify.com', '  base_url: ' + origin + '\n  auth_endpoint: api/auth'));
+  }
+}
 fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
 // HarmonyOS Sans : déclarée seulement si les fichiers fournis sont présents dans static/assets/fonts
 const fontDir = path.join(ROOT, 'static/assets/fonts');
