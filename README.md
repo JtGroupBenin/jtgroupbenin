@@ -1,6 +1,6 @@
-# JT GROUP — site concessionnaire (aperçu)
+# JT GROUP — site concessionnaire JETOUR & SOUEAST Bénin
 
-Site statique généré à partir du catalogue éditable. **Ne pas publier avant validation JT GROUP** (`content/reglages/site.json` → `"brouillon": true` ajoute `noindex` et la bannière d’aperçu).
+Site statique généré à partir du catalogue éditable, en ligne sur https://jtgroupbenin.com. **Voir `HANDOVER.md` pour la passation complète du projet.** (`content/reglages/site.json` → `"brouillon": true` remettrait la bannière d’aperçu et le `noindex`.)
 
 ## Structure
 - `content/modeles/*.json` — collection **Modèles** (marque, nom, année, description courte, image principale, ordre, statut, SEO, image de partage)
