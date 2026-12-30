@@ -95,7 +95,7 @@ function logo(kind) {
 }
 
 // ---------- layout ----------
-function layout({ file, title, description, ogImage, body, current, jsonld = '', base = false, noindex = false }) {
+function layout({ file, title, description, ogImage, body, current, jsonld = '', base = false, noindex = process.env.VERCEL_ENV === 'preview' }) {
   const canonical = `${S.domaine}/${file === 'index.html' ? '' : file}`;
   const nav = [
     ['index.html', 'Accueil'], ['jetour.html', 'JETOUR'], ['soueast.html', 'SOUEAST'],
@@ -661,6 +661,8 @@ if (process.env.INCLUDE_ADMIN === '1') {
     const { cmsOrigin } = await import('./lib/cms-oauth.mjs');
     const { origin, branch } = cmsOrigin();
     const configPath = path.join(OUT, 'admin/config.yml');
+    const adminPath = path.join(OUT, 'admin/index.html');
+    fs.writeFileSync(adminPath, fs.readFileSync(adminPath, 'utf8').replace('connexion GitHub via le fournisseur OAuth de Netlify (voir README)', 'connexion GitHub OAuth via Vercel (voir CMS-VERCEL.md)'));
     const config = fs.readFileSync(configPath, 'utf8');
     if (!config.includes('  branch: main') || !config.includes('  base_url: https://api.netlify.com')) {
       throw new Error('CMS source configuration changed unexpectedly');
@@ -699,5 +701,9 @@ const imagesDe = (html) => {
 };
 const urls = Object.entries(pages).map(([f, html]) => `<url><loc>${S.domaine}/${f === 'index.html' ? '' : f}</loc><lastmod>${today}</lastmod>${imagesDe(html)}</url>`).join('');
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">${urls}</urlset>`);
-fs.writeFileSync(path.join(OUT, 'robots.txt'), S.brouillon ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${S.domaine}/sitemap.xml\n`);
+fs.writeFileSync(path.join(OUT, 'robots.txt'), (S.brouillon || process.env.VERCEL_ENV === 'preview') ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${S.domaine}/sitemap.xml\n`);
+// Outil QA interne : uniquement sur la branche de migration protégée.
+if (process.env.VERCEL_ENV === 'preview' && process.env.CMS_GIT_BRANCH === 'migration/vercel') {
+  fs.copyFileSync(path.join(ROOT, 'tests/responsive-qa.html'), path.join(OUT, 'qa-responsive.html'));
+}
 console.log('Pages générées :', Object.keys(pages).join(', '));

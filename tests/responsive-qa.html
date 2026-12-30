@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>JT GROUP · Responsive QA (preview only)</title>
+<style>
+  :root{font-family:system-ui,sans-serif;color:#e7e7e7;background:#16181b;color-scheme:dark}
+  *{box-sizing:border-box}body{margin:0;padding:24px}h1{font-size:22px;margin:0 0 8px}
+  p{font-size:14px;line-height:1.5;margin:0 0 16px;color:#bbb}
+  .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:16px}
+  label{display:grid;gap:6px;font-size:13px}button,select{padding:10px;border:1px solid #53565a;border-radius:6px;background:#26292e;color:#fff;font:inherit}
+  button{cursor:pointer;background:#b61d29;border-color:#cf3340;font-weight:600}button:disabled{opacity:.5;cursor:wait}
+  .stage{overflow:auto;background:#303238;border:1px solid #45484f;padding:12px}
+  #preview{display:block;border:0;background:white;margin:auto;max-width:none;height:844px}
+  .audit{margin-top:24px}#results{max-height:360px;overflow:auto;white-space:pre-wrap;font:13px/1.5 monospace;color:#ddd}
+  .worker{position:absolute;left:-20000px;top:0;border:0;pointer-events:none}
+  .pass{color:#78d69a}.fail{color:#ff9494}
+</style>
+</head>
+<body>
+<h1>JT GROUP · Responsive preview tests</h1>
+<p>Protected migration preview only. Inspect the real website at a narrow viewport, or run page layout and asset checks. All contact links remain real; do not send test messages to customers.</p>
+<div class="controls">
+  <label>Page<select id="page"></select></label>
+  <label>Viewport width<select id="width"><option>320</option><option selected>390</option><option>768</option><option>1024</option><option>1366</option></select></label>
+  <button id="run">Run all 60 layout checks</button>
+</div>
+<div class="stage"><iframe id="preview" title="Responsive website preview" width="390" src="/index.html"></iframe></div>
+<section class="audit">
+  <h2>Results</h2><p id="status" role="status">Ready.</p><pre id="results" aria-live="polite"></pre>
+</section>
+<script>
+const pages=['index','jetour','soueast','apres-vente','showroom-contact','mentions-legales','jetour-x50','jetour-t2','jetour-f700','jetour-g700','soueast-s06','soueast-s07'];
+const widths=[320,390,768,1024,1366];
+const page=document.querySelector('#page'), width=document.querySelector('#width'), frame=document.querySelector('#preview'), run=document.querySelector('#run'), results=document.querySelector('#results'), status=document.querySelector('#status');
+pages.forEach(name=>page.append(new Option(name,name)));
+page.addEventListener('change',()=>{frame.src='/'+page.value+'.html'});
+width.addEventListener('change',()=>{frame.width=width.value;});
+const timeout=(task,ms,label)=>Promise.race([task,new Promise((_,reject)=>setTimeout(()=>reject(new Error(label)),ms))]);
+async function check(name,w){
+  const f=document.createElement('iframe');f.className='worker';f.width=w;f.height=844;f.setAttribute('aria-hidden','true');f.tabIndex=-1;
+  const loaded=new Promise(resolve=>f.addEventListener('load',resolve,{once:true}));
+  f.src='/'+name+'.html';document.body.append(f);
+  try {
+    await timeout(loaded,15000,'page load timeout');
+    const d=f.contentDocument,win=f.contentWindow;
+    if(!d||!d.querySelector('main')||!d.querySelector('h1'))throw new Error('page structure missing');
+    await timeout(d.fonts.ready,10000,'font load timeout');
+    const imgs=[...d.images].filter(i=>i.getClientRects().length>0);
+    for(const img of imgs) img.loading='eager';
+    await timeout(Promise.allSettled(imgs.map(img=>img.decode())),12000,'image load timeout');
+    const broken=imgs.filter(i=>!i.complete||i.naturalWidth===0).map(i=>(i.currentSrc||i.src).split('/').pop());
+    const doc=d.documentElement,client=doc.clientWidth;
+    const overflow=Math.max(doc.scrollWidth,d.body.scrollWidth)-client;
+    const anchors=[...d.querySelectorAll('a[href^="#"]')].filter(a=>a.hash.length>1&&!d.getElementById(decodeURIComponent(a.hash.slice(1)))).map(a=>a.hash);
+    const issues=[];if(overflow>1)issues.push('horizontal overflow: '+overflow+' px');
+    if(broken.length)issues.push('broken images: '+broken.join(', '));
+    if(anchors.length)issues.push('broken anchors: '+anchors.join(', '));
+    if(d.querySelectorAll('h1').length!==1)issues.push('H1 count != 1');
+    const menu=win.getComputedStyle(d.querySelector('.menu-btn')).display!=='none';
+    if(menu!==(w<1024))issues.push('unexpected navigation breakpoint');
+    return {name,w,images:imgs.length,issues};
+  }catch(e){return {name,w,images:0,issues:[e.message]};}
+  finally{f.remove();}
+}
+run.addEventListener('click',async()=>{
+  run.disabled=true;results.textContent='';status.className='';status.textContent='Running…';
+  const queue=widths.flatMap(w=>pages.map(name=>({name,w})));let done=0,passed=0,imageTotal=0;const failures=[];
+  await Promise.all(Array.from({length:3},async()=>{while(queue.length){const {name,w}=queue.shift();const r=await check(name,w);done++;imageTotal+=r.images;if(r.issues.length)failures.push(r);else passed++;
+    results.textContent+=(r.issues.length?'FAIL':'PASS')+'  '+w+' px  '+name+'  ('+r.images+' loaded image elements)'+(r.issues.length?' — '+r.issues.join('; '):'')+'\n';
+    status.textContent=done+'/60 checked · '+passed+' passed · '+failures.length+' failed';
+  }}));
+  status.className=failures.length?'fail':'pass';
+  status.textContent=passed+'/60 layout checks passed · '+imageTotal+' rendered image elements checked · '+failures.length+' failures.';
+  run.disabled=false;
+});
+</script>
+</body></html>
