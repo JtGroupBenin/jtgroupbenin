@@ -586,8 +586,9 @@ function pageModele(m) {
       ${['Extérieur', 'Intérieur'].filter(type => imgs.some(i => i.type === type)).map(type => `
       <h3 class="gal-sub">${type}</h3>
       <ul class="gal">${imgs.filter(i => i.type === type).map(i => `<li class="gal-i" data-trim="${i.f ? i.f.id : 'all'}">
-        <figure>${media(i, { ratio: '3/2', sizes: '(min-width: 960px) 33vw, (min-width: 600px) 50vw, 100vw', cls: m.id === 'jetour-g700-top-fire' ? 'topfire-media' : '' })}
+        <figure>${media(i, { ratio: m.id === 'jetour-g700-top-fire' ? '9/16' : '3/2', sizes: '(min-width: 960px) 33vw, (min-width: 600px) 50vw, 100vw', cls: m.id === 'jetour-g700-top-fire' ? 'topfire-media' : '' })}
         <figcaption>${i.f ? `<span class="chip">${esc(i.f.libelle)}</span> ` : (i.finition ? `<span class="chip">${esc(i.finition)}</span> ` : '')}${i.legende ? esc(i.legende) : type}${S.brouillon && i.a_confirmer ? ` <span class="chip chip-review">${i.note_apercu ? esc(i.note_apercu) : (i.f ? 'finition' : 'modèle') + ' à confirmer'}</span>` : ''}</figcaption></figure></li>`).join('')}</ul>`).join('')}
+      ${m.id === 'jetour-g700-top-fire' ? '<p class="note">Visuels d’illustration. Les détails et équipements du véhicule livré peuvent différer.</p>' : ''}
     </div>
   </section>` : '';
 
@@ -629,8 +630,8 @@ function pageModele(m) {
         ${brochures.length === 1 ? brochureBtn(brochures[0]) : ''}
       </div>
     </div>
-    <div class="wrap-wide">${media(m.image_hero, { ratio: '16/9', eager: true, sizes: '(min-width: 1400px) 1400px, 100vw', cls: 'mhero-img' })}
-      ${m.image_hero.finition ? `<p class="mhero-cap">Modèle présenté : ${esc(m.image_hero.finition)}${S.brouillon && m.image_hero.a_confirmer ? ' <span class="chip chip-review">finition à confirmer</span>' : ''}</p>` : (fins.length && S.brouillon ? '<p class="mhero-cap">Modèle présenté : <span class="chip chip-review">finition à confirmer</span></p>' : '')}
+    <div class="wrap-wide">${media(m.image_hero, { ratio: m.id === 'jetour-g700-top-fire' ? '3/2' : '16/9', eager: true, sizes: '(min-width: 1400px) 1400px, 100vw', cls: 'mhero-img' })}
+      ${m.image_hero.finition ? `<p class="mhero-cap">Modèle présenté : ${esc(m.image_hero.finition)}${m.id === 'jetour-g700-top-fire' ? ' — visuel d’illustration' : ''}${S.brouillon && m.image_hero.a_confirmer ? ' <span class="chip chip-review">finition à confirmer</span>' : ''}</p>` : (fins.length && S.brouillon ? '<p class="mhero-cap">Modèle présenté : <span class="chip chip-review">finition à confirmer</span></p>' : '')}
     </div>
     <div class="wrap">${keyFacts}${batterie}</div>
   </section>

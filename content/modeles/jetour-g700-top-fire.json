@@ -5,10 +5,10 @@
   "annee": 2027,
   "description_courte": "Découvrez le JETOUR G700 Top Fire, millésime 2027, chez JT GROUP à Cotonou.",
   "image_hero": {
-    "src": "assets/images/g700-top-fire/jetour-g700-top-fire-trois-quarts-avant-gauche-1600.webp",
-    "srcset": "assets/images/g700-top-fire/jetour-g700-top-fire-trois-quarts-avant-gauche-640.webp 640w, assets/images/g700-top-fire/jetour-g700-top-fire-trois-quarts-avant-gauche-1080.webp 1080w, assets/images/g700-top-fire/jetour-g700-top-fire-trois-quarts-avant-gauche-1600.webp 1600w",
-    "srcset_mobile": "assets/images/g700-top-fire/jetour-g700-top-fire-mobile-480.webp 480w, assets/images/g700-top-fire/jetour-g700-top-fire-mobile-800.webp 800w",
-    "alt": "JETOUR G700 Top Fire 2027 blanc, noir et orange, vue de trois quarts avant gauche",
+    "src": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-hero-941.webp",
+    "srcset": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-hero-640.webp 640w, assets/images/g700-top-fire/jetour-g700-top-fire-ai-hero-941.webp 941w",
+    "srcset_mobile": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-mobile-480.webp 480w, assets/images/g700-top-fire/jetour-g700-top-fire-ai-mobile-800.webp 800w",
+    "alt": "Illustration du JETOUR G700 Top Fire 2027 blanc, noir et orange dans un paysage au coucher du soleil",
     "description_attendue": "",
     "finition": "Top Fire",
     "a_confirmer": false
@@ -19,100 +19,64 @@
   "page_prete": false,
   "seo_titre": "JETOUR G700 Top Fire 2027 au Bénin | JT GROUP",
   "seo_description": "Découvrez le JETOUR G700 Top Fire 2027 chez JT GROUP, concessionnaire officiel JETOUR au Bénin. Demandez le prix, une brochure ou un essai à Cotonou.",
-  "image_partage": "assets/images/g700-top-fire/jetour-g700-top-fire-partage.jpg",
+  "image_partage": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-partage.jpg",
   "image_carte": {
-    "src": "assets/images/g700-top-fire/jetour-g700-top-fire-trois-quarts-avant-gauche-1080.webp",
-    "srcset": "assets/images/g700-top-fire/jetour-g700-top-fire-trois-quarts-avant-gauche-640.webp 640w, assets/images/g700-top-fire/jetour-g700-top-fire-trois-quarts-avant-gauche-1080.webp 1080w",
-    "alt": "JETOUR G700 Top Fire 2027 blanc, noir et orange, vue de trois quarts avant gauche"
+    "src": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-carte-800.webp",
+    "srcset": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-carte-480.webp 480w, assets/images/g700-top-fire/jetour-g700-top-fire-ai-carte-800.webp 800w",
+    "alt": "Illustration du JETOUR G700 Top Fire 2027 blanc, noir et orange dans un paysage au coucher du soleil"
   },
   "galerie": [
     {
-      "src": "assets/images/g700-top-fire/jetour-g700-top-fire-face-avant-1080.webp",
-      "srcset": "assets/images/g700-top-fire/jetour-g700-top-fire-face-avant-640.webp 640w, assets/images/g700-top-fire/jetour-g700-top-fire-face-avant-1080.webp 1080w",
-      "alt": "JETOUR G700 Top Fire 2027 — face avant",
+      "src": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-trois-quarts-avant-800.webp",
+      "srcset": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-trois-quarts-avant-480.webp 480w, assets/images/g700-top-fire/jetour-g700-top-fire-ai-trois-quarts-avant-800.webp 800w",
+      "alt": "Illustration du JETOUR G700 Top Fire 2027 — trois quarts avant",
+      "type": "Extérieur",
+      "legende": "Trois quarts avant",
+      "finition": "Top Fire",
+      "a_confirmer": false
+    },
+    {
+      "src": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-face-avant-800.webp",
+      "srcset": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-face-avant-480.webp 480w, assets/images/g700-top-fire/jetour-g700-top-fire-ai-face-avant-800.webp 800w",
+      "alt": "Illustration du JETOUR G700 Top Fire 2027 — face avant",
       "type": "Extérieur",
       "legende": "Face avant",
       "finition": "Top Fire",
       "a_confirmer": false
     },
     {
-      "src": "assets/images/g700-top-fire/jetour-g700-top-fire-trois-quarts-avant-gauche-1080.webp",
-      "srcset": "assets/images/g700-top-fire/jetour-g700-top-fire-trois-quarts-avant-gauche-640.webp 640w, assets/images/g700-top-fire/jetour-g700-top-fire-trois-quarts-avant-gauche-1080.webp 1080w",
-      "alt": "JETOUR G700 Top Fire 2027 — trois quarts avant gauche",
+      "src": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-profil-800.webp",
+      "srcset": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-profil-480.webp 480w, assets/images/g700-top-fire/jetour-g700-top-fire-ai-profil-800.webp 800w",
+      "alt": "Illustration du JETOUR G700 Top Fire 2027 — profil",
       "type": "Extérieur",
-      "legende": "Trois quarts avant gauche",
+      "legende": "Profil",
       "finition": "Top Fire",
       "a_confirmer": false
     },
     {
-      "src": "assets/images/g700-top-fire/jetour-g700-top-fire-profil-gauche-1080.webp",
-      "srcset": "assets/images/g700-top-fire/jetour-g700-top-fire-profil-gauche-640.webp 640w, assets/images/g700-top-fire/jetour-g700-top-fire-profil-gauche-1080.webp 1080w",
-      "alt": "JETOUR G700 Top Fire 2027 — profil gauche",
+      "src": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-trois-quarts-arriere-800.webp",
+      "srcset": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-trois-quarts-arriere-480.webp 480w, assets/images/g700-top-fire/jetour-g700-top-fire-ai-trois-quarts-arriere-800.webp 800w",
+      "alt": "Illustration du JETOUR G700 Top Fire 2027 — trois quarts arrière",
       "type": "Extérieur",
-      "legende": "Profil gauche",
+      "legende": "Trois quarts arrière",
       "finition": "Top Fire",
       "a_confirmer": false
     },
     {
-      "src": "assets/images/g700-top-fire/jetour-g700-top-fire-trois-quarts-arriere-gauche-1080.webp",
-      "srcset": "assets/images/g700-top-fire/jetour-g700-top-fire-trois-quarts-arriere-gauche-640.webp 640w, assets/images/g700-top-fire/jetour-g700-top-fire-trois-quarts-arriere-gauche-1080.webp 1080w",
-      "alt": "JETOUR G700 Top Fire 2027 — trois quarts arrière gauche",
-      "type": "Extérieur",
-      "legende": "Trois quarts arrière gauche",
-      "finition": "Top Fire",
-      "a_confirmer": false
-    },
-    {
-      "src": "assets/images/g700-top-fire/jetour-g700-top-fire-face-arriere-1080.webp",
-      "srcset": "assets/images/g700-top-fire/jetour-g700-top-fire-face-arriere-640.webp 640w, assets/images/g700-top-fire/jetour-g700-top-fire-face-arriere-1080.webp 1080w",
-      "alt": "JETOUR G700 Top Fire 2027 — face arrière",
+      "src": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-face-arriere-800.webp",
+      "srcset": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-face-arriere-480.webp 480w, assets/images/g700-top-fire/jetour-g700-top-fire-ai-face-arriere-800.webp 800w",
+      "alt": "Illustration du JETOUR G700 Top Fire 2027 — face arrière",
       "type": "Extérieur",
       "legende": "Face arrière",
       "finition": "Top Fire",
       "a_confirmer": false
     },
     {
-      "src": "assets/images/g700-top-fire/jetour-g700-top-fire-trois-quarts-arriere-droit-1080.webp",
-      "srcset": "assets/images/g700-top-fire/jetour-g700-top-fire-trois-quarts-arriere-droit-640.webp 640w, assets/images/g700-top-fire/jetour-g700-top-fire-trois-quarts-arriere-droit-1080.webp 1080w",
-      "alt": "JETOUR G700 Top Fire 2027 — trois quarts arrière droit",
-      "type": "Extérieur",
-      "legende": "Trois quarts arrière droit",
-      "finition": "Top Fire",
-      "a_confirmer": false
-    },
-    {
-      "src": "assets/images/g700-top-fire/jetour-g700-top-fire-profil-droit-1080.webp",
-      "srcset": "assets/images/g700-top-fire/jetour-g700-top-fire-profil-droit-640.webp 640w, assets/images/g700-top-fire/jetour-g700-top-fire-profil-droit-1080.webp 1080w",
-      "alt": "JETOUR G700 Top Fire 2027 — profil droit",
-      "type": "Extérieur",
-      "legende": "Profil droit",
-      "finition": "Top Fire",
-      "a_confirmer": false
-    },
-    {
-      "src": "assets/images/g700-top-fire/jetour-g700-top-fire-trois-quarts-avant-droit-1080.webp",
-      "srcset": "assets/images/g700-top-fire/jetour-g700-top-fire-trois-quarts-avant-droit-640.webp 640w, assets/images/g700-top-fire/jetour-g700-top-fire-trois-quarts-avant-droit-1080.webp 1080w",
-      "alt": "JETOUR G700 Top Fire 2027 — trois quarts avant droit",
-      "type": "Extérieur",
-      "legende": "Trois quarts avant droit",
-      "finition": "Top Fire",
-      "a_confirmer": false
-    },
-    {
-      "src": "assets/images/g700-top-fire/jetour-g700-top-fire-studio-profil-1080.webp",
-      "srcset": "assets/images/g700-top-fire/jetour-g700-top-fire-studio-profil-640.webp 640w, assets/images/g700-top-fire/jetour-g700-top-fire-studio-profil-1080.webp 1080w",
-      "alt": "JETOUR G700 Top Fire 2027 — profil — studio",
-      "type": "Extérieur",
-      "legende": "Profil — studio",
-      "finition": "Top Fire",
-      "a_confirmer": false
-    },
-    {
-      "src": "assets/images/g700-top-fire/jetour-g700-top-fire-studio-arriere-1080.webp",
-      "srcset": "assets/images/g700-top-fire/jetour-g700-top-fire-studio-arriere-640.webp 640w, assets/images/g700-top-fire/jetour-g700-top-fire-studio-arriere-1080.webp 1080w",
-      "alt": "JETOUR G700 Top Fire 2027 — face arrière — studio",
-      "type": "Extérieur",
-      "legende": "Face arrière — studio",
+      "src": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-habitacle-800.webp",
+      "srcset": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-habitacle-480.webp 480w, assets/images/g700-top-fire/jetour-g700-top-fire-ai-habitacle-800.webp 800w",
+      "alt": "Illustration du JETOUR G700 Top Fire 2027 — habitacle",
+      "type": "Intérieur",
+      "legende": "Habitacle",
       "finition": "Top Fire",
       "a_confirmer": false
     }
