@@ -1,0 +1,31 @@
+{
+  "id": "jetour-g700-top-fire",
+  "marque": "JETOUR",
+  "nom": "G700 Top Fire",
+  "annee": 2027,
+  "description_courte": "Découvrez le JETOUR G700 Top Fire, millésime 2027, chez JT GROUP à Cotonou.",
+  "image_hero": {
+    "src": "",
+    "srcset": "",
+    "srcset_mobile": "",
+    "alt": "",
+    "description_attendue": "JETOUR G700 Top Fire 2027 — visuel officiel à fournir",
+    "finition": "",
+    "a_confirmer": false
+  },
+  "ordre": 5,
+  "ordre_accueil": 5,
+  "statut": "brouillon",
+  "page_prete": false,
+  "seo_titre": "JETOUR G700 Top Fire 2027 au Bénin | JT GROUP",
+  "seo_description": "Découvrez le JETOUR G700 Top Fire 2027 chez JT GROUP, concessionnaire officiel JETOUR au Bénin. Demandez le prix, une brochure ou un essai à Cotonou.",
+  "image_partage": "",
+  "image_carte": {
+    "src": "",
+    "srcset": "",
+    "alt": ""
+  },
+  "galerie": [],
+  "couleurs_exterieur": [],
+  "couleurs_interieur": []
+}

@@ -12,7 +12,7 @@
     "finition": "",
     "description_attendue": ""
   },
-  "ordre": 6,
+  "ordre": 7,
   "statut": "publie",
   "page_prete": false,
   "seo_titre": "SOUEAST S07 neuf au Bénin, à partir de {prix} | JT GROUP",
@@ -89,7 +89,7 @@
     }
   ],
   "plaque": "assets/plaques/s07.webp",
-  "ordre_accueil": 6,
+  "ordre_accueil": 7,
   "couleurs_exterieur": [
     {
       "nom": "Noir",

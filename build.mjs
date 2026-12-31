@@ -9,7 +9,9 @@ const readJSON = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const readDir = (d) => fs.readdirSync(path.join(ROOT, d)).filter(f => f.endsWith('.json')).map(f => readJSON(path.join(ROOT, d, f)));
 
 const S = readJSON(path.join(ROOT, 'content/reglages/site.json'));
-const modeles = readDir('content/modeles').filter(m => m.statut === 'publie').sort((a, b) => a.ordre - b.ordre);
+// La fiche Top Fire reste un brouillon : visible uniquement sur sa branche d'aperçu protégée.
+const apercuTopFire = process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_GIT_COMMIT_REF === 'feature/g700-top-fire';
+const modeles = readDir('content/modeles').filter(m => m.statut === 'publie' || (apercuTopFire && m.id === 'jetour-g700-top-fire' && m.statut === 'brouillon')).sort((a, b) => a.ordre - b.ordre);
 const finitions = readDir('content/finitions').sort((a, b) => a.ordre - b.ordre);
 const finitionsDe = (id) => finitions.filter(f => f.modele === id);
 
@@ -22,8 +24,9 @@ const NB = '\u00A0';
 const nbsp = (t = '') => String(t).replace(/(\d) (\d{3})/g, '$1\u00A0$2').replace(/(\d) (ans|km|places|L|kW|Nm)\b/g, '$1\u00A0$2');
 const prix = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, NB) + NB + 'FCFA' + NB + 'TTC';
 const wa = (msg) => `${S.whatsapp_lien}?text=${encodeURIComponent(msg)}`;
-const slug = (m) => `${m.marque.toLowerCase()}-${m.nom.toLowerCase()}.html`;
+const slug = (m) => `${m.marque.toLowerCase()}-${m.nom.toLowerCase().trim().replace(/\s+/g, '-')}.html`;
 const titreModele = (m) => `${m.marque} ${m.nom}${m.annee ? ' ' + m.annee : ''}`;
+const nomFinition = (m, f) => `${m.marque} ${m.nom}${m.nom.toLowerCase().endsWith(' ' + f.libelle.toLowerCase()) ? '' : ' ' + f.libelle}`;
 const prixDepart = (m) => {
   const fs_ = finitionsDe(m.id).filter(f => f.prix_ttc);
   if (!fs_.length) return null;
@@ -471,10 +474,10 @@ function faqModele(m, fins) {
   if (prixOk.length) {
     const intro = `chez JT GROUP, concessionnaire officiel ${m.marque} au Bénin`;
     q.push([`Quel est le prix du ${nomM} au Bénin ?`, prixOk.length === 1
-      ? `Le ${nomM} ${prixOk[0].libelle} est proposé à ${prix(prixOk[0].prix_ttc)} ${intro} (prix catalogue).`
+      ? `Le ${nomFinition(m, prixOk[0])} est proposé à ${prix(prixOk[0].prix_ttc)} ${intro} (prix catalogue).`
       : `Le ${nomM} est proposé à partir de ${prix(Math.min(...prixOk.map(f => f.prix_ttc)))} ${intro}. ${prixOk.map(f => `${f.libelle} : ${prix(f.prix_ttc)}`).join(' ; ')} (prix catalogue).`]);
   }
-  if (fins.length) {
+  if (fins.length && fins.some(f => f.motorisation || f.boite || f.transmission)) {
     const lc = (t = '') => t.charAt(0).toLowerCase() + t.slice(1);
     const tech = (f) => [lc(f.motorisation), lc(f.boite), lc(f.transmission)].filter(Boolean).join(', ');
     const pl = (f) => f.places && !/places/.test(f.libelle) ? ` (${f.places} places)` : '';
@@ -544,7 +547,7 @@ function pageModele(m) {
           ${rows.some(([, fn]) => fn(f)) ? '' : (S.brouillon ? '<p class="trim-nd"><span class="chip chip-review">caractéristiques à fournir par JT GROUP</span></p>' : '')}<dl class="trim-specs">${rows.filter(([, fn]) => fn(f)).map(([k, fn]) => `<div><dt>${k}</dt><dd>${esc(nbsp(fn(f)))}</dd></div>`).join('')}</dl>
           <div class="trim-cta">
             ${btn(wa(f.whatsapp_message), 'Demander la disponibilité', 'primary', ICON.wa, true)}
-            ${btn(wa(`Bonjour JT GROUP, je souhaite réserver un essai du ${m.marque} ${m.nom} ${f.libelle}.`), 'Demander un essai', 'ghost', ICON.key, true)}
+            ${btn(wa(`Bonjour JT GROUP, je souhaite réserver un essai du ${nomFinition(m, f)}.`), 'Demander un essai', 'ghost', ICON.key, true)}
             ${f.brochure_pdf ? brochureBtn(f.brochure_pdf) : ''}
           </div>
         </article>`).join('')}
@@ -617,6 +620,7 @@ function pageModele(m) {
   <nav class="crumbs wrap" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><a href="${m.marque === 'SOUEAST' ? 'soueast.html' : 'jetour.html'}">${esc(m.marque)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(m.nom)}</span></nav>
   <section class="mhero" aria-labelledby="m-t">
     <div class="wrap mhero-head">
+      ${apercuTopFire && m.id === 'jetour-g700-top-fire' && m.statut === 'brouillon' ? '<p class="note"><strong>Aperçu de validation :</strong> photos, caractéristiques et prix à confirmer avant publication.</p>' : ''}
       <h1 id="m-t" class="h1">${esc(titre)}</h1>
       <p class="lead">${esc(m.description_courte)}</p>
       ${p ? `<p class="mhero-price"><span>À partir de</span> ${prix(p)}</p>` : ''}
@@ -642,10 +646,10 @@ function pageModele(m) {
   const offres = fins.filter(f => f.prix_ttc && f.prix_approuve);
   const ld = ldScript(
     { '@type': 'Car', name: `${m.marque} ${m.nom}`, brand: { '@type': 'Brand', name: m.marque }, model: m.nom, url: `${S.domaine}/${file}`,
-      description: m.description_courte, image: `${S.domaine}/${String(m.image_partage || m.image_hero.src).replace(/^\//, '')}`,
+      description: m.description_courte, ...(m.image_partage || m.image_hero.src ? { image: `${S.domaine}/${String(m.image_partage || m.image_hero.src).replace(/^\//, '')}` } : {}),
       itemCondition: 'https://schema.org/NewCondition', ...(m.annee ? { modelDate: String(m.annee) } : {}),
       ...(offres.length ? { offers: offres.length === 1
-        ? { '@type': 'Offer', name: `${titre} ${offres[0].libelle}`, price: offres[0].prix_ttc, priceCurrency: 'XOF', url: `${S.domaine}/${file}`, seller: { '@id': `${S.domaine}/#dealer` } }
+        ? { '@type': 'Offer', name: m.nom.toLowerCase().endsWith(' ' + offres[0].libelle.toLowerCase()) ? titre : `${titre} ${offres[0].libelle}`, price: offres[0].prix_ttc, priceCurrency: 'XOF', url: `${S.domaine}/${file}`, seller: { '@id': `${S.domaine}/#dealer` } }
         : { '@type': 'AggregateOffer', lowPrice: Math.min(...offres.map(f => f.prix_ttc)), highPrice: Math.max(...offres.map(f => f.prix_ttc)), offerCount: offres.length, priceCurrency: 'XOF', url: `${S.domaine}/${file}`, seller: { '@id': `${S.domaine}/#dealer` } } } : {}) },
     dealerLD(),
     crumbs([['Accueil', ''], [m.marque, gamme], [`${m.marque} ${m.nom}`, file]]),

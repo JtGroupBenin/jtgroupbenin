@@ -880,6 +880,10 @@
     {
       "source": "/soueast",
       "destination": "/soueast.html"
+    },
+    {
+      "source": "/jetour-g700-top-fire",
+      "destination": "/jetour-g700-top-fire.html"
     }
   ]
 }

@@ -12,7 +12,7 @@
     "finition": "",
     "description_attendue": ""
   },
-  "ordre": 5,
+  "ordre": 6,
   "statut": "publie",
   "page_prete": false,
   "seo_titre": "SOUEAST S06 neuf au Bénin, à partir de {prix} | JT GROUP",
@@ -75,7 +75,7 @@
     }
   ],
   "plaque": "assets/plaques/s06.webp",
-  "ordre_accueil": 5,
+  "ordre_accueil": 6,
   "couleurs_exterieur": [
     {
       "nom": "Noir",
