@@ -79,6 +79,7 @@ collections:
       - { name: ordre, label: "Ordre d’affichage", widget: number }
       - { name: statut, label: "Statut de publication", widget: select, options: [{label: Publié, value: publie}, {label: Brouillon, value: brouillon}] }
       - { name: page_prete, label: "Fiche détaillée prête", widget: boolean, default: false }
+      - { name: note_caracteristiques, label: "Note relative aux caractéristiques", widget: text, required: false }
       - { name: seo_titre, label: "Titre de page (SEO)", widget: string, hint: "{prix} est remplacé automatiquement par le prix « À partir de » approuvé." }
       - { name: seo_description, label: "Méta-description", widget: text, hint: "150 à 160 caractères conseillés. {prix} est remplacé automatiquement." }
       - { name: image_partage, label: "Image de partage (1200×630)", widget: image, required: false }
@@ -104,7 +105,20 @@ collections:
       - { name: transmission, label: Transmission, widget: string }
       - { name: modes_conduite, label: "Modes de conduite", widget: string }
       - { name: configuration_sieges, label: "Configuration des sièges", widget: string, required: false }
-      - { name: prix_ttc, label: "Prix catalogue TTC (FCFA)", widget: number, value_type: int }
+      - name: caracteristiques_detaillees
+        label: "Caractéristiques techniques détaillées"
+        widget: list
+        required: false
+        summary: "{{fields.titre}}"
+        fields:
+          - { name: titre, label: "Rubrique", widget: string }
+          - name: donnees
+            label: "Données"
+            widget: list
+            fields:
+              - { name: libelle, label: "Caractéristique", widget: string }
+              - { name: valeur, label: "Valeur", widget: string }
+      - { name: prix_ttc, label: "Prix catalogue TTC (FCFA)", widget: number, value_type: int, required: false }
       - { name: prix_approuve, label: "Prix approuvé", widget: boolean, default: false }
       - { name: promo_prix_ttc, label: "Prix promotionnel TTC (FCFA)", widget: number, value_type: int, required: false }
       - { name: promo_debut, label: "Début de la promotion", widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false }

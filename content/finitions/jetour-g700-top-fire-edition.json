@@ -2,14 +2,14 @@
   "id": "jetour-g700-top-fire-edition",
   "modele": "jetour-g700-top-fire",
   "nom": "Top Fire",
-  "places": null,
+  "places": 5,
   "libelle": "Top Fire",
   "ordre": 1,
-  "motorisation": "",
-  "boite": "",
-  "transmission": "",
-  "modes_conduite": "",
-  "configuration_sieges": "",
+  "motorisation": "Hybride rechargeable 2,0 L turbo + 2 moteurs électriques, 665 kW, 1 135 Nm",
+  "boite": "Boîte hybride DHT à 2 rapports",
+  "transmission": "Transmission intégrale électrique (2 moteurs)",
+  "modes_conduite": "Modes S/E/N, gamme courte 4×4 et mode rampement",
+  "configuration_sieges": "Configuration des sièges 2+3",
   "prix_ttc": null,
   "prix_approuve": false,
   "promo_prix_ttc": null,
@@ -20,5 +20,217 @@
   "galerie_exterieur": [],
   "galerie_interieur": [],
   "brochure_pdf": "",
-  "whatsapp_message": "Bonjour JT GROUP, je souhaite connaître la disponibilité du JETOUR G700 Top Fire 2027."
+  "whatsapp_message": "Bonjour JT GROUP, je souhaite connaître la disponibilité du JETOUR G700 Top Fire 2027.",
+  "caracteristiques_detaillees": [
+    {
+      "titre": "Motorisation et performances",
+      "donnees": [
+        {
+          "libelle": "Type",
+          "valeur": "Hybride rechargeable (PHEV), essence 2,0 L turbo + 2 moteurs électriques"
+        },
+        {
+          "libelle": "Puissance cumulée",
+          "valeur": "665 kW (904 ch)"
+        },
+        {
+          "libelle": "Couple cumulé",
+          "valeur": "1 135 Nm"
+        },
+        {
+          "libelle": "Accélération 0–100 km/h",
+          "valeur": "5,4 s"
+        },
+        {
+          "libelle": "Vitesse maximale",
+          "valeur": "176 km/h"
+        },
+        {
+          "libelle": "Moteur thermique",
+          "valeur": "1 997 cm³, 155 kW (211 ch), 340 Nm"
+        },
+        {
+          "libelle": "Moteurs électriques",
+          "valeur": "510 kW (694 ch) au total, 795 Nm"
+        },
+        {
+          "libelle": "Consommation mixte",
+          "valeur": "1,82 L/100 km (cycle NEDC constructeur)"
+        },
+        {
+          "libelle": "Consommation batterie déchargée",
+          "valeur": "8,2 L/100 km (cycle NEDC constructeur)"
+        }
+      ]
+    },
+    {
+      "titre": "Batterie et recharge",
+      "donnees": [
+        {
+          "libelle": "Batterie",
+          "valeur": "LFP, 34,13 kWh, refroidissement liquide"
+        },
+        {
+          "libelle": "Architecture électrique",
+          "valeur": "800 V"
+        },
+        {
+          "libelle": "Recharge rapide DC",
+          "valeur": "Jusqu’à 170 kW"
+        },
+        {
+          "libelle": "Temps de recharge rapide",
+          "valeur": "Environ 10 min (30–80 %, à 25 °C)"
+        },
+        {
+          "libelle": "Temps de recharge lente",
+          "valeur": "Environ 4 h 50 min (20–100 %, à 25 °C)"
+        },
+        {
+          "libelle": "Alimentation externe (V2L)",
+          "valeur": "6,6 kW"
+        }
+      ]
+    },
+    {
+      "titre": "Dimensions et franchissement",
+      "donnees": [
+        {
+          "libelle": "Longueur × largeur × hauteur",
+          "valeur": "5 272 × 2 150 × 2 043 mm"
+        },
+        {
+          "libelle": "Empattement",
+          "valeur": "2 870 mm"
+        },
+        {
+          "libelle": "Garde au sol minimale",
+          "valeur": "230 mm"
+        },
+        {
+          "libelle": "Passage de gué maximal",
+          "valeur": "950 mm"
+        },
+        {
+          "libelle": "Angles d’attaque et de franchissement",
+          "valeur": "35° / 24°"
+        },
+        {
+          "libelle": "Angle de fuite",
+          "valeur": "29° sans attelage / 19° avec attelage"
+        },
+        {
+          "libelle": "Pente maximale",
+          "valeur": "37,2° (76 %)"
+        },
+        {
+          "libelle": "Rayon de braquage minimal",
+          "valeur": "5,9 m"
+        },
+        {
+          "libelle": "Capacité de remorquage maximale",
+          "valeur": "2 500 kg (avec attelage compatible)"
+        }
+      ]
+    },
+    {
+      "titre": "Équipements tout-terrain Top Fire",
+      "donnees": [
+        {
+          "libelle": "Structure",
+          "valeur": "Châssis séparé et suspensions indépendantes à double triangulation avant et arrière"
+        },
+        {
+          "libelle": "Amortisseurs",
+          "valeur": "Amortisseurs à azote, réglage de compression à 8 positions"
+        },
+        {
+          "libelle": "Différentiels",
+          "valeur": "Blocages de différentiels avant et arrière, blocage central électronique virtuel"
+        },
+        {
+          "libelle": "Conduite hors route",
+          "valeur": "Gamme courte, mode rampement, rotation type char et capteurs de passage de gué"
+        },
+        {
+          "libelle": "Pneumatiques",
+          "valeur": "305/55 R20 tout-terrain, jantes spécifiques Top Fire"
+        },
+        {
+          "libelle": "Protection et style",
+          "valeur": "Capot ventilé, ailes élargies, pare-chocs arrière renforcé, plate-forme de toit et marchepieds"
+        }
+      ]
+    },
+    {
+      "titre": "Sécurité et aides à la conduite",
+      "donnees": [
+        {
+          "libelle": "Caméras",
+          "valeur": "Vision panoramique 360° et châssis transparent"
+        },
+        {
+          "libelle": "Stationnement",
+          "valeur": "Radars avant et arrière (4 chacun), assistance au stationnement"
+        },
+        {
+          "libelle": "Surveillance",
+          "valeur": "Détection des angles morts, aide au changement de voie et alerte de collision arrière"
+        },
+        {
+          "libelle": "Aides en pente",
+          "valeur": "Aide au démarrage en côte et contrôle de descente"
+        },
+        {
+          "libelle": "Freinage et stabilité",
+          "valeur": "ABS, aide au freinage, antipatinage et contrôle de stabilité"
+        },
+        {
+          "libelle": "Protection",
+          "valeur": "Airbags frontaux, latéraux avant et rideaux, contrôle de pression des pneus"
+        },
+        {
+          "libelle": "Alerte",
+          "valeur": "Avertissement d’ouverture de porte et de ceinture non bouclée"
+        }
+      ]
+    },
+    {
+      "titre": "Habitacle et connectivité",
+      "donnees": [
+        {
+          "libelle": "Places et sellerie",
+          "valeur": "5 places (2+3), sellerie en cuir synthétique"
+        },
+        {
+          "libelle": "Écran",
+          "valeur": "Combiné LCD panoramique de 35,4 pouces"
+        },
+        {
+          "libelle": "Connectivité",
+          "valeur": "Apple CarPlay, Android Auto, USB-A / USB-C"
+        },
+        {
+          "libelle": "Sièges avant",
+          "valeur": "Réglages électriques, soutien lombaire, ventilation et mémoire"
+        },
+        {
+          "libelle": "Sièges arrière",
+          "valeur": "Dossiers inclinables manuellement et ventilation"
+        },
+        {
+          "libelle": "Climatisation",
+          "valeur": "Automatique, réglage différencié de température et filtre CN95"
+        },
+        {
+          "libelle": "Confort",
+          "valeur": "Toit ouvrant panoramique, hayon électrique, démarrage sans clé"
+        },
+        {
+          "libelle": "Prises",
+          "valeur": "Alimentation 220 V et prise 12 V dans le coffre"
+        }
+      ]
+    }
+  ]
 }

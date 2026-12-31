@@ -3,7 +3,7 @@
   "marque": "JETOUR",
   "nom": "G700 Top Fire",
   "annee": 2027,
-  "description_courte": "Découvrez le JETOUR G700 Top Fire, millésime 2027, chez JT GROUP à Cotonou.",
+  "description_courte": "Le SUV tout-terrain hybride rechargeable personnalisé en usine : 904 ch, transmission intégrale électrique et équipements Top Fire conçus pour l’aventure.",
   "image_hero": {
     "src": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-hero-941.webp",
     "srcset": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-hero-640.webp 640w, assets/images/g700-top-fire/jetour-g700-top-fire-ai-hero-941.webp 941w",
@@ -16,9 +16,9 @@
   "ordre": 5,
   "ordre_accueil": 5,
   "statut": "brouillon",
-  "page_prete": false,
+  "page_prete": true,
   "seo_titre": "JETOUR G700 Top Fire 2027 au Bénin | JT GROUP",
-  "seo_description": "Découvrez le JETOUR G700 Top Fire 2027 chez JT GROUP, concessionnaire officiel JETOUR au Bénin. Demandez le prix, une brochure ou un essai à Cotonou.",
+  "seo_description": "Découvrez le JETOUR G700 Top Fire 2027, SUV hybride rechargeable 904 ch, 4×4, 5 places. JT GROUP, concessionnaire officiel JETOUR à Cotonou.",
   "image_partage": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-partage.jpg",
   "image_carte": {
     "src": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-carte-800.webp",
@@ -81,6 +81,38 @@
       "a_confirmer": false
     }
   ],
-  "couleurs_exterieur": [],
-  "couleurs_interieur": []
+  "couleurs_exterieur": [
+    {
+      "nom": "Bleu Horizon",
+      "teinte": "#28567A",
+      "mat": false
+    },
+    {
+      "nom": "Blanc Himalaya",
+      "teinte": "#EAE8E4",
+      "mat": false
+    },
+    {
+      "nom": "Gris Toundra",
+      "teinte": "#55595A",
+      "mat": false
+    }
+  ],
+  "couleurs_interieur": [
+    {
+      "nom": "Orange et noir",
+      "teintes": [
+        "#B95B26",
+        "#171717"
+      ]
+    },
+    {
+      "nom": "Noir et rouge",
+      "teintes": [
+        "#181818",
+        "#9D262B"
+      ]
+    }
+  ],
+  "note_caracteristiques": "Données constructeur de la configuration Comfort (documentation UAE, à titre indicatif pour le Bénin). Les performances de recharge, de consommation et de franchissement dépendent des conditions d’utilisation. Confirmez les équipements et la disponibilité auprès de JT GROUP."
 }

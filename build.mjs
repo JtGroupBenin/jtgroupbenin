@@ -563,6 +563,21 @@ function pageModele(m) {
     </div>
   </section>`;
 
+  const fichesDetaillees = fins.filter(f => (f.caracteristiques_detaillees || []).length);
+  const specifications = fichesDetaillees.length ? `
+  <section class="sec tech" id="caracteristiques" aria-labelledby="tech-t">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="tech-t" class="h2">Caractéristiques techniques</h2></div>
+      ${fichesDetaillees.map(f => `
+      ${fichesDetaillees.length > 1 ? `<h3 class="h3 tech-trim">${esc(f.libelle)}</h3>` : ''}
+      <div class="tech-grid">${f.caracteristiques_detaillees.map(g => `<article class="tech-card">
+        <h3 class="h3 tech-title">${esc(g.titre)}</h3>
+        <dl class="tech-list">${g.donnees.map(d => `<div><dt>${esc(d.libelle)}</dt><dd>${esc(nbsp(d.valeur))}</dd></div>`).join('')}</dl>
+      </article>`).join('')}</div>`).join('')}
+      ${m.note_caracteristiques ? `<p class="note">${esc(nbsp(m.note_caracteristiques))}</p>` : ''}
+    </div>
+  </section>` : '';
+
   // Galerie : chaque image est rattachée à sa finition
   const imgs = [
     ...fins.flatMap(f => [
@@ -621,12 +636,13 @@ function pageModele(m) {
   <nav class="crumbs wrap" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><a href="${m.marque === 'SOUEAST' ? 'soueast.html' : 'jetour.html'}">${esc(m.marque)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(m.nom)}</span></nav>
   <section class="mhero" aria-labelledby="m-t">
     <div class="wrap mhero-head">
-      ${apercuTopFire && m.id === 'jetour-g700-top-fire' && m.statut === 'brouillon' ? '<p class="note"><strong>Aperçu de validation :</strong> caractéristiques et prix à confirmer avant publication.</p>' : ''}
+      ${apercuTopFire && m.id === 'jetour-g700-top-fire' && m.statut === 'brouillon' ? `<p class="note"><strong>Aperçu de validation :</strong> ${m.page_prete ? 'fiche prête à relire avant publication.' : 'caractéristiques et prix à confirmer avant publication.'}</p>` : ''}
       <h1 id="m-t" class="h1">${esc(titre)}</h1>
       <p class="lead">${esc(m.description_courte)}</p>
       ${p ? `<p class="mhero-price"><span>À partir de</span> ${prix(p)}</p>` : ''}
       <div class="btn-row">
         ${fins.length ? btn('#finitions', 'Voir les finitions', 'primary') : btn(wa(infoMsg), 'Demander la disponibilité', 'primary', ICON.wa, true)}
+        ${fichesDetaillees.length ? btn('#caracteristiques', 'Caractéristiques techniques', 'ghost') : ''}
         ${brochures.length === 1 ? brochureBtn(brochures[0]) : ''}
       </div>
     </div>
@@ -638,6 +654,7 @@ function pageModele(m) {
   ${gallery}
   ${couleurs}
   ${trims}
+  ${specifications}
   ${faq.html}
   ${blocGarantie()}
   ${blocShowroom()}
