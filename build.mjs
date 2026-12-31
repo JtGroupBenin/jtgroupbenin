@@ -411,7 +411,11 @@ function pageContact() {
 }
 
 function pageLegal() {
-  const L = S.legal || {};
+  const L = { ...(S.legal || {}) };
+  // La mention de l’hébergeur suit la plateforme du build, y compris en cas de retour Netlify.
+  if (process.env.VERCEL === '1' || process.env.VERCEL_ENV) {
+    L.hebergeur = L.hebergeur_vercel || 'Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis – vercel.com. Nom de domaine enregistré auprès de Squarespace Domains.';
+  }
   const v = (k, label) => L[k] ? esc(L[k]) : `<span class="todo">${label} à compléter</span>`;
   const body = `
   <section class="page-head">
