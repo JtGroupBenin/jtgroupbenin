@@ -2,6 +2,16 @@
   "brouillon": false,
   "google_analytics": "G-12PC8MFVGW",
   "google_verification": "e_oJ2k7UXrHgXU5SFn-UhxLCLtHi1ndGBnOpmu2-P30",
+  "meta_verification": [
+    {
+      "name": "business-profile-verification",
+      "content": "taKaycECyuWZ3ukwRPDDPfNa990_jaYC9ZbZqdAbgJ4"
+    },
+    {
+      "name": "apple-domain-verification",
+      "content": "hDasxKuON4TGDjKI"
+    }
+  ],
   "logo_jetour_blanc": "assets/logos/jetour-blanc.png",
   "logo_jtgroup_blanc": "assets/logos/jtgroup-blanc.png",
   "logo_soueast_blanc": "assets/logos/soueast-blanc.png",
@@ -11,7 +21,7 @@
     "directeur_publication": "Tarek El Baset",
     "contact_tel_lien": "tel:+2290196630000",
     "forme_capital": "Société à responsabilité limitée (SARL) au capital de 10 000 000 FCFA",
-    "hebergeur": "Netlify, Inc., 101 2nd Street, Suite 575, San Francisco, CA 94105, États-Unis – www.netlify.com. Nom de domaine enregistré auprès de Squarespace Domains.",
+    "hebergeur": "Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis – vercel.com. Nom de domaine enregistré auprès de Squarespace Domains.",
     "siege": "Maison SCI COOP Partenaires Maison, Placodji-Kpodji, 5ᵉ arrondissement, Cotonou, Littoral, Bénin",
     "contact_nom": "Tarek El Baset",
     "raison_sociale": "JT GROUP",
@@ -65,15 +75,5 @@
   "showroom_ouverture": "Ouverture en Décembre 2026",
   "showroom_image": "/assets/images/showroom/showroom-jt-group-jetour-soueast-avenue-clozel-cotonou-800.webp",
   "showroom_srcset": "/assets/images/showroom/showroom-jt-group-jetour-soueast-avenue-clozel-cotonou-480.webp 480w, /assets/images/showroom/showroom-jt-group-jetour-soueast-avenue-clozel-cotonou-800.webp 800w, /assets/images/showroom/showroom-jt-group-jetour-soueast-avenue-clozel-cotonou-1200.webp 1200w",
-  "apres_vente_image": "",
-  "meta_verification": [
-    {
-      "name": "business-profile-verification",
-      "content": "taKaycECyuWZ3ukwRPDDPfNa990_jaYC9ZbZqdAbgJ4"
-    },
-    {
-      "name": "apple-domain-verification",
-      "content": "hDasxKuON4TGDjKI"
-    }
-  ]
+  "apres_vente_image": ""
 }
