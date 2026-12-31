@@ -423,3 +423,7 @@ button { font: inherit; color: inherit; }
 .faq-i p { color: var(--text-2); font-size: var(--t-sm); line-height: 1.6; padding: 0 0 1.25rem; max-width: 70ch; }
 .faq-i a { color: var(--text); text-underline-offset: 3px; }
 .faq-i a[href^="tel:"], .faq-i a[href*="wa.me"] { white-space: nowrap; }
+
+/* Top Fire : ne pas couper les visuels officiels du véhicule. */
+.media.topfire-media { object-fit: contain; }
+.acc-i[data-modele="topfire"].is-open .acc-media img { object-fit: contain; }

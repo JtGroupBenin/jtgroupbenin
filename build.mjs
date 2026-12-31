@@ -192,7 +192,7 @@ function carteModele(m, i) {
   const p = prixDepart(m);
   return `<li class="mcard">
     <a href="${slug(m)}" class="mcard-link" aria-label="Découvrir le ${esc(titreModele(m))}">
-      ${media(m.image_carte && m.image_carte.src ? m.image_carte : m.image_hero, { ratio: '4/3', sizes: '(min-width: 1100px) 25vw, (min-width: 600px) 50vw, 100vw' })}
+      ${media(m.image_carte && m.image_carte.src ? m.image_carte : m.image_hero, { ratio: '4/3', sizes: '(min-width: 1100px) 25vw, (min-width: 600px) 50vw, 100vw', cls: m.id === 'jetour-g700-top-fire' ? 'topfire-media' : '' })}
       <div class="mcard-body">
         <h3 class="mcard-name"><span class="mcard-brand">${esc(m.marque)}</span> ${esc(m.nom)}</h3>
         <p class="mcard-desc">${esc(m.description_courte)}</p>
@@ -254,7 +254,7 @@ function panneauAccueil(m, i) {
     ? `<ul class="acc-trims">${fins.map(f => `<li><span class="acc-trim">${esc(f.libelle)}</span>${f.prix_ttc && f.prix_approuve ? `<span class="acc-prix">${prix(f.prix_ttc)}</span>` : `<span class="acc-prix acc-prix-nd">Prix sur demande${S.brouillon ? ' <span class="chip chip-review">prix à fournir</span>' : ''}</span>`}</li>`).join('')}</ul>`
     : `<p class="acc-trims acc-nd">Finitions et prix sur demande${S.brouillon ? ' <span class="chip chip-review">à fournir par JT GROUP</span>' : ''}</p>`;
   const msg = fins.length === 1 && fins[0].whatsapp_message ? fins[0].whatsapp_message : `Bonjour JT GROUP, je souhaite connaître la disponibilité du ${titre}.`;
-  return `<li class="acc-i${open ? ' is-open' : ''}" data-brand="${esc(m.marque.toLowerCase())}">
+  return `<li class="acc-i${open ? ' is-open' : ''}" data-brand="${esc(m.marque.toLowerCase())}"${m.id === 'jetour-g700-top-fire' ? ' data-modele="topfire"' : ''}>
       ${pic}
       <button type="button" class="acc-b" aria-expanded="${open}" aria-controls="${id}"><span class="sr-only">${esc(titre)}</span>${plaque('acc-b-plaque')}<span class="acc-b-brand" aria-hidden="true">${esc(m.marque)}</span></button>
       <div class="acc-p" id="${id}" role="region" aria-label="${esc(titre)}">
@@ -586,7 +586,7 @@ function pageModele(m) {
       ${['Extérieur', 'Intérieur'].filter(type => imgs.some(i => i.type === type)).map(type => `
       <h3 class="gal-sub">${type}</h3>
       <ul class="gal">${imgs.filter(i => i.type === type).map(i => `<li class="gal-i" data-trim="${i.f ? i.f.id : 'all'}">
-        <figure>${media(i, { ratio: '3/2', sizes: '(min-width: 960px) 33vw, (min-width: 600px) 50vw, 100vw' })}
+        <figure>${media(i, { ratio: '3/2', sizes: '(min-width: 960px) 33vw, (min-width: 600px) 50vw, 100vw', cls: m.id === 'jetour-g700-top-fire' ? 'topfire-media' : '' })}
         <figcaption>${i.f ? `<span class="chip">${esc(i.f.libelle)}</span> ` : (i.finition ? `<span class="chip">${esc(i.finition)}</span> ` : '')}${i.legende ? esc(i.legende) : type}${S.brouillon && i.a_confirmer ? ` <span class="chip chip-review">${i.note_apercu ? esc(i.note_apercu) : (i.f ? 'finition' : 'modèle') + ' à confirmer'}</span>` : ''}</figcaption></figure></li>`).join('')}</ul>`).join('')}
     </div>
   </section>` : '';
@@ -620,7 +620,7 @@ function pageModele(m) {
   <nav class="crumbs wrap" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><a href="${m.marque === 'SOUEAST' ? 'soueast.html' : 'jetour.html'}">${esc(m.marque)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(m.nom)}</span></nav>
   <section class="mhero" aria-labelledby="m-t">
     <div class="wrap mhero-head">
-      ${apercuTopFire && m.id === 'jetour-g700-top-fire' && m.statut === 'brouillon' ? '<p class="note"><strong>Aperçu de validation :</strong> photos, caractéristiques et prix à confirmer avant publication.</p>' : ''}
+      ${apercuTopFire && m.id === 'jetour-g700-top-fire' && m.statut === 'brouillon' ? '<p class="note"><strong>Aperçu de validation :</strong> caractéristiques et prix à confirmer avant publication.</p>' : ''}
       <h1 id="m-t" class="h1">${esc(titre)}</h1>
       <p class="lead">${esc(m.description_courte)}</p>
       ${p ? `<p class="mhero-price"><span>À partir de</span> ${prix(p)}</p>` : ''}
