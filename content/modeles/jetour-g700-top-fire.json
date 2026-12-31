@@ -3,7 +3,7 @@
   "marque": "JETOUR",
   "nom": "G700 Top Fire",
   "annee": 2027,
-  "description_courte": "Le SUV tout-terrain hybride rechargeable personnalisé en usine : 904 ch, transmission intégrale électrique et équipements Top Fire conçus pour l’aventure.",
+  "description_courte": "Le SUV tout-terrain hybride rechargeable personnalisé en usine : 904 ch, châssis Top Fire dédié, amortisseurs à azote réglables et équipements d’expédition.",
   "image_hero": {
     "src": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-hero-941.webp",
     "srcset": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-hero-640.webp 640w, assets/images/g700-top-fire/jetour-g700-top-fire-ai-hero-941.webp 941w",
@@ -114,5 +114,52 @@
       ]
     }
   ],
-  "note_caracteristiques": "Données constructeur de la configuration Comfort (documentation UAE, à titre indicatif pour le Bénin). Les performances de recharge, de consommation et de franchissement dépendent des conditions d’utilisation. Confirmez les équipements et la disponibilité auprès de JT GROUP."
+  "note_caracteristiques": "Données constructeur de la configuration Comfort (documentation UAE, à titre indicatif pour le Bénin). Les performances de recharge, de consommation et de franchissement dépendent des conditions d’utilisation. Confirmez les équipements et la disponibilité auprès de JT GROUP.",
+  "points_forts_titre": "Préparé en usine pour l’expédition",
+  "points_forts_intro": "Le G700 Top Fire ne se distingue pas seulement par son allure. JETOUR a conçu une préparation tout-terrain dédiée, combinant une carrosserie spécifique, des équipements d’expédition et un châssis optimisé pour le franchissement.",
+  "points_forts": [
+    {
+      "titre": "Design d’expédition Top Fire",
+      "texte": "Une livrée exclusive, des élargisseurs d’ailes et une silhouette élargie affirment son caractère tout-terrain."
+    },
+    {
+      "titre": "Capot ventilé et calandre spécifique",
+      "texte": "Des ouïes d’évacuation agrandies favorisent le refroidissement du compartiment moteur. La calandre prévoit un espace pour des accessoires d’éclairage."
+    },
+    {
+      "titre": "Protection et marchepieds",
+      "texte": "Pare-chocs arrière métallique renforcé, pensé pour la protection et l’intégration d’accessoires de remorquage, avec marchepieds en aluminium."
+    },
+    {
+      "titre": "Galerie de toit modulaire",
+      "valeur": "300 kg / 100 kg",
+      "precision": "Charge statique / dynamique annoncée",
+      "texte": "Structure monobloc emboutie et traverses amovibles, prête à recevoir des accessoires d’expédition compatibles."
+    },
+    {
+      "titre": "Jantes forgées et pneus ATLAS AT",
+      "valeur": "305/55 R20",
+      "precision": "Pneus tout-terrain",
+      "texte": "Jantes forgées en aluminium 6061, annoncées 20 % plus légères que des jantes moulées traditionnelles, associées aux pneumatiques ATLAS AT."
+    },
+    {
+      "titre": "Amortisseurs à azote K-MAN",
+      "valeur": "8 positions",
+      "precision": "Réglage de la compression",
+      "texte": "Corps de 3 pouces, tiges de 25 mm, double étanchéité et technologie NVS pour adapter l’amortissement aux parcours routiers et hors route."
+    },
+    {
+      "titre": "Châssis dédié Top Fire",
+      "valeur": "+55,6 mm / +94 mm",
+      "precision": "Relèvement / élargissement des voies annoncés",
+      "texte": "La préparation Top Fire associe une garde au sol rehaussée et des voies élargies pour améliorer le franchissement et la stabilité."
+    },
+    {
+      "titre": "Franchissement avancé",
+      "valeur": "950 mm",
+      "precision": "Profondeur de gué maximale annoncée",
+      "texte": "Blocages de différentiels avant et arrière, blocage central électronique virtuel, gamme courte 4×4, mode rampement et rotation sur place de type char."
+    }
+  ],
+  "points_forts_note": "Valeurs et équipements annoncés par JETOUR dans sa documentation Top Fire. Charges de toit, franchissement et remorquage soumis aux limites et conditions du constructeur. Les accessoires illustrés ne sont pas nécessairement inclus ; équipements et disponibilité selon la configuration destinée au Bénin."
 }

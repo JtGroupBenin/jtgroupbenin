@@ -76,6 +76,19 @@ collections:
           - { name: nom, label: Nom, widget: string }
           - { name: teintes, label: "Teintes (1 ou 2 codes couleur)", widget: list, required: false, field: { name: teinte, label: Teinte, widget: color } }
       - { name: garantie_batterie, label: "Garantie batterie (hybrides)", widget: string, required: false }
+      - { name: points_forts_titre, label: "Titre de la section points forts", widget: string, required: false }
+      - { name: points_forts_intro, label: "Introduction des points forts", widget: text, required: false }
+      - name: points_forts
+        label: "Points forts et équipements distinctifs"
+        widget: list
+        required: false
+        summary: "{{fields.titre}}"
+        fields:
+          - { name: titre, label: "Titre", widget: string }
+          - { name: valeur, label: "Chiffre clé (facultatif)", widget: string, required: false }
+          - { name: precision, label: "Précision du chiffre clé", widget: string, required: false }
+          - { name: texte, label: "Description", widget: text }
+      - { name: points_forts_note, label: "Mention relative aux points forts", widget: text, required: false }
       - { name: ordre, label: "Ordre d’affichage", widget: number }
       - { name: statut, label: "Statut de publication", widget: select, options: [{label: Publié, value: publie}, {label: Brouillon, value: brouillon}] }
       - { name: page_prete, label: "Fiche détaillée prête", widget: boolean, default: false }

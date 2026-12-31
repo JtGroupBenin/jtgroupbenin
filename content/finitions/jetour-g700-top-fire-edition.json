@@ -141,8 +141,12 @@
           "valeur": "Châssis séparé et suspensions indépendantes à double triangulation avant et arrière"
         },
         {
+          "libelle": "Préparation du châssis",
+          "valeur": "Relèvement annoncé de 55,6 mm et élargissement des voies de 94 mm"
+        },
+        {
           "libelle": "Amortisseurs",
-          "valeur": "Amortisseurs à azote, réglage de compression à 8 positions"
+          "valeur": "K-MAN à azote, corps de 3 pouces, tiges de 25 mm, réglage en compression à 8 positions, technologie NVS"
         },
         {
           "libelle": "Différentiels",
@@ -153,12 +157,20 @@
           "valeur": "Gamme courte, mode rampement, rotation type char et capteurs de passage de gué"
         },
         {
-          "libelle": "Pneumatiques",
-          "valeur": "305/55 R20 tout-terrain, jantes spécifiques Top Fire"
+          "libelle": "Refroidissement",
+          "valeur": "Capot ventilé et double ventilateur tout-terrain"
+        },
+        {
+          "libelle": "Jantes et pneumatiques",
+          "valeur": "Jantes forgées en aluminium 6061, pneumatiques ATLAS AT 305/55 R20"
+        },
+        {
+          "libelle": "Équipement de toit",
+          "valeur": "Galerie monobloc modulable avec traverses amovibles ; charge annoncée 300 kg statique / 100 kg dynamique"
         },
         {
           "libelle": "Protection et style",
-          "valeur": "Capot ventilé, ailes élargies, pare-chocs arrière renforcé, plate-forme de toit et marchepieds"
+          "valeur": "Livrée Top Fire, ailes élargies, pare-chocs arrière métallique renforcé et marchepieds en aluminium"
         }
       ]
     },

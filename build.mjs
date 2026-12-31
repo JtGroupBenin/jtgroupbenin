@@ -563,6 +563,25 @@ function pageModele(m) {
     </div>
   </section>`;
 
+  const pointsForts = (m.points_forts || []).filter(p => p.titre && p.texte);
+  const highlights = pointsForts.length ? `
+  <section class="sec model-highlights" id="points-forts" aria-labelledby="highlights-t">
+    <div class="wrap">
+      <div class="highlights-head">
+        <h2 id="highlights-t" class="h2">${esc(m.points_forts_titre || 'Points forts')}</h2>
+        ${m.points_forts_intro ? `<p class="highlights-intro">${esc(nbsp(m.points_forts_intro))}</p>` : ''}
+      </div>
+      <ul class="highlights-grid">
+        ${pointsForts.map(p => `<li class="highlight-card">
+          <h3 class="h3">${esc(p.titre)}</h3>
+          ${p.valeur ? `<div class="highlight-stat"><strong>${esc(nbsp(p.valeur))}</strong>${p.precision ? `<span>${esc(p.precision)}</span>` : ''}</div>` : ''}
+          <p>${esc(nbsp(p.texte))}</p>
+        </li>`).join('')}
+      </ul>
+      ${m.points_forts_note ? `<p class="note">${esc(nbsp(m.points_forts_note))}</p>` : ''}
+    </div>
+  </section>` : '';
+
   const fichesDetaillees = fins.filter(f => (f.caracteristiques_detaillees || []).length);
   const specifications = fichesDetaillees.length ? `
   <section class="sec tech" id="caracteristiques" aria-labelledby="tech-t">
@@ -651,6 +670,7 @@ function pageModele(m) {
     </div>
     <div class="wrap">${keyFacts}${batterie}</div>
   </section>
+  ${highlights}
   ${gallery}
   ${couleurs}
   ${trims}
