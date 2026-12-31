@@ -9,7 +9,7 @@ const readJSON = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const readDir = (d) => fs.readdirSync(path.join(ROOT, d)).filter(f => f.endsWith('.json')).map(f => readJSON(path.join(ROOT, d, f)));
 
 const S = readJSON(path.join(ROOT, 'content/reglages/site.json'));
-// La fiche Top Fire reste un brouillon : visible uniquement sur sa branche d'aperçu protégée.
+// La fiche TopFire reste un brouillon : visible uniquement sur sa branche d'aperçu protégée.
 const apercuTopFire = process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_GIT_COMMIT_REF === 'feature/g700-top-fire';
 const modeles = readDir('content/modeles').filter(m => m.statut === 'publie' || (apercuTopFire && m.id === 'jetour-g700-top-fire' && m.statut === 'brouillon')).sort((a, b) => a.ordre - b.ordre);
 const finitions = readDir('content/finitions').sort((a, b) => a.ordre - b.ordre);
@@ -24,7 +24,7 @@ const NB = '\u00A0';
 const nbsp = (t = '') => String(t).replace(/(\d) (\d{3})/g, '$1\u00A0$2').replace(/(\d) (ans|km|places|L|kW|Nm)\b/g, '$1\u00A0$2');
 const prix = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, NB) + NB + 'FCFA' + NB + 'TTC';
 const wa = (msg) => `${S.whatsapp_lien}?text=${encodeURIComponent(msg)}`;
-const slug = (m) => `${m.marque.toLowerCase()}-${m.nom.toLowerCase().trim().replace(/\s+/g, '-')}.html`;
+const slug = (m) => m.id === 'jetour-g700-top-fire' ? 'jetour-g700-top-fire.html' : `${m.marque.toLowerCase()}-${m.nom.toLowerCase().trim().replace(/\s+/g, '-')}.html`;
 const titreModele = (m) => `${m.marque} ${m.nom}${m.annee ? ' ' + m.annee : ''}`;
 const nomFinition = (m, f) => `${m.marque} ${m.nom}${m.nom.toLowerCase().endsWith(' ' + f.libelle.toLowerCase()) ? '' : ' ' + f.libelle}`;
 const prixDepart = (m) => {

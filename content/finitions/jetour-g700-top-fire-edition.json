@@ -1,9 +1,9 @@
 {
   "id": "jetour-g700-top-fire-edition",
   "modele": "jetour-g700-top-fire",
-  "nom": "Top Fire",
+  "nom": "TopFire",
   "places": 5,
-  "libelle": "Top Fire",
+  "libelle": "TopFire",
   "ordre": 1,
   "motorisation": "Hybride rechargeable 2,0 L turbo + 2 moteurs électriques, 665 kW, 1 135 Nm",
   "boite": "Boîte hybride DHT à 2 rapports",
@@ -20,7 +20,7 @@
   "galerie_exterieur": [],
   "galerie_interieur": [],
   "brochure_pdf": "",
-  "whatsapp_message": "Bonjour JT GROUP, je souhaite connaître la disponibilité du JETOUR G700 Top Fire 2027.",
+  "whatsapp_message": "Bonjour JT GROUP, je souhaite connaître la disponibilité du JETOUR G700 TopFire 2027.",
   "caracteristiques_detaillees": [
     {
       "titre": "Motorisation et performances",
@@ -134,7 +134,7 @@
       ]
     },
     {
-      "titre": "Équipements tout-terrain Top Fire",
+      "titre": "Équipements tout-terrain TopFire",
       "donnees": [
         {
           "libelle": "Structure",
@@ -170,7 +170,7 @@
         },
         {
           "libelle": "Protection et style",
-          "valeur": "Livrée Top Fire, ailes élargies, pare-chocs arrière métallique renforcé et marchepieds en aluminium"
+          "valeur": "Livrée TopFire, ailes élargies, pare-chocs arrière métallique renforcé et marchepieds en aluminium"
         }
       ]
     },

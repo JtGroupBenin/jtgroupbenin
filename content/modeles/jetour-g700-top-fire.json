@@ -1,83 +1,83 @@
 {
   "id": "jetour-g700-top-fire",
   "marque": "JETOUR",
-  "nom": "G700 Top Fire",
+  "nom": "G700 TopFire",
   "annee": 2027,
-  "description_courte": "Le SUV tout-terrain hybride rechargeable personnalisé en usine : 904 ch, châssis Top Fire dédié, amortisseurs à azote réglables et équipements d’expédition.",
+  "description_courte": "Le SUV tout-terrain hybride rechargeable personnalisé en usine : 904 ch, châssis TopFire dédié, amortisseurs à azote réglables et équipements d’expédition.",
   "image_hero": {
     "src": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-hero-941.webp",
     "srcset": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-hero-640.webp 640w, assets/images/g700-top-fire/jetour-g700-top-fire-ai-hero-941.webp 941w",
     "srcset_mobile": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-mobile-480.webp 480w, assets/images/g700-top-fire/jetour-g700-top-fire-ai-mobile-800.webp 800w",
-    "alt": "Illustration du JETOUR G700 Top Fire 2027 blanc, noir et orange dans un paysage au coucher du soleil",
+    "alt": "Illustration du JETOUR G700 TopFire 2027 blanc, noir et orange dans un paysage au coucher du soleil",
     "description_attendue": "",
-    "finition": "Top Fire",
+    "finition": "TopFire",
     "a_confirmer": false
   },
   "ordre": 5,
   "ordre_accueil": 5,
   "statut": "brouillon",
   "page_prete": true,
-  "seo_titre": "JETOUR G700 Top Fire 2027 au Bénin | JT GROUP",
-  "seo_description": "Découvrez le JETOUR G700 Top Fire 2027, SUV hybride rechargeable 904 ch, 4×4, 5 places. JT GROUP, concessionnaire officiel JETOUR à Cotonou.",
+  "seo_titre": "JETOUR G700 TopFire 2027 au Bénin | JT GROUP",
+  "seo_description": "Découvrez le JETOUR G700 TopFire 2027, SUV hybride rechargeable 904 ch, 4×4, 5 places. JT GROUP, concessionnaire officiel JETOUR à Cotonou.",
   "image_partage": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-partage.jpg",
   "image_carte": {
     "src": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-carte-800.webp",
     "srcset": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-carte-480.webp 480w, assets/images/g700-top-fire/jetour-g700-top-fire-ai-carte-800.webp 800w",
-    "alt": "Illustration du JETOUR G700 Top Fire 2027 blanc, noir et orange dans un paysage au coucher du soleil"
+    "alt": "Illustration du JETOUR G700 TopFire 2027 blanc, noir et orange dans un paysage au coucher du soleil"
   },
   "galerie": [
     {
       "src": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-trois-quarts-avant-800.webp",
       "srcset": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-trois-quarts-avant-480.webp 480w, assets/images/g700-top-fire/jetour-g700-top-fire-ai-trois-quarts-avant-800.webp 800w",
-      "alt": "Illustration du JETOUR G700 Top Fire 2027 — trois quarts avant",
+      "alt": "Illustration du JETOUR G700 TopFire 2027 — trois quarts avant",
       "type": "Extérieur",
       "legende": "Trois quarts avant",
-      "finition": "Top Fire",
+      "finition": "TopFire",
       "a_confirmer": false
     },
     {
       "src": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-face-avant-800.webp",
       "srcset": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-face-avant-480.webp 480w, assets/images/g700-top-fire/jetour-g700-top-fire-ai-face-avant-800.webp 800w",
-      "alt": "Illustration du JETOUR G700 Top Fire 2027 — face avant",
+      "alt": "Illustration du JETOUR G700 TopFire 2027 — face avant",
       "type": "Extérieur",
       "legende": "Face avant",
-      "finition": "Top Fire",
+      "finition": "TopFire",
       "a_confirmer": false
     },
     {
       "src": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-profil-800.webp",
       "srcset": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-profil-480.webp 480w, assets/images/g700-top-fire/jetour-g700-top-fire-ai-profil-800.webp 800w",
-      "alt": "Illustration du JETOUR G700 Top Fire 2027 — profil",
+      "alt": "Illustration du JETOUR G700 TopFire 2027 — profil",
       "type": "Extérieur",
       "legende": "Profil",
-      "finition": "Top Fire",
+      "finition": "TopFire",
       "a_confirmer": false
     },
     {
       "src": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-trois-quarts-arriere-800.webp",
       "srcset": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-trois-quarts-arriere-480.webp 480w, assets/images/g700-top-fire/jetour-g700-top-fire-ai-trois-quarts-arriere-800.webp 800w",
-      "alt": "Illustration du JETOUR G700 Top Fire 2027 — trois quarts arrière",
+      "alt": "Illustration du JETOUR G700 TopFire 2027 — trois quarts arrière",
       "type": "Extérieur",
       "legende": "Trois quarts arrière",
-      "finition": "Top Fire",
+      "finition": "TopFire",
       "a_confirmer": false
     },
     {
       "src": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-face-arriere-800.webp",
       "srcset": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-face-arriere-480.webp 480w, assets/images/g700-top-fire/jetour-g700-top-fire-ai-face-arriere-800.webp 800w",
-      "alt": "Illustration du JETOUR G700 Top Fire 2027 — face arrière",
+      "alt": "Illustration du JETOUR G700 TopFire 2027 — face arrière",
       "type": "Extérieur",
       "legende": "Face arrière",
-      "finition": "Top Fire",
+      "finition": "TopFire",
       "a_confirmer": false
     },
     {
       "src": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-habitacle-800.webp",
       "srcset": "assets/images/g700-top-fire/jetour-g700-top-fire-ai-habitacle-480.webp 480w, assets/images/g700-top-fire/jetour-g700-top-fire-ai-habitacle-800.webp 800w",
-      "alt": "Illustration du JETOUR G700 Top Fire 2027 — habitacle",
+      "alt": "Illustration du JETOUR G700 TopFire 2027 — habitacle",
       "type": "Intérieur",
       "legende": "Habitacle",
-      "finition": "Top Fire",
+      "finition": "TopFire",
       "a_confirmer": false
     }
   ],
@@ -116,10 +116,10 @@
   ],
   "note_caracteristiques": "Données constructeur de la configuration Comfort (documentation UAE, à titre indicatif pour le Bénin). Les performances de recharge, de consommation et de franchissement dépendent des conditions d’utilisation. Confirmez les équipements et la disponibilité auprès de JT GROUP.",
   "points_forts_titre": "Préparé en usine pour l’expédition",
-  "points_forts_intro": "Le G700 Top Fire ne se distingue pas seulement par son allure. JETOUR a conçu une préparation tout-terrain dédiée, combinant une carrosserie spécifique, des équipements d’expédition et un châssis optimisé pour le franchissement.",
+  "points_forts_intro": "Le G700 TopFire ne se distingue pas seulement par son allure. JETOUR a conçu une préparation tout-terrain dédiée, combinant une carrosserie spécifique, des équipements d’expédition et un châssis optimisé pour le franchissement.",
   "points_forts": [
     {
-      "titre": "Design d’expédition Top Fire",
+      "titre": "Design d’expédition TopFire",
       "texte": "Une livrée exclusive, des élargisseurs d’ailes et une silhouette élargie affirment son caractère tout-terrain."
     },
     {
@@ -149,10 +149,10 @@
       "texte": "Corps de 3 pouces, tiges de 25 mm, double étanchéité et technologie NVS pour adapter l’amortissement aux parcours routiers et hors route."
     },
     {
-      "titre": "Châssis dédié Top Fire",
+      "titre": "Châssis dédié TopFire",
       "valeur": "+55,6 mm / +94 mm",
       "precision": "Relèvement / élargissement des voies annoncés",
-      "texte": "La préparation Top Fire associe une garde au sol rehaussée et des voies élargies pour améliorer le franchissement et la stabilité."
+      "texte": "La préparation TopFire associe une garde au sol rehaussée et des voies élargies pour améliorer le franchissement et la stabilité."
     },
     {
       "titre": "Franchissement avancé",
@@ -161,5 +161,5 @@
       "texte": "Blocages de différentiels avant et arrière, blocage central électronique virtuel, gamme courte 4×4, mode rampement et rotation sur place de type char."
     }
   ],
-  "points_forts_note": "Valeurs et équipements annoncés par JETOUR dans sa documentation Top Fire. Charges de toit, franchissement et remorquage soumis aux limites et conditions du constructeur. Les accessoires illustrés ne sont pas nécessairement inclus ; équipements et disponibilité selon la configuration destinée au Bénin."
+  "points_forts_note": "Valeurs et équipements annoncés par JETOUR dans sa documentation TopFire. Charges de toit, franchissement et remorquage soumis aux limites et conditions du constructeur. Les accessoires illustrés ne sont pas nécessairement inclus ; équipements et disponibilité selon la configuration destinée au Bénin."
 }
