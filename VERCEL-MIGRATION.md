@@ -8,7 +8,7 @@ Prepared 30 December 2026. Current public site remains on Netlify: https://jtgro
 - Actual browser interactions: mobile menu, Escape, six-model accordion, model page navigation, six gallery enlargements and close buttons, six FAQ controls.
 - Six brochure URLs return PDF responses; contact/WhatsApp links verified without sending messages or placing calls.
 - Preview-only QA tool: /qa-responsive.html. Preview is no-indexed, robots.txt disallows crawlers, analytics disabled. Production excludes the QA tool.
-- Seven local OAuth unit/security tests passed; real preview OAuth launch reaches GitHub and invalid requests fail safely. Confirm authenticated Decap dashboard and write/rebuild/restore before merging.
+- Seven local OAuth unit/security tests passed; real preview OAuth launch reaches GitHub and invalid requests fail safely. Authenticated administrator successfully saved a harmless settings change via Decap (commit 6f94bdf3874ef516727cfa6354dc38ee050ae419); Vercel deployment dpl_7rC9qs47Tnc7zooPmuAuivB3gkp5 reached READY and the preview legal-page draft marker was verified. The original byte-identical settings file is restored by the next migration commit. No commercial content was changed.
 - Netlify CMS still targets main and uses its original OAuth provider; the Vercel preview targets migration/vercel only.
 - Vercel legal page uses platform-specific host contact information; the Netlify build retains its original host text. Source for Vercel postal contact: https://vercel.com/legal/privacy-notice (effective 1 June 2026).
 
