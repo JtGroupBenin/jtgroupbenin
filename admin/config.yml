@@ -162,7 +162,8 @@ collections:
               - { name: contact_nom, label: "Contact (nom)", widget: string, required: false }
               - { name: contact_tel, label: "Contact (téléphone affiché)", widget: string, required: false }
               - { name: contact_tel_lien, label: "Contact (lien tel:)", widget: string, required: false }
-              - { name: hebergeur, label: "Hébergeur", widget: text, required: false }
+              - { name: hebergeur, label: "Hébergeur (Netlify / retour arrière)", widget: text, required: false }
+              - { name: hebergeur_vercel, label: "Hébergeur (Vercel)", widget: text, required: false, hint: "Laisser vide pour utiliser les coordonnées de Vercel fournies par le générateur." }
               - { name: duree_conservation, label: "Durée de conservation des données", widget: string, required: false }
               - { name: autorite, label: "Autorité / cadre légal des données personnelles", widget: text, required: false }
               - { name: date_maj, label: "Date de mise à jour", widget: string, required: false }

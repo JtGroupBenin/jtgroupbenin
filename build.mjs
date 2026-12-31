@@ -95,7 +95,7 @@ function logo(kind) {
 }
 
 // ---------- layout ----------
-function layout({ file, title, description, ogImage, body, current, jsonld = '', base = false, noindex = false }) {
+function layout({ file, title, description, ogImage, body, current, jsonld = '', base = false, noindex = process.env.VERCEL_ENV === 'preview' }) {
   const canonical = `${S.domaine}/${file === 'index.html' ? '' : file}`;
   const nav = [
     ['index.html', 'Accueil'], ['jetour.html', 'JETOUR'], ['soueast.html', 'SOUEAST'],
@@ -411,7 +411,11 @@ function pageContact() {
 }
 
 function pageLegal() {
-  const L = S.legal || {};
+  const L = { ...(S.legal || {}) };
+  // La mention de l’hébergeur suit la plateforme du build, y compris en cas de retour Netlify.
+  if (process.env.VERCEL === '1' || process.env.VERCEL_ENV) {
+    L.hebergeur = L.hebergeur_vercel || 'Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis – vercel.com. Nom de domaine enregistré auprès de Squarespace Domains.';
+  }
   const v = (k, label) => L[k] ? esc(L[k]) : `<span class="todo">${label} à compléter</span>`;
   const body = `
   <section class="page-head">
@@ -654,7 +658,25 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.cpSync(path.join(ROOT, 'static'), OUT, { recursive: true });
 fs.rmSync(path.join(OUT, 'admin'), { recursive: true, force: true });
 // Interface CMS (/admin) : incluse seulement pour le site hébergé (INCLUDE_ADMIN=1, défini dans netlify.toml), pas dans l’aperçu
-if (process.env.INCLUDE_ADMIN === '1') fs.cpSync(path.join(ROOT, 'admin'), path.join(OUT, 'admin'), { recursive: true });
+if (process.env.INCLUDE_ADMIN === '1') {
+  fs.cpSync(path.join(ROOT, 'admin'), path.join(OUT, 'admin'), { recursive: true });
+  // Le fichier source reste compatible avec Netlify. Vercel configure uniquement sa copie générée.
+  if (process.env.CMS_ORIGIN || process.env.VERCEL) {
+    const { cmsOrigin } = await import('./lib/cms-oauth.mjs');
+    const { origin, branch } = cmsOrigin();
+    const configPath = path.join(OUT, 'admin/config.yml');
+    const adminPath = path.join(OUT, 'admin/index.html');
+    fs.writeFileSync(adminPath, fs.readFileSync(adminPath, 'utf8').replace('connexion GitHub via le fournisseur OAuth de Netlify (voir README)', 'connexion GitHub OAuth via Vercel (voir CMS-VERCEL.md)'));
+    const config = fs.readFileSync(configPath, 'utf8');
+    if (!config.includes('  branch: main') || !config.includes('  base_url: https://api.netlify.com')) {
+      throw new Error('CMS source configuration changed unexpectedly');
+    }
+    fs.writeFileSync(configPath, config
+      .replace('# Connexion des éditeurs avec un compte GitHub, via le fournisseur OAuth de Netlify\n# (Git Gateway est obsolète chez Netlify pour les nouveaux sites). Voir README.', '# Connexion des éditeurs via GitHub OAuth sur Vercel. Voir CMS-VERCEL.md.')
+      .replace('  branch: main', '  branch: ' + branch)
+      .replace('  base_url: https://api.netlify.com', '  base_url: ' + origin + '\n  auth_endpoint: api/auth'));
+  }
+}
 fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
 // HarmonyOS Sans : déclarée seulement si les fichiers fournis sont présents dans static/assets/fonts
 const fontDir = path.join(ROOT, 'static/assets/fonts');
@@ -683,5 +705,9 @@ const imagesDe = (html) => {
 };
 const urls = Object.entries(pages).map(([f, html]) => `<url><loc>${S.domaine}/${f === 'index.html' ? '' : f}</loc><lastmod>${today}</lastmod>${imagesDe(html)}</url>`).join('');
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">${urls}</urlset>`);
-fs.writeFileSync(path.join(OUT, 'robots.txt'), S.brouillon ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${S.domaine}/sitemap.xml\n`);
+fs.writeFileSync(path.join(OUT, 'robots.txt'), (S.brouillon || process.env.VERCEL_ENV === 'preview') ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${S.domaine}/sitemap.xml\n`);
+// Outil QA interne : uniquement sur la branche de migration protégée.
+if (process.env.VERCEL_ENV === 'preview' && process.env.CMS_GIT_BRANCH === 'migration/vercel') {
+  fs.copyFileSync(path.join(ROOT, 'tests/responsive-qa.html'), path.join(OUT, 'qa-responsive.html'));
+}
 console.log('Pages générées :', Object.keys(pages).join(', '));
