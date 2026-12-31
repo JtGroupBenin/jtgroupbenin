@@ -136,7 +136,7 @@ ${jsonld}
 ${/^G-[A-Z0-9]+$/.test(S.google_analytics || '') && !noindex ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${S.google_analytics}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${S.google_analytics}',{anonymize_ip:true,allow_google_signals:false,allow_ad_personalization_signals:false});</script>` : ''}
 </head>
-<body>
+<body class="${file === 'index.html' ? 'v3-home' : ''}">
 <a class="skip" href="#contenu">Aller au contenu</a>
 ${S.brouillon ? '<div class="draft" role="note"><strong>Aperçu de validation</strong> — site non publié. Les zones en pointillés attendent les photos officielles ; les mentions « finition à confirmer » doivent être validées.</div>' : ''}
 <header class="hdr">
@@ -190,13 +190,13 @@ const btn = (href, label, kind = 'primary', icon = '', ext = false) =>
 
 function carteModele(m, i) {
   const p = prixDepart(m);
-  return `<li class="mcard">
+  return `<li class="mcard" data-model-brand="${esc(m.marque.toLowerCase())}">
     <a href="${slug(m)}" class="mcard-link" aria-label="Découvrir le ${esc(titreModele(m))}">
       ${media(m.image_carte && m.image_carte.src ? m.image_carte : m.image_hero, { ratio: '4/3', sizes: '(min-width: 1100px) 25vw, (min-width: 600px) 50vw, 100vw', cls: m.id === 'jetour-g700-top-fire' ? 'topfire-media' : '' })}
       <div class="mcard-body">
         <h3 class="mcard-name"><span class="mcard-brand">${esc(m.marque)}</span> ${esc(m.nom)}</h3>
         <p class="mcard-desc">${esc(m.description_courte)}</p>
-        ${p ? `<p class="mcard-price"><span>À partir de</span> ${prix(p)}</p>` : ''}
+        ${p ? `<p class="mcard-price"><span>À partir de</span> ${prix(p)}</p>` : '<p class="mcard-price">Prix sur demande</p>'}
         <span class="mcard-cta">Découvrir ${ICON.arrow}</span>
       </div>
     </a>
@@ -271,7 +271,7 @@ function panneauAccueil(m, i) {
     </li>`;
 }
 
-function pageAccueil() {
+function pageAccueilLegacy() {
   const acc = modeles.filter(m => m.ordre_accueil).sort((a, b) => a.ordre_accueil - b.ordre_accueil);
   const body = `
   <section class="home-intro" aria-labelledby="hero-t">
@@ -303,6 +303,77 @@ function pageAccueil() {
   return layout({ file: 'index.html', current: 'index.html', title: 'JT GROUP Cotonou | Concessionnaire officiel JETOUR et SOUEAST au Bénin', description: 'JT GROUP, concessionnaire officiel JETOUR et SOUEAST au Bénin : X50, T2, F700, G700, S06 et S07. Showroom à Ganhi, Cotonou, ouverture en Décembre 2026.', body, jsonld: ld });
 }
 
+
+function pageAccueil() {
+  const range = modeles.filter(m => m.ordre_accueil).sort((a, b) => a.ordre_accueil - b.ordre_accueil);
+  const featured = range.find(m => m.id === 'jetour-g700-top-fire');
+  if (!featured) return pageAccueilLegacy();
+  const title = titreModele(featured);
+  const featuredMedia = media(featured.image_hero, { ratio: '3/2', eager: true, sizes: '(min-width: 1024px) 62vw, 100vw', cls: 'v3-hero-img' });
+  const body = `
+  <section class="v3-hero" aria-labelledby="hero-t">
+    <div class="v3-hero-copy">
+      <p class="v3-kicker">${esc(title)}</p>
+      <h1 id="hero-t">L’aventure<br>sans compromis.</h1>
+      <p class="v3-hero-lead">Découvrez le SUV hybride rechargeable personnalisé en usine, conçu pour l’expédition et les grands horizons.</p>
+      <div class="v3-hero-facts" aria-label="Points clés du TopFire">
+        <div><strong>904 ch</strong><span>Puissance cumulée</span></div>
+        <div><strong>1 135 Nm</strong><span>Couple cumulé</span></div>
+        <div><strong>950 mm</strong><span>Profondeur de gué*</span></div>
+      </div>
+      <div class="btn-row v3-hero-actions">
+        ${btn(slug(featured), 'Découvrir le TopFire', 'primary', ICON.arrow)}
+        ${btn('#gamme', 'Explorer la gamme', 'ghost')}
+      </div>
+      <p class="v3-hero-small">*Donnée constructeur, selon conditions d’utilisation.</p>
+    </div>
+    <div class="v3-hero-media">
+      ${featuredMedia}
+      <a class="v3-photo-link" href="${slug(featured)}#points-forts" aria-label="Découvrir les équipements TopFire">Équipements TopFire ${ICON.arrow}</a>
+      <span class="v3-photo-note">Visuel d’illustration</span>
+    </div>
+  </section>
+  <section class="v3-intro" aria-labelledby="v3-intro-t">
+    <div class="v3-wrap v3-intro-in">
+      <div>${logo('jetour')} ${logoSoueast('v3-soueast')}</div>
+      <h2 id="v3-intro-t">Deux marques.<br>Un savoir-faire.</h2>
+      <p>${esc(S.accroche)}. Découvrez notre gamme de SUV et pick-up, nos services et notre showroom à Cotonou.</p>
+    </div>
+  </section>
+  <section class="v3-range" id="gamme" aria-labelledby="range-t">
+    <div class="v3-wrap">
+      <div class="v3-range-head">
+        <div><h2 id="range-t">Trouvez votre prochain véhicule.</h2><p>Explorez les modèles disponibles auprès de JT GROUP.</p></div>
+        <div class="v3-filter" role="group" aria-label="Filtrer les véhicules par marque">
+          <button type="button" class="v3-filter-b" data-brand="all" aria-pressed="true">Tous</button>
+          <button type="button" class="v3-filter-b" data-brand="jetour" aria-pressed="false">JETOUR</button>
+          <button type="button" class="v3-filter-b" data-brand="soueast" aria-pressed="false">SOUEAST</button>
+        </div>
+      </div>
+      <p class="sr-only" role="status" id="v3-filter-status">${range.length} modèles</p>
+      <ul class="mgrid v3-grid">${range.map(carteModele).join('')}</ul>
+      <div class="v3-brand-links">
+        <a class="link" href="jetour.html">Toute la gamme JETOUR ${ICON.arrow}</a>
+        <a class="link" href="soueast.html">Toute la gamme SOUEAST ${ICON.arrow}</a>
+      </div>
+    </div>
+  </section>
+  <section class="v3-explore" aria-labelledby="v3-explore-t">
+    <div class="v3-wrap v3-explore-in">
+      <div class="v3-explore-car"><img src="assets/images/g700-top-fire/jetour-g700-top-fire-trois-quarts-avant-gauche-1080.webp" alt="Vue officielle de trois quarts du JETOUR G700 TopFire" loading="lazy" decoding="async" width="1080" height="608"></div>
+      <div class="v3-explore-copy">
+        <h2 id="v3-explore-t">Explorez le TopFire<br>sous tous les angles.</h2>
+        <p>Découvrez les détails de sa préparation tout-terrain grâce à huit vues extérieures officielles.</p>
+        ${btn(slug(featured) + '#vue-360', 'Explorer la vue à 360°', 'primary', ICON.arrow)}
+      </div>
+    </div>
+  </section>
+  ${blocGarantie()}
+  ${blocShowroom()}`;
+  const ld = ldScript(dealerLD(), { '@type': 'WebSite', '@id': `${S.domaine}/#site`, name: 'JT GROUP', url: `${S.domaine}/`, inLanguage: 'fr', publisher: { '@id': `${S.domaine}/#dealer` } });
+  return layout({ file: 'index.html', current: 'index.html', title: 'JT GROUP Cotonou | Concessionnaire officiel JETOUR et SOUEAST au Bénin', description: 'Découvrez JETOUR X50, T2, F700, G700, G700 TopFire et SOUEAST S06 et S07 chez JT GROUP à Cotonou, concessionnaire officiel au Bénin.', ogImage: featured.image_partage, body, jsonld: ld });
+}
+
 function pageGamme() {
   const jetour = modeles.filter(m => m.marque === 'JETOUR').sort((a, b) => (a.ordre_accueil || 99) - (b.ordre_accueil || 99));
   const body = `
@@ -317,7 +388,7 @@ function pageGamme() {
     <div class="wrap"><h2 class="sr-only">Modèles JETOUR</h2><ul class="mgrid">${jetour.map(carteModele).join('')}</ul></div>
   </section>
   ${blocGarantie()}`;
-  return layout({ file: 'jetour.html', current: 'jetour.html', title: 'JETOUR Bénin : prix des X50, T2, F700 et G700 neufs | JT GROUP', description: 'Concessionnaire officiel JETOUR au Bénin : JETOUR X50, T2, F700 et G700 neufs à Cotonou, prix catalogue TTC en FCFA, garantie 5 ans ou 150 000 km. Disponibilité et essai sur WhatsApp.', body, jsonld: ldScript(dealerLD(), crumbs([['Accueil', ''], ['JETOUR', 'jetour.html']])) });
+  return layout({ file: 'jetour.html', current: 'jetour.html', title: 'JETOUR Bénin : X50, T2, F700, G700 et TopFire | JT GROUP', description: 'Concessionnaire officiel JETOUR au Bénin : explorez les modèles JETOUR X50, T2, F700, G700 et G700 TopFire. Prix catalogue TTC en FCFA, garantie 5 ans ou 150 000 km. Disponibilité et essai sur WhatsApp.', body, jsonld: ldScript(dealerLD(), crumbs([['Accueil', ''], ['JETOUR', 'jetour.html']])) });
 }
 
 function pageSoueast() {
@@ -626,6 +697,31 @@ function pageModele(m) {
     </div>
   </section>` : '';
 
+  const spinAngles = [
+    ['face-avant', 'Face avant'], ['trois-quarts-avant-gauche', 'Trois quarts avant gauche'],
+    ['profil-gauche', 'Profil gauche'], ['trois-quarts-arriere-gauche', 'Trois quarts arrière gauche'],
+    ['face-arriere', 'Face arrière'], ['trois-quarts-arriere-droit', 'Trois quarts arrière droit'],
+    ['profil-droit', 'Profil droit'], ['trois-quarts-avant-droit', 'Trois quarts avant droit']
+  ].map(([id, label]) => ({ src: `assets/images/g700-top-fire/jetour-g700-top-fire-${id}-1080.webp`, label }));
+  const spin = m.id === 'jetour-g700-top-fire' ? `
+  <section class="sec v3-spin" id="vue-360" aria-labelledby="spin-t">
+    <div class="wrap">
+      <div class="sec-head"><div><h2 id="spin-t" class="h2">Vue extérieure à 360°</h2><p class="lead">Explorez les huit angles officiels du TopFire.</p></div></div>
+      <div class="v3-spin-viewer" data-views="${esc(JSON.stringify(spinAngles))}" data-initial="1">
+        <div class="v3-spin-stage" aria-label="Faites glisser horizontalement pour faire pivoter le véhicule">
+          <img src="${spinAngles[1].src}" alt="JETOUR G700 TopFire — ${spinAngles[1].label}" width="1080" height="608" loading="lazy" decoding="async" draggable="false">
+          <span class="v3-spin-hint">Glissez pour faire pivoter</span>
+        </div>
+        <div class="v3-spin-controls">
+          <button type="button" class="v3-spin-prev" aria-label="Angle précédent">←</button>
+          <div class="v3-spin-range"><label for="spin-angle" class="sr-only">Angle de vue</label><input id="spin-angle" type="range" min="0" max="7" step="1" value="1" aria-valuetext="${spinAngles[1].label}"><span class="v3-spin-angle" aria-live="polite">${spinAngles[1].label}</span></div>
+          <button type="button" class="v3-spin-next" aria-label="Angle suivant">→</button>
+        </div>
+      </div>
+      <p class="note">Huit vues extérieures officielles JETOUR. La couleur et la configuration peuvent varier selon disponibilité.</p>
+    </div>
+  </section>` : '';
+
   const keyFacts = fins.length && fins.every(f => f.motorisation && f.motorisation === fins[0].motorisation) ? (() => {
     const f0 = fins[0];
     const m_ = (f0.motorisation || '').match(/([\d,]+ L turbo).*?([\d,]+ kW).*?(\d{1,3}(?:[ \u00a0\u202f]\d{3})* Nm)/);
@@ -671,6 +767,7 @@ function pageModele(m) {
     <div class="wrap">${keyFacts}${batterie}</div>
   </section>
   ${highlights}
+  ${spin}
   ${gallery}
   ${couleurs}
   ${trims}
