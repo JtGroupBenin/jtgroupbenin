@@ -337,7 +337,7 @@ function pageAccueil() {
     <div class="v3-wrap v3-intro-in">
       <div>${logo('jetour')} ${logoSoueast('v3-soueast')}</div>
       <h2 id="v3-intro-t">Deux marques.<br>Un savoir-faire.</h2>
-      <p>${esc(S.accroche)}. Découvrez notre gamme de SUV et pick-up, nos services et notre showroom à Cotonou.</p>
+      <p>${esc(S.accroche.replace(/[.\s]+$/, ''))}. Découvrez notre gamme de SUV et pick-up, nos services et notre showroom à Cotonou.</p>
     </div>
   </section>
   <section class="v3-range" id="gamme" aria-labelledby="range-t">

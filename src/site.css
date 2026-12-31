@@ -463,7 +463,7 @@ button { font: inherit; color: inherit; }
 .v3-wrap { width: min(100%, 1480px); padding-inline: var(--gut); margin-inline: auto; }
 .v3-hero { display: grid; grid-template-columns: minmax(0,1fr); background: #15171a; overflow: hidden; }
 .v3-hero-copy { padding: clamp(2rem, 6vw, 6rem) var(--gut) clamp(2.5rem, 5vw, 4rem); display: flex; flex-direction: column; justify-content: center; }
-.v3-kicker { color: #eee7dc; font-size: .875rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 1.25rem; }
+.v3-kicker { color: #eee7dc; font-size: .875rem; font-weight: 700; letter-spacing: .10em; text-transform: none; margin-bottom: 1.25rem; }
 .v3-hero h1 { font-size: clamp(2.55rem, 4.2vw, 5.35rem); line-height: .97; letter-spacing: -.055em; font-weight: 700; }
 .v3-hero-lead { max-width: 39ch; margin-top: 1.35rem; color: #c4bfb6; font-size: clamp(1rem, 1.15vw, 1.16rem); line-height: 1.6; }
 .v3-hero-facts { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .9rem; margin-block: 1.8rem 1.65rem; border-top: 1px solid var(--v3-border); padding-top: 1.1rem; }
